@@ -1,0 +1,58 @@
+/*
+  Design tokens: phòng thi và phiếu trả lời.
+  Nền giấy ấm, chữ màu chì, một accent teal dùng ít.
+*/
+:root {
+  /* Neutral ramp (warm, light) */
+  --bg: #f7f4ee;
+  --surface: #fdfbf7;
+  --raised: #efe9df;
+  --sunken: #f2eee6;
+  --text: #1f1b16;
+  --text-2: #5e554a;
+  --text-3: #7b7266;
+  --line: rgba(31, 27, 22, 0.08);
+  --line-strong: rgba(31, 27, 22, 0.16);
+
+  /* Pencil: màu ô tô chì trên phiếu */
+  --pencil: #2b2723;
+  --pencil-2: #3a3530;
+
+  /* Accent: teal lấy từ project mẫu, làm tối để đạt tương phản 4.5:1 */
+  --accent: #0f766e;
+  --accent-ink: #0b5f58;
+  --accent-soft: rgba(15, 118, 110, 0.1);
+
+  /* Semantic */
+  --ok: #16a34a;
+  --ok-soft: rgba(22, 163, 74, 0.1);
+  --bad: #dc2626;
+  --bad-soft: rgba(220, 38, 38, 0.08);
+  --warn: #b45309;
+
+  /* Type */
+  --font: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* Radius */
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 18px;
+
+  /* Depth (light theme: nhỏ, trung tính) */
+  --shadow-sm: 0 1px 2px rgba(31, 27, 22, 0.05);
+  --shadow-md: 0 8px 24px rgba(31, 27, 22, 0.06);
+  --shadow-lg: 0 24px 48px rgba(31, 27, 22, 0.12);
+
+  /* Motion: một easing, ít thời lượng */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 150ms;
+  --t-menu: 200ms;
+  --t-enter: 400ms;
+
+  /* Layout */
+  --sidebar: 248px;
+  --content-max: 1200px;
+}

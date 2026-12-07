@@ -1,0 +1,163 @@
+import { useRef, useState } from 'react';
+import { Download, Upload, Volume2 } from 'lucide-react';
+import PageHeader from '../components/PageHeader.jsx';
+import Modal from '../components/Modal.jsx';
+import { useNotify } from '../components/Toast.jsx';
+import { useProgress } from '../store/ProgressContext.jsx';
+import useSpeech, { pickVoice } from '../hooks/useSpeech.js';
+import { toKey } from '../lib/dates.js';
+
+const ACCENTS = [
+  { key: 'us', label: 'Giọng Mỹ', lang: 'en-us', sample: 'Where should I put these boxes? In the storage room, please.' },
+  { key: 'gb', label: 'Giọng Anh', lang: 'en-gb', sample: 'The meeting has been moved to Thursday afternoon.' },
+  { key: 'au', label: 'Giọng Úc', lang: 'en-au', sample: 'Our office will be painted next week, so please work from the third floor.' },
+];
+
+export default function Settings() {
+  const { state, updateSettings, update, importData, reset } = useProgress();
+  const notify = useNotify();
+  const speech = useSpeech({ rate: state.settings.rate, overrides: state.settings.voices });
+  const fileRef = useRef(null);
+  const [confirmReset, setConfirmReset] = useState(false);
+
+  const setVoice = (accent, uri) => updateSettings({ voices: { ...state.settings.voices, [accent]: uri || undefined } });
+
+  const exportData = () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `toeic650go-backup-${toKey()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const onImport = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      if (data?.version !== 1 || !Array.isArray(data.attempts)) throw new Error('bad');
+      importData(data);
+      notify('Đã khôi phục dữ liệu từ file');
+    } catch {
+      notify('File không đúng định dạng backup của toeic650go', 'error');
+    }
+    e.target.value = '';
+  };
+
+  return (
+    <>
+      <PageHeader title="Cài đặt" desc="Dữ liệu chỉ lưu trong trình duyệt này. Xuất file backup để chuyển sang máy khác." />
+
+      <div className="settings">
+        <section className="card">
+          <div className="card-title">Lịch học</div>
+          <div className="form two">
+            <label className="field">
+              <span className="field-label">Ngày bắt đầu (Ngày 1)</span>
+              <input className="input mono" type="date" value={state.startDate} onChange={(e) => e.target.value && update({ startDate: e.target.value })} />
+            </label>
+            <label className="field">
+              <span className="field-label">Ngày thi</span>
+              <input className="input mono" type="date" value={state.examDate} onChange={(e) => e.target.value && update({ examDate: e.target.value })} />
+            </label>
+          </div>
+        </section>
+
+        <section className="card">
+          <div className="card-title">Giọng đọc phần nghe</div>
+          <p className="muted settings-note">
+            {speech.supported
+              ? `Máy có ${speech.voices.length} giọng tiếng Anh. Edge thường có nhiều giọng tự nhiên nhất.`
+              : 'Trình duyệt này không hỗ trợ đọc. Hãy dùng Chrome hoặc Edge.'}
+          </p>
+          <div className="voice-list">
+            {ACCENTS.map((a) => {
+              const options = speech.voices.filter((v) => v.lang.toLowerCase().replace('_', '-').startsWith(a.lang));
+              const auto = pickVoice(speech.voices, a.key, 'N', {});
+              return (
+                <div key={a.key} className="voice-row">
+                  <span className="voice-label">{a.label}</span>
+                  <select className="select" value={state.settings.voices?.[a.key] ?? ''} onChange={(e) => setVoice(a.key, e.target.value)}>
+                    <option value="">Tự chọn{auto ? ` (${auto.name})` : ''}</option>
+                    {options.map((v) => (
+                      <option key={v.voiceURI} value={v.voiceURI}>
+                        {v.name}
+                      </option>
+                    ))}
+                  </select>
+                  <button className="btn btn-icon" onClick={() => speech.play(a.key, [{ s: 'N', a: a.key, t: a.sample }])} aria-label={`Nghe thử ${a.label}`} disabled={!speech.supported}>
+                    <Volume2 size={16} strokeWidth={1.5} />
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+          <div className="form two">
+            <div className="field">
+              <span className="field-label">Tốc độ</span>
+              <div className="segmented">
+                {[0.8, 0.9, 0.95, 1].map((r) => (
+                  <button key={r} className={state.settings.rate === r ? 'on' : ''} onClick={() => updateSettings({ rate: r })}>
+                    <span className="mono">{r}×</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+            <label className="check settings-check">
+              <input type="checkbox" checked={state.settings.strictListening} onChange={(e) => updateSettings({ strictListening: e.target.checked })} />
+              Bài test chỉ cho nghe một lần
+            </label>
+          </div>
+        </section>
+
+        <section className="card">
+          <div className="card-title">Dữ liệu</div>
+          <p className="muted settings-note">
+            {state.attempts.length} lần làm bài · {Object.keys(state.mistakes).length} câu trong Sổ lỗi · {Object.keys(state.vocab).length} thẻ từ đã ôn · {state.ets.length} phiếu ETS
+          </p>
+          <div className="btn-row">
+            <button className="btn" onClick={exportData}>
+              <Download size={16} strokeWidth={1.5} />
+              Xuất file backup
+            </button>
+            <button className="btn" onClick={() => fileRef.current?.click()}>
+              <Upload size={16} strokeWidth={1.5} />
+              Nhập file backup
+            </button>
+            <input ref={fileRef} type="file" accept="application/json" hidden onChange={onImport} />
+            <button className="btn btn-ghost btn-danger" onClick={() => setConfirmReset(true)}>
+              Xóa toàn bộ dữ liệu
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <Modal
+        open={confirmReset}
+        onClose={() => setConfirmReset(false)}
+        title="Xóa toàn bộ dữ liệu?"
+        actions={
+          <>
+            <button className="btn" onClick={() => setConfirmReset(false)}>
+              Giữ lại
+            </button>
+            <button
+              className="btn btn-danger"
+              onClick={() => {
+                reset();
+                setConfirmReset(false);
+                notify('Đã xóa dữ liệu, lộ trình bắt đầu lại từ hôm nay');
+              }}
+            >
+              Xóa hết
+            </button>
+          </>
+        }
+      >
+        <p className="secondary">Mọi bài làm, Sổ lỗi, thẻ từ và phiếu ETS sẽ mất. Nên xuất file backup trước.</p>
+      </Modal>
+    </>
+  );
+}

@@ -1,0 +1,177 @@
+<div align="center">
+
+# toeic650go
+
+**Ôn TOEIC Listening & Reading trong 30 ngày, từ 400–500 lên 650**
+
+Bài học tiếng Việt · đề theo format mới · sổ lỗi sai · flashcard · phiếu chấm đề sách ETS
+
+[![Deploy](https://github.com/NinhAnhTu/toeic650go/actions/workflows/deploy.yml/badge.svg)](https://github.com/NinhAnhTu/toeic650go/actions/workflows/deploy.yml)
+![React](https://img.shields.io/badge/React-18-1f1b16?logo=react&logoColor=61dafb)
+![Vite](https://img.shields.io/badge/Vite-5-1f1b16?logo=vite&logoColor=ffd62e)
+![License](https://img.shields.io/badge/license-MIT-0f766e)
+
+[**Mở web**](https://ninhanhtu.github.io/toeic650go/) · [Lộ trình](#lộ-trình-30-ngày) · [Chạy trên máy](#chạy-trên-máy) · [Thêm một ngày học](#thêm-một-ngày-học)
+
+<img src="docs/screenshots/today.png" alt="Trang Hôm nay: biểu đồ đường lên 650, thống kê và kế hoạch ngày" width="100%">
+
+</div>
+
+## Mục tiêu
+
+| | Hiện tại | Mục tiêu | Hạn |
+|---|---|---|---|
+| Tổng điểm | 400–500 | **650** | 30 ngày |
+| Listening | – | 350 | |
+| Reading | – | 300 | |
+
+Đây là repo học tập cá nhân. Mỗi ngày học xong, người học bấm **Copy cho gia sư** và gửi Sổ lỗi. Bài của ngày hôm sau được soạn dựa trên đúng những lỗi đó và đẩy lên repo bằng một commit `feat(day-NN)`.
+
+## Tính năng
+
+- **Bài học theo ngày.** Mỗi ngày gồm một chủ điểm ngữ pháp hoặc kỹ năng, giải thích bằng tiếng Việt, kèm bảng, ví dụ và quy trình làm bài.
+- **Đề theo format TOEIC hiện hành.** Đủ 7 part. Part 1 có tranh vẽ, Part 2–4 có audio đọc bằng giọng Mỹ, Anh và Úc qua Web Speech API. Part 6–7 có email, thông báo, chuỗi tin nhắn và đoạn kép.
+- **Phiếu trả lời OMR.** Tô đáp án ngay trên phiếu bên cạnh đề, có đồng hồ và lưu nháp tự động. Bài test chẩn đoán và thi thử chỉ cho nghe một lần, giống phòng thi.
+- **Chấm và quy đổi điểm.** Có điểm ước lượng Listening và Reading, tỉ lệ đúng theo part và chủ điểm cần ôn nhất. Mỗi câu có giải thích và bản dịch.
+- **Sổ lỗi.** Câu sai tự được ghi vào sổ, lọc theo Nghe/Đọc và chủ điểm, có nút làm lại riêng các câu sai. Làm đúng 2 lần liên tiếp thì câu đó chuyển sang Đã thuộc.
+- **Flashcard Leitner.** Ôn từ theo 5 hộp, khoảng cách 1, 2, 4, 7 và 14 ngày. Có phím tắt `Space` để lật thẻ, `1` và `2` để chấm nhớ.
+- **Phiếu ETS.** Làm đề trên sách ETS bản quyền, gõ `A` `B` `C` `D` để tô nhanh 200 câu rồi dán chuỗi đáp án từ answer key. Web chấm, quy đổi điểm và liệt kê câu sai theo part.
+- **Đường lên 650.** Biểu đồ điểm qua từng bài test, so với kế hoạch và mục tiêu.
+- **Báo cáo cho gia sư.** Một nút copy toàn bộ điểm, chủ điểm yếu và câu sai thành văn bản để dán vào chat.
+- **Dữ liệu ở máy bạn.** Mọi thứ lưu trong `localStorage`. Có thể xuất hoặc nhập file backup JSON để học trên nhiều máy.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/result.png" alt="Kết quả bài test chẩn đoán"></td>
+<td width="50%"><img src="docs/screenshots/mistakes.png" alt="Sổ lỗi"></td>
+</tr>
+<tr>
+<td align="center">Kết quả và chủ điểm cần ôn</td>
+<td align="center">Sổ lỗi có giải thích tiếng Việt</td>
+</tr>
+</table>
+
+## Lộ trình 30 ngày
+
+| Tuần | Trọng tâm | Mốc |
+|---|---|---|
+| 1 · Nền móng | Test chẩn đoán. Part 5: từ loại, thì, hòa hợp chủ vị, giới từ, đại từ, liên từ. Mẹo Part 1–2 | Ngày 7: mini test |
+| 2 · Nghe hội thoại | Part 3–4: đọc trước câu hỏi, bắt keyword. Part 6. Mệnh đề quan hệ, so sánh, bị động | Ngày 14: thi thử 100 câu |
+| 3 · Đọc hiểu | Part 7: scan, paraphrase, đoạn kép và đoạn ba, quản lý 75 phút | Ngày 21: thi thử 100 câu |
+| 4 · Về đích | Full test 200 câu, chữa lỗi, từ vựng công sở, mẹo phòng thi | Ngày 24 và 27: full test |
+
+**Một ngày học (khoảng 2,5 giờ):** 20 từ vựng (15′) → bài học (30′) → 40–60 câu luyện (60′) → chữa Sổ lỗi (30′) → ôn flashcard (15′).
+
+### Tiến độ nội dung
+
+- [x] Ngày 1: Test chẩn đoán 60 câu, từ loại, 15 câu luyện, 20 từ văn phòng
+- [ ] Ngày 2: Thì động từ cơ bản · Part 1
+- [ ] Ngày 3–30: mở dần theo Sổ lỗi
+
+## Chạy trên máy
+
+Cần Node.js 18 trở lên. Nên dùng Chrome hoặc Edge để có giọng đọc tiếng Anh.
+
+```bash
+git clone https://github.com/NinhAnhTu/toeic650go.git
+cd toeic650go
+npm install
+npm run dev            # http://localhost:5175/toeic650go/
+```
+
+| Lệnh | Việc |
+|---|---|
+| `npm run dev` | Chạy bản phát triển |
+| `npm run check:content` | Kiểm tra nội dung: id trùng, đáp án hợp lệ, tag, chỗ trống Part 6 |
+| `npm run build` | Build ra `dist/` |
+| `npm run preview` | Xem thử bản build |
+
+Mỗi lần push lên `main`, GitHub Actions sẽ kiểm tra nội dung, build rồi deploy lên GitHub Pages. Lần đầu cần vào **Settings → Pages → Source** và chọn **GitHub Actions**.
+
+<img src="docs/screenshots/mobile.png" alt="Giao diện trên điện thoại" width="260" align="right">
+
+## Cấu trúc
+
+```
+src/
+├── content/              # Nội dung học, tách khỏi giao diện
+│   ├── days/day-01.js    # Mỗi ngày một file: bài học, từ vựng, bộ đề
+│   ├── roadmap.js        # Lộ trình 30 ngày
+│   ├── tags.js           # Chủ điểm để thống kê lỗi
+│   └── resources.js      # Nguồn tài liệu và mẹo từng part
+├── components/           # Layout, phiếu OMR, nhóm câu hỏi, tranh Part 1, biểu đồ…
+├── pages/                # Hôm nay, Lộ trình, Ngày, Làm bài, Sổ lỗi, Từ vựng, Phiếu ETS…
+├── store/                # Tiến độ học lưu trong localStorage
+├── hooks/                # useSpeech (giọng đọc), useTimer, useLocalStorage…
+├── lib/                  # Chấm điểm, quy đổi điểm, Leitner, báo cáo cho gia sư
+└── styles/               # tokens.css, base.css, pages.css
+scripts/check-content.mjs # Kiểm tra nội dung trước khi build
+```
+
+<br clear="right">
+
+## Thêm một ngày học
+
+Chỉ cần tạo file `src/content/days/day-NN.js`. Ngày đó sẽ tự mở trên Lộ trình, không cần sửa code.
+
+```js
+export default {
+  day: 2,
+  title: 'Thì động từ cơ bản',
+  summary: 'Một đoạn ngắn mô tả mục tiêu của ngày',
+  plan: [{ step: 'lesson', label: 'Bài học: thì hiện tại và quá khứ', minutes: 30 } /* test, practice, vocab, review */],
+  lesson: { title: '…', intro: '…', sections: [{ heading: '…', paragraphs: [], table: { head: [], rows: [] } }] },
+  vocab: [{ word: 'invoice', ipa: '/ˈɪnvɔɪs/', pos: 'n', vi: 'hóa đơn', example: '…' }],
+  sets: [
+    {
+      id: 'd02-tense',
+      title: 'Luyện thì động từ',
+      kind: 'practice', // diagnostic | practice | mock
+      minutes: 10,
+      groups: [
+        {
+          id: 'd02-g01',
+          part: 5,
+          questions: [
+            {
+              id: 'd02-01',
+              stem: 'Ms. Chen ------- the report yesterday.',
+              options: ['submits', 'submitted', 'will submit', 'has submitted'],
+              answer: 1, // chỉ số 0–3
+              tag: 'tense', // khai báo trong tags.js
+              explain: 'Giải thích tiếng Việt',
+              vi: 'Bản dịch (không bắt buộc)',
+            },
+          ],
+        },
+      ],
+    },
+  ],
+};
+```
+
+Mỗi part có thêm vài trường riêng:
+
+- Part 1 dùng `scene`.
+- Part 2 dùng `audio` và `responder`.
+- Part 3–4 dùng `audio` gồm các lượt nói `{ s: 'M' | 'W', a: 'us' | 'gb' | 'au', t }`.
+- Part 6–7 dùng `passages`. Ở Part 6, chỗ trống đánh dấu bằng `{{1}}`, `{{2}}`…
+
+File [day-01.js](src/content/days/day-01.js) có đủ ví dụ cho cả 7 part. Chạy `npm run check:content` trước khi commit.
+
+## Nội dung và bản quyền
+
+- Toàn bộ câu hỏi, bài học và tranh trong repo được **tự soạn** theo format TOEIC Listening & Reading. Đây không phải đề thi thật.
+- Sách ETS (YBM ETS TOEIC Test 2023, 2024…) có bản quyền nên repo **không chứa đề, audio hay answer key** của sách. Hãy mua sách và dùng trang Phiếu ETS để chấm.
+- Điểm quy đổi là **ước lượng** theo bảng trung bình. ETS dùng phương pháp equating riêng cho từng đề, nên điểm thật có thể lệch.
+- Nguồn tham khảo chính thức: [ETS TOEIC](https://www.ets.org/toeic) và [IIG Việt Nam](https://iigvietnam.com).
+
+## Công nghệ
+
+React 18, Vite 5 và React Router 6 (HashRouter cho GitHub Pages), CSS thuần, Lucide icons, Web Speech API. Font Be Vietnam Pro và JetBrains Mono được tự host qua Fontsource.
+
+Thiết kế lấy cảm hứng từ tờ phiếu trả lời trắc nghiệm: nền giấy ấm, ô tô chì cho đáp án và một màu nhấn teal.
+
+## Giấy phép
+
+Mã nguồn phát hành theo giấy phép [MIT](LICENSE).

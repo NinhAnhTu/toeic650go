@@ -1,0 +1,75 @@
+// Kiểm tra nội dung trước khi build: id trùng, đáp án hợp lệ, tag có trong danh sách, chỗ trống Part 6 khớp.
+import { readdir } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+import path from 'node:path';
+import { TAGS } from '../src/content/tags.js';
+import { buildIndex } from '../src/content/indexer.js';
+
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
+const dir = path.join(root, 'src/content/days');
+const files = (await readdir(dir)).filter((f) => /^day-\d{2}\.js$/.test(f)).sort();
+
+const errors = [];
+const days = [];
+const seenDays = new Set();
+for (const f of files) {
+  const mod = await import(pathToFileURL(path.join(dir, f)).href);
+  const day = mod.default;
+  const expected = Number(f.match(/\d+/)[0]);
+  if (day.day !== expected) errors.push(`${f}: day = ${day.day}, tên file là ${expected}`);
+  if (seenDays.has(day.day)) errors.push(`${f}: trùng ngày ${day.day}`);
+  seenDays.add(day.day);
+  days.push(day);
+}
+
+const ids = new Set();
+const setIds = new Set();
+let total = 0;
+const partCount = {};
+for (const day of days) {
+  for (const v of day.vocab ?? []) {
+    for (const k of ['word', 'ipa', 'pos', 'vi', 'example']) if (!v[k]) errors.push(`Ngày ${day.day}: từ "${v.word}" thiếu ${k}`);
+  }
+  for (const set of day.sets ?? []) {
+    if (setIds.has(set.id)) errors.push(`Trùng set id ${set.id}`);
+    setIds.add(set.id);
+    for (const g of set.groups) {
+      const where = `${set.id}/${g.id}`;
+      if (!(g.part >= 1 && g.part <= 7)) errors.push(`${where}: part không hợp lệ`);
+      if (g.part === 1 && !g.scene) errors.push(`${where}: Part 1 thiếu scene`);
+      if ([2, 3, 4].includes(g.part) && !g.audio?.length) errors.push(`${where}: thiếu audio`);
+      if ([6, 7].includes(g.part) && !g.passages?.length) errors.push(`${where}: thiếu passages`);
+      if (g.part === 6) {
+        const text = g.passages.map((p) => p.body ?? '').join(' ');
+        g.questions.forEach((_, i) => {
+          if (!text.includes(`{{${i + 1}}}`)) errors.push(`${where}: thiếu chỗ trống {{${i + 1}}}`);
+        });
+      }
+      for (const q of g.questions) {
+        total += 1;
+        partCount[g.part] = (partCount[g.part] ?? 0) + 1;
+        const w = `${where}/${q.id}`;
+        if (ids.has(q.id)) errors.push(`${w}: trùng id`);
+        ids.add(q.id);
+        const n = g.part === 2 ? 3 : 4;
+        if (q.options?.length !== n) errors.push(`${w}: cần ${n} đáp án, có ${q.options?.length}`);
+        if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= (q.options?.length ?? 0)) errors.push(`${w}: answer không hợp lệ`);
+        if (!TAGS[q.tag]) errors.push(`${w}: tag "${q.tag}" chưa khai báo trong tags.js`);
+        if (!q.explain) errors.push(`${w}: thiếu explain`);
+        if (g.part === 5 && !q.stem?.includes('-------')) errors.push(`${w}: Part 5 cần chỗ trống -------`);
+        if ([3, 4, 7].includes(g.part) && !q.stem) errors.push(`${w}: thiếu stem`);
+        if (new Set(q.options ?? []).size !== (q.options?.length ?? 0)) errors.push(`${w}: đáp án trùng nhau`);
+      }
+    }
+  }
+}
+
+buildIndex(days);
+
+if (errors.length) {
+  console.error(`✗ ${errors.length} lỗi nội dung:`);
+  for (const e of errors) console.error('  - ' + e);
+  process.exit(1);
+}
+const parts = Object.entries(partCount).map(([p, c]) => `P${p}:${c}`).join(' ');
+console.log(`✓ ${days.length} ngày, ${setIds.size} bộ đề, ${total} câu hỏi (${parts})`);
