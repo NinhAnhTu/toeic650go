@@ -7,11 +7,11 @@
 Bài học tiếng Việt · đề theo format mới · sổ lỗi sai · flashcard · phiếu chấm đề sách ETS
 
 [![Deploy](https://github.com/NinhAnhTu/toeic650go/actions/workflows/deploy.yml/badge.svg)](https://github.com/NinhAnhTu/toeic650go/actions/workflows/deploy.yml)
-![React](https://img.shields.io/badge/React-18-1f1b16?logo=react&logoColor=61dafb)
-![Vite](https://img.shields.io/badge/Vite-5-1f1b16?logo=vite&logoColor=ffd62e)
-![License](https://img.shields.io/badge/license-MIT-0f766e)
+![React](https://img.shields.io/badge/React-18-101935?logo=react&logoColor=61dafb)
+![Vite](https://img.shields.io/badge/Vite-5-101935?logo=vite&logoColor=ffd62e)
+![License](https://img.shields.io/badge/license-MIT-2448d8)
 
-[**Mở web**](https://ninhanhtu.github.io/toeic650go/) · [Lộ trình](#lộ-trình-30-ngày) · [Chạy trên máy](#chạy-trên-máy) · [Thêm một ngày học](#thêm-một-ngày-học)
+[**Mở web**](https://ninhanhtu.github.io/toeic650go/) · [Lộ trình](#lộ-trình-30-ngày) · [Học quá 30 ngày](#học-quá-30-ngày) · [Chạy trên máy](#chạy-trên-máy) · [Thêm một ngày học](#thêm-một-ngày-học)
 
 <img src="docs/screenshots/today.png" alt="Trang Hôm nay: biểu đồ đường lên 650, thống kê và kế hoạch ngày" width="100%">
 
@@ -19,11 +19,11 @@ Bài học tiếng Việt · đề theo format mới · sổ lỗi sai · flashc
 
 ## Mục tiêu
 
-| | Hiện tại | Mục tiêu | Hạn |
-|---|---|---|---|
-| Tổng điểm | 400–500 | **650** | 30 ngày |
-| Listening | – | 350 | |
-| Reading | – | 300 | |
+|           | Hiện tại | Mục tiêu | Hạn     |
+| --------- | -------- | -------- | ------- |
+| Tổng điểm | 400–500  | **650**  | 30 ngày |
+| Listening | –        | 350      |         |
+| Reading   | –        | 300      |         |
 
 Đây là repo học tập cá nhân. Mỗi ngày học xong, người học bấm **Copy cho gia sư** và gửi Sổ lỗi. Bài của ngày hôm sau được soạn dựa trên đúng những lỗi đó và đẩy lên repo bằng một commit `feat(day-NN)`.
 
@@ -37,6 +37,7 @@ Bài học tiếng Việt · đề theo format mới · sổ lỗi sai · flashc
 - **Flashcard Leitner.** Ôn từ theo 5 hộp, khoảng cách 1, 2, 4, 7 và 14 ngày. Có phím tắt `Space` để lật thẻ, `1` và `2` để chấm nhớ.
 - **Phiếu ETS.** Làm đề trên sách ETS bản quyền, gõ `A` `B` `C` `D` để tô nhanh 200 câu rồi dán chuỗi đáp án từ answer key. Web chấm, quy đổi điểm và liệt kê câu sai theo part.
 - **Đường lên 650.** Biểu đồ điểm qua từng bài test, so với kế hoạch và mục tiêu.
+- **Lộ trình co giãn.** Chưa đạt 650 khi hết 30 ngày thì dời ngày thi, lộ trình tự thêm Ngày 31, 32… theo vòng tăng cường.
 - **Báo cáo cho gia sư.** Một nút copy toàn bộ điểm, chủ điểm yếu và câu sai thành văn bản để dán vào chat.
 - **Dữ liệu ở máy bạn.** Mọi thứ lưu trong `localStorage`. Có thể xuất hoặc nhập file backup JSON để học trên nhiều máy.
 
@@ -53,12 +54,12 @@ Bài học tiếng Việt · đề theo format mới · sổ lỗi sai · flashc
 
 ## Lộ trình 30 ngày
 
-| Tuần | Trọng tâm | Mốc |
-|---|---|---|
-| 1 · Nền móng | Test chẩn đoán. Part 5: từ loại, thì, hòa hợp chủ vị, giới từ, đại từ, liên từ. Mẹo Part 1–2 | Ngày 7: mini test |
-| 2 · Nghe hội thoại | Part 3–4: đọc trước câu hỏi, bắt keyword. Part 6. Mệnh đề quan hệ, so sánh, bị động | Ngày 14: thi thử 100 câu |
-| 3 · Đọc hiểu | Part 7: scan, paraphrase, đoạn kép và đoạn ba, quản lý 75 phút | Ngày 21: thi thử 100 câu |
-| 4 · Về đích | Full test 200 câu, chữa lỗi, từ vựng công sở, mẹo phòng thi | Ngày 24 và 27: full test |
+| Tuần               | Trọng tâm                                                                                    | Mốc                      |
+| ------------------ | -------------------------------------------------------------------------------------------- | ------------------------ |
+| 1 · Nền móng       | Test chẩn đoán. Part 5: từ loại, thì, hòa hợp chủ vị, giới từ, đại từ, liên từ. Mẹo Part 1–2 | Ngày 7: mini test        |
+| 2 · Nghe hội thoại | Part 3–4: đọc trước câu hỏi, bắt keyword. Part 6. Mệnh đề quan hệ, so sánh, bị động          | Ngày 14: thi thử 100 câu |
+| 3 · Đọc hiểu       | Part 7: scan, paraphrase, đoạn kép và đoạn ba, quản lý 75 phút                               | Ngày 21: thi thử 100 câu |
+| 4 · Về đích        | Full test 200 câu, chữa lỗi, từ vựng công sở, mẹo phòng thi                                  | Ngày 24 và 27: full test |
 
 **Một ngày học (khoảng 2,5 giờ):** 20 từ vựng (15′) → bài học (30′) → 40–60 câu luyện (60′) → chữa Sổ lỗi (30′) → ôn flashcard (15′).
 
@@ -67,6 +68,24 @@ Bài học tiếng Việt · đề theo format mới · sổ lỗi sai · flashc
 - [x] Ngày 1: Test chẩn đoán 60 câu, từ loại, 15 câu luyện, 20 từ văn phòng
 - [ ] Ngày 2: Thì động từ cơ bản · Part 1
 - [ ] Ngày 3–30: mở dần theo Sổ lỗi
+
+## Học quá 30 ngày
+
+Số ngày học bằng khoảng cách từ ngày bắt đầu tới ngày thi, tối thiểu 30. Hết 30 ngày mà điểm ước lượng chưa tới 650, hoặc còn 7 ngày mà vẫn thiếu điểm, trang Hôm nay hiện nút **Dời thêm 7 ngày** và **Dời thêm 14 ngày**. Cũng có thể đổi ngày thi bất kỳ trong Cài đặt.
+
+Từ Ngày 31, lộ trình chạy **vòng tăng cường** 7 ngày, lặp lại tới ngày thi:
+
+| Ngày trong vòng | Việc                             |
+| --------------- | -------------------------------- |
+| 1               | Ôn chủ điểm yếu nhất theo Sổ lỗi |
+| 2               | Part 3–4 tốc độ                  |
+| 3               | Part 5–6 tốc độ                  |
+| 4               | Part 7 đoạn kép, đoạn ba         |
+| 5               | Từ vựng và Sổ lỗi                |
+| 6               | Thi thử tăng cường               |
+| 7               | Chữa bài thi thử                 |
+
+Ngày sát ngày thi luôn là học nhẹ và mẹo phòng thi. Nếu phần dư sau Ngày 30 ngắn hơn 4 ngày, các ngày đó được gộp vào tuần về đích thay vì tách thành một tuần riêng.
 
 ## Chạy trên máy
 
@@ -79,14 +98,18 @@ npm install
 npm run dev            # http://localhost:5175/toeic650go/
 ```
 
-| Lệnh | Việc |
-|---|---|
-| `npm run dev` | Chạy bản phát triển |
+| Lệnh                    | Việc                                                              |
+| ----------------------- | ----------------------------------------------------------------- |
+| `npm run dev`           | Chạy bản phát triển                                               |
 | `npm run check:content` | Kiểm tra nội dung: id trùng, đáp án hợp lệ, tag, chỗ trống Part 6 |
-| `npm run build` | Build ra `dist/` |
-| `npm run preview` | Xem thử bản build |
+| `npm test`              | Chạy test Vitest cho quy đổi điểm, Leitner, lộ trình, chấm bài    |
+| `npm run lint`          | ESLint                                                            |
+| `npm run format`        | Định dạng code bằng Prettier                                      |
+| `npm run check`         | Chạy hết các bước kiểm tra như trên CI                            |
+| `npm run build`         | Build ra `dist/`                                                  |
+| `npm run preview`       | Xem thử bản build                                                 |
 
-Mỗi lần push lên `main`, GitHub Actions sẽ kiểm tra nội dung, build rồi deploy lên GitHub Pages. Lần đầu cần vào **Settings → Pages → Source** và chọn **GitHub Actions**.
+Mỗi lần push lên `main`, GitHub Actions kiểm tra nội dung, chạy lint, Prettier và test, build rồi deploy lên GitHub Pages. Lần đầu cần vào **Settings → Pages → Source** và chọn **GitHub Actions**.
 
 <img src="docs/screenshots/mobile.png" alt="Giao diện trên điện thoại" width="260" align="right">
 
@@ -95,16 +118,17 @@ Mỗi lần push lên `main`, GitHub Actions sẽ kiểm tra nội dung, build r
 ```
 src/
 ├── content/              # Nội dung học, tách khỏi giao diện
-│   ├── days/day-01.js    # Mỗi ngày một file: bài học, từ vựng, bộ đề
-│   ├── roadmap.js        # Lộ trình 30 ngày
+│   ├── days/day-01.js    # Mỗi ngày một file, tải riêng khi cần
+│   ├── roadmap.js        # Lộ trình 30 ngày và vòng tăng cường
 │   ├── tags.js           # Chủ điểm để thống kê lỗi
 │   └── resources.js      # Nguồn tài liệu và mẹo từng part
 ├── components/           # Layout, phiếu OMR, nhóm câu hỏi, tranh Part 1, biểu đồ…
 ├── pages/                # Hôm nay, Lộ trình, Ngày, Làm bài, Sổ lỗi, Từ vựng, Phiếu ETS…
 ├── store/                # Tiến độ học lưu trong localStorage
 ├── hooks/                # useSpeech (giọng đọc), useTimer, useLocalStorage…
-├── lib/                  # Chấm điểm, quy đổi điểm, Leitner, báo cáo cho gia sư
+├── lib/                  # Chấm điểm, quy đổi điểm, Leitner, lộ trình co giãn, báo cáo
 └── styles/               # tokens.css, base.css, pages.css
+tests/                    # Vitest
 scripts/check-content.mjs # Kiểm tra nội dung trước khi build
 ```
 
@@ -119,7 +143,9 @@ export default {
   day: 2,
   title: 'Thì động từ cơ bản',
   summary: 'Một đoạn ngắn mô tả mục tiêu của ngày',
-  plan: [{ step: 'lesson', label: 'Bài học: thì hiện tại và quá khứ', minutes: 30 } /* test, practice, vocab, review */],
+  plan: [
+    { step: 'lesson', label: 'Bài học: thì hiện tại và quá khứ', minutes: 30 } /* test, practice, vocab, review */,
+  ],
   lesson: { title: '…', intro: '…', sections: [{ heading: '…', paragraphs: [], table: { head: [], rows: [] } }] },
   vocab: [{ word: 'invoice', ipa: '/ˈɪnvɔɪs/', pos: 'n', vi: 'hóa đơn', example: '…' }],
   sets: [
@@ -170,7 +196,14 @@ File [day-01.js](src/content/days/day-01.js) có đủ ví dụ cho cả 7 part.
 
 React 18, Vite 5 và React Router 6 (HashRouter cho GitHub Pages), CSS thuần, Lucide icons, Web Speech API. Font Be Vietnam Pro và JetBrains Mono được tự host qua Fontsource.
 
-Thiết kế lấy cảm hứng từ tờ phiếu trả lời trắc nghiệm: nền giấy ấm, ô tô chì cho đáp án và một màu nhấn teal.
+Thiết kế lấy cảm hứng từ tờ đề và phiếu trả lời trắc nghiệm được chấm bằng nhiều loại bút. Mỗi màu có một nghĩa cố định:
+
+- **Xanh mực in** cho phần in sẵn trên phiếu, nút chính và Listening.
+- **Cam** cho Reading và các mốc thi thử.
+- **Vàng dạ quang** cho mục đang chọn, vạch 650 và từ khóa trong lời giải.
+- **Đỏ** cho câu sai, **xanh lá** cho câu đúng, **chì** cho ô đã tô.
+
+Lịch sử thay đổi xem ở [CHANGELOG.md](CHANGELOG.md).
 
 ## Giấy phép
 

@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import PageHeader from '../components/PageHeader.jsx';
 import EmptyState from '../components/EmptyState.jsx';
-import { ROADMAP } from '../content/roadmap.js';
+import { roadmapFor } from '../content/roadmap.js';
+import { totalDays } from '../lib/plan.js';
 import { SETS } from '../content/index.js';
 import { useProgress } from '../store/ProgressContext.jsx';
 import { formatClock, formatDate } from '../lib/dates.js';
@@ -12,7 +13,8 @@ const KIND = { diagnostic: 'Chẩn đoán', practice: 'Luyện tập', mock: 'Th
 export default function Tests() {
   const { state } = useProgress();
   const tests = Object.values(SETS).filter((s) => s.kind === 'diagnostic' || s.kind === 'mock');
-  const milestones = ROADMAP.filter((r) => r.milestone && r.day < 30);
+  const total = totalDays(state);
+  const milestones = Array.from({ length: total - 1 }, (_, i) => roadmapFor(i + 1, total)).filter((r) => r.milestone);
   const history = [...state.attempts].reverse();
 
   return (
@@ -109,7 +111,14 @@ export default function Tests() {
           </div>
         ) : (
           <div className="card">
-            <EmptyState title="Chưa có bài nào" action={<Link to="/lam-bai/d01-diagnostic" className="btn btn-primary">Làm test chẩn đoán</Link>}>
+            <EmptyState
+              title="Chưa có bài nào"
+              action={
+                <Link to="/lam-bai/d01-diagnostic" className="btn btn-primary">
+                  Làm test chẩn đoán
+                </Link>
+              }
+            >
               Điểm của từng lần làm bài sẽ hiện ở đây và trên biểu đồ ở trang Hôm nay.
             </EmptyState>
           </div>

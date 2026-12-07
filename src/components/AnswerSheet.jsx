@@ -15,7 +15,7 @@ export default function AnswerSheet({ rows, marks, keyMarks, onMark, onJump, rea
     <div className="omr">
       {sections.map((s) => (
         <div key={s.name} className="omr-section">
-          <div className="omr-label">{s.name}</div>
+          <div className={`omr-label ${s.name === 'Listening' ? 'listen' : 'read'}`}>{s.name}</div>
           <div className="omr-grid">
             {s.rows.map((r) => {
               const mine = marks[r.key];
@@ -23,7 +23,7 @@ export default function AnswerSheet({ rows, marks, keyMarks, onMark, onJump, rea
               const graded = keyMarks && correct != null;
               return (
                 <div key={r.key} className={`omr-row ${active === r.key ? 'active' : ''}`}>
-                  <button type="button" className="omr-num mono" onClick={() => onJump?.(r)} tabIndex={onJump ? 0 : -1}>
+                  <button type="button" className="omr-num code" onClick={() => onJump?.(r)} tabIndex={onJump ? 0 : -1}>
                     {r.number}
                   </button>
                   {Array.from({ length: r.choices }, (_, i) => {

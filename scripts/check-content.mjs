@@ -28,7 +28,8 @@ let total = 0;
 const partCount = {};
 for (const day of days) {
   for (const v of day.vocab ?? []) {
-    for (const k of ['word', 'ipa', 'pos', 'vi', 'example']) if (!v[k]) errors.push(`Ngày ${day.day}: từ "${v.word}" thiếu ${k}`);
+    for (const k of ['word', 'ipa', 'pos', 'vi', 'example'])
+      if (!v[k]) errors.push(`Ngày ${day.day}: từ "${v.word}" thiếu ${k}`);
   }
   for (const set of day.sets ?? []) {
     if (setIds.has(set.id)) errors.push(`Trùng set id ${set.id}`);
@@ -53,7 +54,8 @@ for (const day of days) {
         ids.add(q.id);
         const n = g.part === 2 ? 3 : 4;
         if (q.options?.length !== n) errors.push(`${w}: cần ${n} đáp án, có ${q.options?.length}`);
-        if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= (q.options?.length ?? 0)) errors.push(`${w}: answer không hợp lệ`);
+        if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= (q.options?.length ?? 0))
+          errors.push(`${w}: answer không hợp lệ`);
         if (!TAGS[q.tag]) errors.push(`${w}: tag "${q.tag}" chưa khai báo trong tags.js`);
         if (!q.explain) errors.push(`${w}: thiếu explain`);
         if (g.part === 5 && !q.stem?.includes('-------')) errors.push(`${w}: Part 5 cần chỗ trống -------`);
@@ -71,5 +73,7 @@ if (errors.length) {
   for (const e of errors) console.error('  - ' + e);
   process.exit(1);
 }
-const parts = Object.entries(partCount).map(([p, c]) => `P${p}:${c}`).join(' ');
+const parts = Object.entries(partCount)
+  .map(([p, c]) => `P${p}:${c}`)
+  .join(' ');
 console.log(`✓ ${days.length} ngày, ${setIds.size} bộ đề, ${total} câu hỏi (${parts})`);

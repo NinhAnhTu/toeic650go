@@ -34,7 +34,11 @@ export default function Practice() {
   if (set.total === 0)
     return (
       <>
-        <PageHeader back={{ to: '/so-loi', label: 'Sổ lỗi' }} title="Không còn câu sai" desc="Bạn đã thuộc hết các câu sai. Làm bài mới để có thêm dữ liệu." />
+        <PageHeader
+          back={{ to: '/so-loi', label: 'Sổ lỗi' }}
+          title="Không còn câu sai"
+          desc="Bạn đã thuộc hết các câu sai. Làm bài mới để có thêm dữ liệu."
+        />
       </>
     );
   return <Runner key={`${setId}-${reviewId ?? 'new'}`} set={set} past={past} />;
@@ -71,7 +75,10 @@ function Runner({ set, past }) {
     () => set.flat.map((e) => ({ key: e.q.id, number: e.number, part: e.group.part, choices: e.q.options.length })),
     [set]
   );
-  const keyMarks = useMemo(() => (submitted ? Object.fromEntries(set.flat.map((e) => [e.q.id, e.q.answer])) : null), [set, submitted]);
+  const keyMarks = useMemo(
+    () => (submitted ? Object.fromEntries(set.flat.map((e) => [e.q.id, e.q.answer])) : null),
+    [set, submitted]
+  );
 
   const onAnswer = (qid, i) => setAnswers((a) => ({ ...a, [qid]: i }));
   const onPlayed = (gid) => setPlays((p) => ({ ...p, [gid]: (p[gid] ?? 0) + 1 }));
@@ -150,7 +157,10 @@ function Runner({ set, past }) {
               <span className="muted">
                 Đã tô <b className="mono">{answered}</b>/{set.total} câu
               </span>
-              <RippleButton className="btn-primary btn-lg" onClick={() => (answered < set.total ? setConfirm(true) : submit())}>
+              <RippleButton
+                className="btn-primary btn-lg"
+                onClick={() => (answered < set.total ? setConfirm(true) : submit())}
+              >
                 Nộp bài
               </RippleButton>
             </div>
@@ -174,14 +184,24 @@ function Runner({ set, past }) {
                   )}
                 </div>
               </div>
-              <div className="sheet-clock mono">
+              <div className="sheet-clock code">
                 <Clock size={14} strokeWidth={1.5} />
-                {formatClock(submitted ? result.durationSec ?? 0 : elapsed)}
+                {formatClock(submitted ? (result.durationSec ?? 0) : elapsed)}
               </div>
             </div>
-            <AnswerSheet rows={rows} marks={answers} keyMarks={keyMarks} onMark={(r, i) => onAnswer(r.key, i)} onJump={jump} readOnly={submitted} />
+            <AnswerSheet
+              rows={rows}
+              marks={answers}
+              keyMarks={keyMarks}
+              onMark={(r, i) => onAnswer(r.key, i)}
+              onJump={jump}
+              readOnly={submitted}
+            />
             {!submitted && (
-              <RippleButton className="btn-primary sheet-submit" onClick={() => (answered < set.total ? setConfirm(true) : submit())}>
+              <RippleButton
+                className="btn-primary sheet-submit"
+                onClick={() => (answered < set.total ? setConfirm(true) : submit())}
+              >
                 Nộp bài
               </RippleButton>
             )}
@@ -194,7 +214,10 @@ function Runner({ set, past }) {
           <span className="muted">
             <b className="mono">{answered}</b>/{set.total} · <span className="mono">{formatClock(elapsed)}</span>
           </span>
-          <RippleButton className="btn-primary btn-sm" onClick={() => (answered < set.total ? setConfirm(true) : submit())}>
+          <RippleButton
+            className="btn-primary btn-sm"
+            onClick={() => (answered < set.total ? setConfirm(true) : submit())}
+          >
             Nộp bài
           </RippleButton>
         </div>
@@ -216,7 +239,8 @@ function Runner({ set, past }) {
         }
       >
         <p className="secondary">
-          Còn {set.total - answered} câu chưa tô. Trong phòng thi không bị trừ điểm khi sai, nên đừng bỏ trống câu nào: đoán vẫn hơn.
+          Còn {set.total - answered} câu chưa tô. Trong phòng thi không bị trừ điểm khi sai, nên đừng bỏ trống câu nào:
+          đoán vẫn hơn.
         </p>
       </Modal>
     </div>
@@ -245,11 +269,11 @@ function Summary({ attempt, set, onRestart, onCopy }) {
               </span>
             </div>
             <div className="summary-lr">
-              <span>
+              <span className="lr listen">
                 Listening <b className="mono">{est.l}</b>
                 <span className="muted"> / mục tiêu {TARGET_L}</span>
               </span>
-              <span>
+              <span className="lr read">
                 Reading <b className="mono">{est.r}</b>
                 <span className="muted"> / mục tiêu {TARGET_R}</span>
               </span>
@@ -301,7 +325,7 @@ function Summary({ attempt, set, onRestart, onCopy }) {
               <span className="mono">
                 {v.correct}/{v.total}
               </span>
-              <div className="bar">
+              <div className={`bar ${p <= 4 ? 'listen' : 'read'}`}>
                 <span style={{ width: `${(v.correct / v.total) * 100}%` }} />
               </div>
             </li>
@@ -319,7 +343,7 @@ function Summary({ attempt, set, onRestart, onCopy }) {
                 <span className="mono">
                   {t.correct}/{t.total}
                 </span>
-                <div className={`bar ${idx === 0 ? 'accent' : ''}`}>
+                <div className={`bar ${idx === 0 ? 'bad' : ''}`}>
                   <span style={{ width: `${(1 - t.rate) * 100}%` }} />
                 </div>
               </li>

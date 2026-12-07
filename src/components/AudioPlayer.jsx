@@ -8,7 +8,9 @@ export default function AudioPlayer({ id, lines, speech, plays = 0, onPlayed, st
   const locked = strict && !submitted && plays >= 1;
 
   if (!speech.supported) {
-    return <p className="audio-note">Trình duyệt không hỗ trợ đọc tiếng Anh. Hãy dùng Chrome hoặc Edge trên máy tính.</p>;
+    return (
+      <p className="audio-note">Trình duyệt không hỗ trợ đọc tiếng Anh. Hãy dùng Chrome hoặc Edge trên máy tính.</p>
+    );
   }
 
   const toggle = () => {
@@ -22,7 +24,12 @@ export default function AudioPlayer({ id, lines, speech, plays = 0, onPlayed, st
 
   return (
     <div className="audio">
-      <button type="button" className={`btn btn-sm ${playingThis ? '' : 'btn-primary'}`} onClick={toggle} disabled={locked && !playingThis}>
+      <button
+        type="button"
+        className={`btn btn-sm ${playingThis ? '' : 'btn-primary'}`}
+        onClick={toggle}
+        disabled={locked && !playingThis}
+      >
         {playingThis ? <Square size={14} strokeWidth={1.5} /> : <Headphones size={16} strokeWidth={1.5} />}
         {playingThis ? 'Dừng' : plays ? 'Nghe lại' : 'Nghe'}
       </button>

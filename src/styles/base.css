@@ -63,11 +63,23 @@ button {
 }
 
 ::selection {
-  background: rgba(15, 118, 110, 0.18);
+  background: var(--hl-soft);
+}
+
+/* Bút dạ quang cho từ khóa trong lời giải */
+mark {
+  color: inherit;
+  background: linear-gradient(transparent 38%, var(--hl-soft) 38%, var(--hl-soft) 92%, transparent 92%);
+  padding: 0 2px;
 }
 
 .mono {
-  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Font mã chỉ cho thứ giống máy: đồng hồ, phím tắt, số câu trên phiếu */
+.code {
+  font-family: var(--code);
   font-variant-numeric: tabular-nums;
 }
 
@@ -107,8 +119,8 @@ button {
   flex-direction: column;
   gap: 24px;
   padding: 20px 12px 16px;
-  border-right: 1px solid var(--line);
-  background: var(--sunken);
+  background: var(--navy);
+  color: var(--navy-text);
 }
 
 .brand {
@@ -127,7 +139,7 @@ button {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  border: 2px solid var(--text);
+  border: 2px solid currentColor;
   flex: none;
 }
 
@@ -136,7 +148,11 @@ button {
   position: absolute;
   inset: 3px;
   border-radius: 50%;
-  background: var(--text);
+  background: var(--hl);
+}
+
+.sidebar .brand {
+  color: #fff;
 }
 
 .nav {
@@ -150,7 +166,7 @@ button {
   margin-bottom: 8px;
   font-size: 12px;
   line-height: 16px;
-  color: var(--text-3);
+  color: var(--navy-muted);
 }
 
 .nav-link {
@@ -160,37 +176,60 @@ button {
   height: 36px;
   padding: 0 10px;
   border-radius: var(--r-md);
-  color: var(--text-2);
+  color: var(--navy-text);
   font-size: 14px;
-  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  transition:
+    background-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
 }
 
 .nav-link svg {
   flex: none;
-  color: var(--text-3);
+  color: var(--navy-muted);
   transition: color var(--t-fast) var(--ease);
 }
 
 .nav-link:hover {
-  background: rgba(31, 27, 22, 0.04);
-  color: var(--text);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
 }
 
+.nav-link:hover svg {
+  color: var(--navy-text);
+}
+
+/* Mục đang mở: tô dạ quang */
 .nav-link.active {
-  background: var(--surface);
-  color: var(--text);
-  box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--line);
+  background: var(--hl);
+  color: var(--navy);
+  font-weight: 500;
 }
 
 .nav-link.active svg {
-  color: var(--accent);
+  color: var(--navy);
 }
 
 .nav-count {
   margin-left: auto;
-  font-family: var(--mono);
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  display: inline-grid;
+  place-items: center;
   font-size: 12px;
-  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.nav-count.bad {
+  background: var(--bad);
+}
+
+.nav-link.active .nav-count {
+  color: var(--navy);
+  background: rgba(16, 25, 53, 0.12);
 }
 
 .sidebar-foot {
@@ -206,8 +245,7 @@ button {
   gap: 8px;
   padding: 12px;
   border-radius: var(--r-lg);
-  background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--line);
+  background: var(--navy-2);
 }
 
 .countdown-row {
@@ -215,13 +253,21 @@ button {
   justify-content: space-between;
   align-items: baseline;
   font-size: 13px;
-  color: var(--text-2);
+  color: var(--navy-muted);
 }
 
 .countdown-row b {
-  font-family: var(--mono);
   font-weight: 500;
-  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+
+.countdown .bar {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.countdown .bar > span {
+  background: var(--hl);
 }
 
 .main {
@@ -272,12 +318,13 @@ button {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
-    background: rgba(253, 251, 247, 0.94);
+    background: rgba(255, 255, 255, 0.94);
     backdrop-filter: blur(12px);
     border-top: 1px solid var(--line);
   }
 
   .tab {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -295,6 +342,16 @@ button {
 
   .tab.active svg {
     color: var(--accent);
+  }
+
+  .tab.active::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 24px;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: var(--hl);
   }
 }
 
@@ -365,7 +422,9 @@ button {
   position: relative;
   background: var(--surface);
   border-radius: var(--r-lg);
-  box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--line);
+  box-shadow:
+    var(--shadow-sm),
+    inset 0 0 0 1px var(--line);
   padding: 24px;
 }
 
@@ -419,9 +478,14 @@ button {
   white-space: nowrap;
   color: var(--text);
   background: var(--surface);
-  box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--line-strong);
-  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease),
-    transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+  box-shadow:
+    var(--shadow-sm),
+    inset 0 0 0 1px var(--line-strong);
+  transition:
+    background-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease),
+    transform var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease);
   user-select: none;
 }
 
@@ -440,23 +504,28 @@ button {
 }
 
 .btn-primary {
-  color: #fdfbf7;
-  background: var(--text);
-  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: #fff;
+  background: var(--accent);
+  box-shadow:
+    0 1px 2px rgba(26, 54, 173, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
 .btn-primary:hover {
-  background: #36302a;
+  background: var(--accent-ink);
 }
 
+/* Nút dạ quang: việc cần làm ngay */
 .btn-accent {
-  color: #fff;
-  background: var(--accent);
-  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: var(--navy);
+  background: var(--hl);
+  box-shadow:
+    0 1px 2px rgba(107, 82, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
 .btn-accent:hover {
-  background: var(--accent-ink);
+  background: #ffc61a;
 }
 
 .btn-ghost {
@@ -466,8 +535,8 @@ button {
 }
 
 .btn-ghost:hover {
-  background: rgba(31, 27, 22, 0.05);
-  color: var(--text);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
 }
 
 .btn-danger {
@@ -526,15 +595,17 @@ button {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  border: 1.5px solid var(--text-3);
-  font-family: var(--mono);
+  border: 1.5px solid var(--print);
   font-size: 12px;
   font-weight: 500;
   line-height: 1;
-  color: var(--text-2);
+  color: var(--accent);
   background: var(--surface);
-  transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease),
-    color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+  transition:
+    background-color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease),
+    transform var(--t-fast) var(--ease);
 }
 
 .bubble.sm {
@@ -547,18 +618,20 @@ button {
 /* Ô đã tô chì: tông chì đậm, chuyển nhẹ trong cùng một màu trung tính */
 .bubble.filled {
   border-color: var(--pencil);
-  color: rgba(253, 251, 247, 0.85);
+  color: rgba(255, 255, 255, 0.85);
   background: radial-gradient(circle at 35% 30%, var(--pencil-2), var(--pencil) 70%);
   animation: fill 220ms var(--ease);
 }
 
 .bubble.correct-ring {
-  box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--ok);
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 3.5px var(--ok);
 }
 
 .bubble.answer-key {
-  border-color: var(--ok);
-  color: var(--ok);
+  border: 2px solid var(--ok);
+  color: var(--ok-ink);
   background: var(--ok-soft);
 }
 
@@ -602,7 +675,9 @@ button {
   border-radius: var(--r-md);
   border: 1px solid var(--line-strong);
   background: var(--surface);
-  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+  transition:
+    border-color var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease);
 }
 
 .input:focus,
@@ -641,7 +716,7 @@ textarea.input {
   gap: 2px;
   padding: 3px;
   border-radius: var(--r-md);
-  background: rgba(31, 27, 22, 0.06);
+  background: rgba(16, 25, 53, 0.06);
 }
 
 .segmented button {
@@ -650,7 +725,9 @@ textarea.input {
   border-radius: 7px;
   font-size: 13px;
   color: var(--text-2);
-  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  transition:
+    background-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
 }
 
 .segmented button:hover {
@@ -673,22 +750,33 @@ textarea.input {
   border-radius: var(--r-sm);
   font-size: 12px;
   color: var(--text-2);
-  background: rgba(31, 27, 22, 0.05);
+  background: rgba(16, 25, 53, 0.05);
   white-space: nowrap;
 }
 
-.tag.accent {
+.tag.accent,
+.tag.listen {
   color: var(--accent-ink);
-  background: var(--accent-soft);
+  background: var(--accent-tint);
+}
+
+.tag.read {
+  color: var(--read-ink);
+  background: var(--read-soft);
+}
+
+.tag.hl {
+  color: var(--hl-ink);
+  background: var(--hl-soft);
 }
 
 .tag.ok {
-  color: #15803d;
+  color: var(--ok-ink);
   background: var(--ok-soft);
 }
 
 .tag.bad {
-  color: #b91c1c;
+  color: var(--bad-ink);
   background: var(--bad-soft);
 }
 
@@ -707,17 +795,19 @@ textarea.input {
   height: 20px;
   padding: 0 5px;
   border-radius: var(--r-xs);
-  font-family: var(--mono);
+  font-family: var(--code);
   font-size: 11px;
   color: var(--text-2);
   background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--line-strong), 0 1px 0 var(--line-strong);
+  box-shadow:
+    inset 0 0 0 1px var(--line-strong),
+    0 1px 0 var(--line-strong);
 }
 
 .bar {
   height: 6px;
   border-radius: 3px;
-  background: rgba(31, 27, 22, 0.07);
+  background: rgba(16, 25, 53, 0.07);
   overflow: hidden;
 }
 
@@ -725,13 +815,26 @@ textarea.input {
   display: block;
   height: 100%;
   border-radius: 3px;
-  background: rgba(31, 27, 22, 0.34);
+  background: rgba(16, 25, 53, 0.26);
   transform-origin: left;
   animation: grow 600ms var(--ease) backwards;
 }
 
-.bar.accent > span {
+.bar.accent > span,
+.bar.listen > span {
   background: var(--accent);
+}
+
+.bar.read > span {
+  background: var(--read);
+}
+
+.bar.bad > span {
+  background: var(--bad);
+}
+
+.bar.ok > span {
+  background: var(--ok);
 }
 
 @keyframes grow {
@@ -779,8 +882,8 @@ textarea.input {
   padding: 10px 16px;
   border-radius: var(--r-md);
   font-size: 14px;
-  color: #fdfbf7;
-  background: var(--text);
+  color: #fff;
+  background: var(--navy);
   box-shadow: var(--shadow-lg);
   transform: translateX(-50%);
   animation: toastIn var(--t-menu) var(--ease);
@@ -810,7 +913,7 @@ textarea.input {
   display: grid;
   place-items: center;
   padding: 24px;
-  background: rgba(31, 27, 22, 0.32);
+  background: rgba(16, 25, 53, 0.32);
   animation: fadeIn var(--t-menu) var(--ease);
 }
 
@@ -848,11 +951,13 @@ textarea.input {
   height: 32px;
   border-radius: 8px;
   color: var(--text-3);
-  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  transition:
+    background-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
 }
 
 .modal-close:hover {
-  background: rgba(31, 27, 22, 0.05);
+  background: rgba(16, 25, 53, 0.05);
   color: var(--text);
 }
 

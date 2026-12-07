@@ -1,24 +1,29 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
-import PageHeader from '../components/PageHeader.jsx';
+import { ArrowRight, CalendarPlus } from 'lucide-react';
 import ScoreChart from '../components/ScoreChart.jsx';
 import DayPlan from '../components/DayPlan.jsx';
 import RippleButton from '../components/RippleButton.jsx';
+import { useNotify } from '../components/Toast.jsx';
 import { useProgress } from '../store/ProgressContext.jsx';
-import { DAYS, getDay, roadmapOf } from '../content/index.js';
+import { DAYS, getDay } from '../content/index.js';
+import { roadmapFor } from '../content/roadmap.js';
 import { dueVocab, openMistakes, scorePoints, weakTags } from '../lib/analytics.js';
-import { dayNumber, diffDays, formatLong, streak, toKey } from '../lib/dates.js';
+import { formatDate, formatLong, streak, toKey } from '../lib/dates.js';
+import { currentDay, daysLeft, extendedExamDate, totalDays } from '../lib/plan.js';
 import { TARGET } from '../lib/scoring.js';
 
-
 export default function Today() {
-  const { state } = useProgress();
+  const { state, update } = useProgress();
   const navigate = useNavigate();
+  const notify = useNotify();
   const today = toKey();
-  const dayNo = Math.min(30, Math.max(1, dayNumber(state.startDate, today)));
+  const total = totalDays(state);
+  const dayNo = currentDay(state, today);
+  const left = daysLeft(state, today);
 
   // Ngày nên học: ngày đầu tiên đã có nội dung mà chưa xong, không vượt quá hôm nay
-  const unfinished = DAYS.find((d) => d.day <= dayNo && !d.plan.every((p) => state.days[d.day]?.[p.step]));
+  const isDone = (d) => d.plan.every((p) => state.days[d.day]?.[p.step]);
+  const unfinished = DAYS.find((d) => d.day <= dayNo && !isDone(d));
   const focus = unfinished ?? getDay(dayNo) ?? DAYS[DAYS.length - 1];
   const points = scorePoints(state);
   const latest = points[points.length - 1];
@@ -26,65 +31,162 @@ export default function Today() {
   const maxWeak = weak[0]?.count ?? 1;
   const mistakes = openMistakes(state).length;
   const due = dueVocab(state).length;
-  const left = Math.max(0, diffDays(today, state.examDate));
   const run = streak(state.studyLog, today);
-  const contentLagging = !getDay(dayNo);
+  const plan = roadmapFor(Math.min(dayNo, total), total);
+  const boost = dayNo > 30 && dayNo <= total;
+
+  const extend = (n) => {
+    const examDate = extendedExamDate(state, n, today);
+    update({ examDate });
+    notify(`Đã dời ngày thi sang ${formatDate(examDate)}. Lộ trình có thêm vòng tăng cường`);
+  };
+
+  const dayState = (n) => {
+    const d = getDay(n);
+    if (d && isDone(d)) return 'done';
+    if (state.days[n]?.opened) return 'started';
+    return '';
+  };
+
+  let desc;
+  if (!latest) desc = 'Bắt đầu bằng bài test chẩn đoán 60 câu để có điểm xuất phát.';
+  else if (latest.total >= TARGET)
+    desc = `Điểm ước lượng ${latest.total} đã chạm mục tiêu. Giữ nhịp và ôn Sổ lỗi để chắc điểm.`;
+  else desc = `Còn ${TARGET - latest.total} điểm nữa để đạt ${TARGET}. Học xong bài hôm nay rồi chữa câu sai.`;
+
+  const examPassed = left < 0;
+  const behind = latest && latest.total < TARGET && left >= 0 && left <= 7;
 
   return (
     <>
-      <PageHeader
-        eyebrow={formatLong(today)}
-        title={`Ngày ${dayNo} trên 30`}
-        desc={
-          latest
-            ? latest.total >= TARGET
-              ? `Điểm ước lượng ${latest.total} đã chạm mục tiêu. Giữ nhịp và ôn Sổ lỗi để chắc điểm.`
-              : `Còn ${TARGET - latest.total} điểm nữa để đạt ${TARGET}. Học xong bài hôm nay rồi chữa câu sai.`
-            : 'Bắt đầu bằng bài test chẩn đoán 60 câu để có điểm xuất phát.'
-        }
-        actions={
-          focus && (
-            <RippleButton className="btn-primary btn-lg" onClick={() => navigate(`/ngay/${focus.day}`)}>
+      <section className="hero rise">
+        <div className="hero-top">
+          <div className="hero-text">
+            <div className="hero-eyebrow">
+              {formatLong(today)}
+              {boost && <span className="hero-chip">Vòng tăng cường</span>}
+            </div>
+            <h1 className="hero-title">
+              Ngày {Math.min(dayNo, total)} trên {total}
+            </h1>
+            <p className="hero-desc">{desc}</p>
+          </div>
+          <div className="hero-score" aria-live="polite">
+            {latest ? (
+              <>
+                <span key={latest.total} className="hero-score-num bump">
+                  {latest.total}
+                </span>
+                <span className="hero-score-label">
+                  điểm ước lượng · L {latest.l} · R {latest.r}
+                </span>
+              </>
+            ) : (
+              <span className="hero-score-label">Chưa có điểm</span>
+            )}
+          </div>
+        </div>
+
+        <ol className="hero-days" aria-label={`Tiến độ ${total} ngày`} style={{ '--n': total }}>
+          {Array.from({ length: total }, (_, i) => {
+            const n = i + 1;
+            const r = roadmapFor(n, total);
+            const cls = [
+              'hero-day',
+              dayState(n),
+              n === dayNo ? 'today' : '',
+              r?.milestone ? 'milestone' : '',
+              n > 30 ? 'boost' : '',
+            ];
+            return <li key={n} className={cls.join(' ')} title={`Ngày ${n}: ${r?.title ?? ''}`} />;
+          })}
+        </ol>
+
+        <div className="hero-actions">
+          {focus && (
+            <RippleButton className="btn-accent btn-lg" onClick={() => navigate(`/ngay/${focus.day}`)}>
               Vào bài Ngày {focus.day}
               <ArrowRight size={16} strokeWidth={1.5} />
             </RippleButton>
-          )
-        }
-      />
+          )}
+          <Link to="/lo-trinh" className="btn btn-lg btn-on-dark">
+            Xem lộ trình
+          </Link>
+        </div>
+      </section>
 
-      <section className="card chart-card rise">
+      {(examPassed || behind) && (
+        <section className="notice rise" style={{ '--i': 1 }}>
+          <CalendarPlus size={20} strokeWidth={1.5} className="notice-icon" />
+          <div className="notice-text">
+            <div className="card-title">
+              {examPassed ? 'Ngày thi đã qua' : `Còn ${left} ngày, thiếu ${TARGET - latest.total} điểm`}
+            </div>
+            <p className="secondary">
+              {examPassed
+                ? 'Nếu bạn chưa thi hoặc muốn thi lại, đặt ngày thi mới. Lộ trình sẽ có thêm vòng tăng cường theo Sổ lỗi.'
+                : 'Nếu chưa chắc đạt 650, dời ngày thi để có thêm vòng tăng cường: mỗi ngày ôn đúng chủ điểm còn sai, thi thử mỗi tuần.'}
+            </p>
+          </div>
+          <div className="btn-row">
+            <button className="btn btn-accent" onClick={() => extend(14)}>
+              Dời thêm 14 ngày
+            </button>
+            {!examPassed && (
+              <button className="btn" onClick={() => extend(7)}>
+                Dời thêm 7 ngày
+              </button>
+            )}
+          </div>
+        </section>
+      )}
+
+      <section className="card chart-card rise" style={{ '--i': 2 }}>
         <div className="chart-head">
           <div>
             <div className="card-title">Đường lên {TARGET}</div>
-            <p className="muted chart-sub">Điểm ước lượng sau mỗi bài test và đề ETS đã chấm. Nét đứt là kế hoạch.</p>
+            <p className="muted chart-sub">
+              Điểm ước lượng sau mỗi bài test và đề ETS đã chấm. Nét đứt là kế hoạch tới ngày thi.
+            </p>
           </div>
-          {latest ? (
-            <div className="chart-figure">
-              <span key={latest.total} className="bump mono">
-                {latest.total}
-              </span>
-              <span className="muted">
-                L <b className="mono">{latest.l}</b> · R <b className="mono">{latest.r}</b>
-              </span>
-            </div>
-          ) : (
-            <div className="chart-figure empty-figure">
-              <span className="muted">Chưa có điểm</span>
-            </div>
-          )}
+          <div className="chart-legend">
+            <span>
+              <i className="lg-actual" /> Điểm của bạn
+            </span>
+            <span>
+              <i className="lg-plan" /> Kế hoạch
+            </span>
+            <span>
+              <i className="lg-target" /> Mục tiêu
+            </span>
+          </div>
         </div>
-        <ScoreChart points={points} today={dayNo} />
+        <ScoreChart points={points} today={dayNo} total={total} />
       </section>
 
       <section className="stats">
-        <Stat i={1} label="Câu sai cần ôn" value={mistakes} note={mistakes ? 'chưa thuộc' : 'sạch Sổ lỗi'} to="/so-loi" />
-        <Stat i={2} label="Từ đến hạn ôn" value={due} note="thẻ hôm nay" to="/tu-vung" />
-        <Stat i={3} label="Chuỗi ngày học" value={run} note={run ? 'ngày liên tiếp' : 'bắt đầu hôm nay'} />
-        <Stat i={4} label="Còn tới ngày thi" value={left} note="ngày" to="/cai-dat" />
+        <Stat
+          i={3}
+          tone="bad"
+          label="Câu sai cần ôn"
+          value={mistakes}
+          note={mistakes ? 'chưa thuộc' : 'Sổ lỗi đang trống'}
+          to="/so-loi"
+        />
+        <Stat i={4} tone="read" label="Từ đến hạn ôn" value={due} note="thẻ hôm nay" to="/tu-vung" />
+        <Stat i={5} tone="hl" label="Chuỗi ngày học" value={run} note={run ? 'ngày liên tiếp' : 'bắt đầu hôm nay'} />
+        <Stat
+          i={6}
+          tone="listen"
+          label="Còn tới ngày thi"
+          value={Math.max(0, left)}
+          note={formatDate(state.examDate)}
+          to="/cai-dat"
+        />
       </section>
 
       <section className="split">
-        <div className="card rise" style={{ '--i': 2 }}>
+        <div className="card rise" style={{ '--i': 6 }}>
           <div className="card-head">
             <div>
               <div className="eyebrow">Ngày {focus.day}</div>
@@ -95,19 +197,20 @@ export default function Today() {
             </Link>
           </div>
           <DayPlan day={focus} />
-          {contentLagging && (
+          {!getDay(dayNo) && plan && (
             <p className="muted plan-note">
-              Nội dung Ngày {dayNo} ({roadmapOf(dayNo)?.title}) sẽ mở sau buổi học với gia sư. Trong lúc chờ, hoàn thành các ngày trước và ôn Sổ lỗi.
+              Bài Ngày {dayNo} ({plan.title}) sẽ mở sau khi gia sư xem Sổ lỗi của bạn. Trong lúc chờ, hoàn thành các
+              ngày trước và ôn câu sai.
             </p>
           )}
         </div>
 
-        <div className="card rise" style={{ '--i': 3 }}>
+        <div className="card rise" style={{ '--i': 6 }}>
           <div className="card-head">
             <div className="card-title">Chủ điểm hay sai</div>
             {weak.length > 0 && (
-              <Link to="/so-loi" className="muted small-link">
-                Sổ lỗi
+              <Link to="/so-loi" className="small-link">
+                Mở Sổ lỗi
               </Link>
             )}
           </div>
@@ -117,7 +220,7 @@ export default function Today() {
                 <li key={w.tag}>
                   <span>{w.name}</span>
                   <span className="mono">{w.count}</span>
-                  <div className={`bar ${i === 0 ? 'accent' : ''}`}>
+                  <div className={`bar ${i === 0 ? 'bad' : ''}`}>
                     <span style={{ width: `${(w.count / maxWeak) * 100}%` }} />
                   </div>
                 </li>
@@ -132,7 +235,7 @@ export default function Today() {
   );
 }
 
-function Stat({ label, value, note, to, i }) {
+function Stat({ label, value, note, to, i, tone }) {
   const body = (
     <>
       <div className="stat-label">{label}</div>
@@ -141,15 +244,16 @@ function Stat({ label, value, note, to, i }) {
           {value}
         </span>
       </div>
-      <div className="stat-note muted">{note}</div>
+      <div className="stat-note">{note}</div>
     </>
   );
+  const cls = `card stat stat-${tone} rise`;
   return to ? (
-    <Link to={to} className="card stat rise is-link" style={{ '--i': i }}>
+    <Link to={to} className={`${cls} is-link`} style={{ '--i': i }}>
       {body}
     </Link>
   ) : (
-    <div className="card stat rise" style={{ '--i': i }}>
+    <div className={cls} style={{ '--i': i }}>
       {body}
     </div>
   );

@@ -45,7 +45,9 @@ export function ProgressProvider({ children }) {
 
   const openDay = useCallback(
     (day) =>
-      setState((s) => (s.days[day]?.opened ? s : { ...s, days: { ...s.days, [day]: { ...(s.days[day] ?? {}), opened: true } } })),
+      setState((s) =>
+        s.days[day]?.opened ? s : { ...s, days: { ...s.days, [day]: { ...(s.days[day] ?? {}), opened: true } } }
+      ),
     [setState]
   );
 
@@ -92,7 +94,10 @@ export function ProgressProvider({ children }) {
         const drafts = { ...s.drafts };
         delete drafts[attempt.setId];
         const days = attempt.day
-          ? { ...s.days, [attempt.day]: { ...(s.days[attempt.day] ?? {}), [attempt.step ?? 'practice']: true, opened: true } }
+          ? {
+              ...s.days,
+              [attempt.day]: { ...(s.days[attempt.day] ?? {}), [attempt.step ?? 'practice']: true, opened: true },
+            }
           : s.days;
         return { ...s, attempts: [...s.attempts, attempt], mistakes, drafts, days, studyLog: logStudy(s) };
       }),
@@ -101,7 +106,9 @@ export function ProgressProvider({ children }) {
 
   const setMastered = useCallback(
     (qid, mastered) =>
-      setState((s) => (s.mistakes[qid] ? { ...s, mistakes: { ...s.mistakes, [qid]: { ...s.mistakes[qid], mastered } } } : s)),
+      setState((s) =>
+        s.mistakes[qid] ? { ...s, mistakes: { ...s.mistakes, [qid]: { ...s.mistakes[qid], mastered } } } : s
+      ),
     [setState]
   );
 
@@ -139,7 +146,10 @@ export function ProgressProvider({ children }) {
     [setState]
   );
 
-  const reset = useCallback(() => setState({ ...EMPTY, startDate: toKey(), examDate: addDays(toKey(), 29) }), [setState]);
+  const reset = useCallback(
+    () => setState({ ...EMPTY, startDate: toKey(), examDate: addDays(toKey(), 29) }),
+    [setState]
+  );
 
   const value = useMemo(
     () => ({
@@ -158,7 +168,22 @@ export function ProgressProvider({ children }) {
       importData,
       reset,
     }),
-    [state, markStep, openDay, saveDraft, clearDraft, addAttempt, setMastered, reviewWord, saveEts, deleteEts, updateSettings, update, importData, reset]
+    [
+      state,
+      markStep,
+      openDay,
+      saveDraft,
+      clearDraft,
+      addAttempt,
+      setMastered,
+      reviewWord,
+      saveEts,
+      deleteEts,
+      updateSettings,
+      update,
+      importData,
+      reset,
+    ]
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

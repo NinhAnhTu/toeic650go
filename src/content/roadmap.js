@@ -1,4 +1,5 @@
-// Lộ trình 30 ngày. Ngày nào có file trong ./days thì mở được.
+// Lộ trình gốc 30 ngày. Ngày nào có file trong ./days thì mở được.
+// Học quá 30 ngày (dời ngày thi) thì dùng roadmapFor/weeksFor ở cuối file.
 export const WEEKS = [
   { week: 1, from: 1, to: 7, title: 'Nền móng', note: 'Chẩn đoán, ngữ pháp lõi Part 5, mẹo Part 1–2' },
   { week: 2, from: 8, to: 14, title: 'Nghe hội thoại', note: 'Part 3–4, Part 6, các cấu trúc hay gặp' },
@@ -38,3 +39,50 @@ export const ROADMAP = [
   { day: 29, title: 'Học nhẹ, mẹo phòng thi', focus: 'Sổ lỗi' },
   { day: 30, title: 'Ngày thi', focus: 'Nghỉ ngơi', milestone: true },
 ];
+
+// Vòng tăng cường lặp lại mỗi 7 ngày sau ngày 30
+const BOOST_CYCLE = [
+  { title: 'Ôn chủ điểm yếu nhất', focus: 'Theo Sổ lỗi' },
+  { title: 'Part 3–4 tốc độ', focus: 'Listening' },
+  { title: 'Part 5–6 tốc độ', focus: 'Reading' },
+  { title: 'Part 7 đoạn kép, đoạn ba', focus: 'Reading' },
+  { title: 'Từ vựng và Sổ lỗi', focus: 'Ôn tập' },
+  { title: 'Thi thử tăng cường', focus: 'Thi thử', milestone: true },
+  { title: 'Chữa bài thi thử', focus: 'Sổ lỗi' },
+];
+
+// Kế hoạch của ngày n khi lộ trình dài `total` ngày
+export function roadmapFor(n, total = 30) {
+  if (n < 1 || n > total) return null;
+  if (n === total) return { day: n, title: 'Ngày thi', focus: 'Nghỉ ngơi', milestone: true };
+  if (total > 30) {
+    if (n === total - 1) return { day: n, title: 'Học nhẹ, mẹo phòng thi', focus: 'Sổ lỗi' };
+    if (n === 29) return { day: n, title: 'Ôn chủ điểm yếu nhất', focus: 'Theo Sổ lỗi' };
+    if (n === 30) return { day: n, title: 'Tổng kết 30 ngày', focus: 'Đánh giá, vào vòng tăng cường' };
+    if (n > 30) return { day: n, ...BOOST_CYCLE[(n - 31) % BOOST_CYCLE.length], boost: true };
+  }
+  return ROADMAP.find((r) => r.day === n) ?? null;
+}
+
+export function weeksFor(total = 30) {
+  const weeks = [...WEEKS];
+  // Dư dưới 4 ngày sau ngày 30 thì kéo dài tuần về đích thay vì mở tuần mới
+  if (total > 30 && total - 30 < 4) {
+    weeks[3] = { ...weeks[3], to: total };
+    return weeks;
+  }
+  for (let from = 31, w = 5; from <= total; from += 7, w += 1) {
+    // Phần lẻ dưới 4 ngày ở cuối gộp vào tuần trước cho khỏi thành một tuần cụt
+    const to = total - (from + 6) < 4 ? total : from + 6;
+    weeks.push({
+      week: w,
+      from,
+      to,
+      title: 'Vòng tăng cường',
+      note: 'Ôn đúng chủ điểm còn sai, thi thử mỗi tuần',
+      boost: true,
+    });
+    if (to === total) break;
+  }
+  return weeks;
+}

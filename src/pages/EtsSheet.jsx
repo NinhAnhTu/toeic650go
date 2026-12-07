@@ -101,7 +101,14 @@ function SheetList() {
 
       {sheets.length === 0 ? (
         <div className="card">
-          <EmptyState title="Chưa có phiếu nào" action={<button className="btn btn-primary" onClick={() => setOpen(true)}>Tạo phiếu đầu tiên</button>}>
+          <EmptyState
+            title="Chưa có phiếu nào"
+            action={
+              <button className="btn btn-primary" onClick={() => setOpen(true)}>
+                Tạo phiếu đầu tiên
+              </button>
+            }
+          >
             Mỗi phiếu ứng với một đề trong sách, ví dụ ETS 2024 · Test 1.
           </EmptyState>
         </div>
@@ -127,7 +134,11 @@ function SheetList() {
                       tô {marked}/{total} · key {keyed}/{total}
                     </span>
                   )}
-                  <button className="btn btn-ghost btn-icon" onClick={() => setToDelete(e)} aria-label={`Xóa ${e.name}`}>
+                  <button
+                    className="btn btn-ghost btn-icon"
+                    onClick={() => setToDelete(e)}
+                    aria-label={`Xóa ${e.name}`}
+                  >
                     <Trash2 size={16} strokeWidth={1.5} />
                   </button>
                 </div>
@@ -155,12 +166,19 @@ function SheetList() {
         <div className="form">
           <label className="field">
             <span className="field-label">Tên đề</span>
-            <input className="input" autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder="ETS 2024 · Test 1" onKeyDown={(e) => e.key === 'Enter' && create()} />
+            <input
+              className="input"
+              autoFocus
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="ETS 2024 · Test 1"
+              onKeyDown={(e) => e.key === 'Enter' && create()}
+            />
           </label>
           <div className="field">
             <span className="field-label">Phạm vi</span>
             <div className="segmented">
-              {Object.entries(SCOPES).map(([k, s]) => (
+              {Object.keys(SCOPES).map((k) => (
                 <button key={k} className={scope === k ? 'on' : ''} onClick={() => setScope(k)}>
                   {k === 'full' ? 'Full 200' : k === 'listening' ? 'Listening' : 'Reading'}
                 </button>
@@ -307,18 +325,32 @@ function Editor({ id }) {
               {phase === 'answers'
                 ? 'Tô đáp án bạn đã chọn khi làm đề trên sách.'
                 : 'Nhập đáp án đúng từ phần answer key ở cuối sách.'}{' '}
-              Bấm số câu để chọn, rồi gõ <span className="kbd">A</span> <span className="kbd">B</span> <span className="kbd">C</span> <span className="kbd">D</span> để tô và tự sang câu kế. <span className="kbd">←</span>
+              Bấm số câu để chọn, rồi gõ <span className="kbd">A</span> <span className="kbd">B</span>{' '}
+              <span className="kbd">C</span> <span className="kbd">D</span> để tô và tự sang câu kế.{' '}
+              <span className="kbd">←</span>
               <span className="kbd">→</span> để di chuyển, <span className="kbd">⌫</span> để xóa.
             </p>
             {phase === 'key' && (
               <div className="paste">
                 <label className="field">
                   <span className="field-label">Dán chuỗi đáp án</span>
-                  <input className="input mono" value={paste} onChange={(e) => setPaste(e.target.value)} placeholder="ABDCA BCDAB …" />
+                  <input
+                    className="input mono"
+                    value={paste}
+                    onChange={(e) => setPaste(e.target.value)}
+                    placeholder="ABDCA BCDAB …"
+                  />
                 </label>
                 <label className="field paste-from">
                   <span className="field-label">Từ câu</span>
-                  <input className="input mono" type="number" min={rows[0].number} max={rows[rows.length - 1].number} value={pasteFrom} onChange={(e) => setPasteFrom(e.target.value)} />
+                  <input
+                    className="input mono"
+                    type="number"
+                    min={rows[0].number}
+                    max={rows[rows.length - 1].number}
+                    value={pasteFrom}
+                    onChange={(e) => setPasteFrom(e.target.value)}
+                  />
                 </label>
                 <button className="btn" onClick={applyPaste} disabled={!paste.trim()}>
                   Điền
@@ -342,7 +374,16 @@ function Editor({ id }) {
             </div>
           </div>
           <div className="card ets-sheet">
-            <AnswerSheet rows={rows} marks={marks} onMark={(r, i) => { setActive(r.key); mark(r.number, marks[r.number] === i ? null : i); }} onJump={(r) => setActive(r.key)} active={active} />
+            <AnswerSheet
+              rows={rows}
+              marks={marks}
+              onMark={(r, i) => {
+                setActive(r.key);
+                mark(r.number, marks[r.number] === i ? null : i);
+              }}
+              onJump={(r) => setActive(r.key)}
+              active={active}
+            />
           </div>
         </div>
       ) : (
@@ -365,16 +406,24 @@ function EtsResult({ entry, graded, rows }) {
           <div className="summary-lr">
             {est.l != null && (
               <span>
-                Listening <b className="mono">{est.l}</b> <span className="muted mono">({lc}/{lt})</span>
+                Listening <b className="mono">{est.l}</b>{' '}
+                <span className="muted mono">
+                  ({lc}/{lt})
+                </span>
               </span>
             )}
             {est.r != null && (
               <span>
-                Reading <b className="mono">{est.r}</b> <span className="muted mono">({rc}/{rt})</span>
+                Reading <b className="mono">{est.r}</b>{' '}
+                <span className="muted mono">
+                  ({rc}/{rt})
+                </span>
               </span>
             )}
           </div>
-          <p className="muted summary-meta">Quy đổi theo bảng trung bình, đề thật có thể lệch khoảng ±25 điểm mỗi phần.</p>
+          <p className="muted summary-meta">
+            Quy đổi theo bảng trung bình, đề thật có thể lệch khoảng ±25 điểm mỗi phần.
+          </p>
         </div>
         <div className="summary-col">
           <div className="summary-label">Theo part</div>
@@ -408,7 +457,9 @@ function EtsResult({ entry, graded, rows }) {
             ) : null;
           })}
           {!wrong.length && <p className="muted">Không sai câu nào.</p>}
-          <p className="summary-tip secondary">Copy báo cáo ở Sổ lỗi để gửi gia sư, kèm câu hỏi trong sách nếu cần giảng chi tiết.</p>
+          <p className="summary-tip secondary">
+            Copy báo cáo ở Sổ lỗi để gửi gia sư, kèm câu hỏi trong sách nếu cần giảng chi tiết.
+          </p>
         </div>
       </section>
       <div className="card ets-sheet">

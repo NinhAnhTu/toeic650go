@@ -1,14 +1,16 @@
 import { Link } from 'react-router-dom';
-import { ChevronRight, Lock } from 'lucide-react';
+import { CalendarPlus, ChevronRight, Lock } from 'lucide-react';
 import PageHeader from '../components/PageHeader.jsx';
-import { ROADMAP, WEEKS } from '../content/roadmap.js';
+import { roadmapFor, weeksFor } from '../content/roadmap.js';
 import { getDay } from '../content/index.js';
 import { useProgress } from '../store/ProgressContext.jsx';
-import { addDays, dayNumber, formatDate, toKey } from '../lib/dates.js';
+import { formatDate, toKey } from '../lib/dates.js';
+import { currentDay, dateOfDay, totalDays } from '../lib/plan.js';
 
 export default function Roadmap() {
   const { state } = useProgress();
-  const today = Math.min(30, Math.max(1, dayNumber(state.startDate, toKey())));
+  const total = totalDays(state);
+  const today = currentDay(state, toKey());
 
   const status = (n) => {
     const day = getDay(n);
@@ -22,20 +24,26 @@ export default function Roadmap() {
   return (
     <>
       <PageHeader
-        eyebrow={`Bắt đầu ${formatDate(state.startDate)} · thi ${formatDate(state.examDate)}`}
-        title="Lộ trình 30 ngày"
-        desc="Mục tiêu Listening 350 và Reading 300. Mỗi ngày khoảng 2,5 giờ. Bài của ngày mới được soạn theo Sổ lỗi của bạn."
+        eyebrow={`Bắt đầu ${formatDate(state.startDate)}, thi ${formatDate(state.examDate)}`}
+        title={`Lộ trình ${total} ngày`}
+        desc="Mục tiêu Listening 350 và Reading 300, mỗi ngày khoảng 2,5 giờ. Bài của ngày mới được soạn theo Sổ lỗi của bạn. Dời ngày thi trong Cài đặt thì lộ trình tự thêm vòng tăng cường."
+        actions={
+          <Link to="/cai-dat" className="btn">
+            <CalendarPlus size={16} strokeWidth={1.5} />
+            Đổi ngày thi
+          </Link>
+        }
       />
       <div className="weeks">
-        {WEEKS.map((w) => (
-          <section key={w.week} className="week">
+        {weeksFor(total).map((w) => (
+          <section key={w.week} className={`week ${w.boost ? 'boost' : ''}`}>
             <div className="week-head">
-              <div className="eyebrow">Tuần {w.week}</div>
+              <div className="week-no">Tuần {w.week}</div>
               <h2 className="section-title">{w.title}</h2>
               <p className="muted">{w.note}</p>
             </div>
             <ol className="card day-list">
-              {ROADMAP.filter((r) => r.day >= w.from && r.day <= w.to).map((r, i) => {
+              {Array.from({ length: w.to - w.from + 1 }, (_, i) => roadmapFor(w.from + i, total)).map((r, i) => {
                 const s = status(r.day);
                 const isToday = r.day === today;
                 const row = (
@@ -44,12 +52,12 @@ export default function Roadmap() {
                     <span className={`day-dot ${s.kind}`} aria-hidden="true" />
                     <span className="day-text">
                       <span className="day-title">
-                        {r.title}
-                        {isToday && <span className="tag accent">Hôm nay</span>}
-                        {r.milestone && <span className="tag">Mốc</span>}
+                        {getDay(r.day)?.title ?? r.title}
+                        {isToday && <span className="tag hl">Hôm nay</span>}
+                        {r.milestone && <span className="tag read">Mốc</span>}
                       </span>
                       <span className="muted day-focus">
-                        {r.focus} · <span className="mono">{formatDate(addDays(state.startDate, r.day - 1))}</span>
+                        {r.focus}, {formatDate(dateOfDay(state, r.day))}
                       </span>
                     </span>
                     <span className="day-state muted">

@@ -1,52 +1,82 @@
 /*
-  Design tokens: phòng thi và phiếu trả lời.
-  Nền giấy ấm, chữ màu chì, một accent teal dùng ít.
+  Design tokens: tờ giấy thi được chấm bằng nhiều loại bút.
+  Mỗi màu có một nghĩa cố định:
+  - mực in xanh  (--accent)  : phần in sẵn trên phiếu, nút chính, Listening
+  - bút chì      (--pencil)  : ô đã tô
+  - bút dạ quang (--hl)      : mục đang chọn, vạch 650, từ khóa
+  - bút đỏ       (--bad)     : câu sai
+  - xanh lá      (--ok)      : câu đúng
+  - cam          (--read)    : Reading và các mốc thi thử
 */
 :root {
-  /* Neutral ramp (warm, light) */
-  --bg: #f7f4ee;
-  --surface: #fdfbf7;
-  --raised: #efe9df;
-  --sunken: #f2eee6;
-  --text: #1f1b16;
-  --text-2: #5e554a;
-  --text-3: #7b7266;
-  --line: rgba(31, 27, 22, 0.08);
-  --line-strong: rgba(31, 27, 22, 0.16);
+  /* Giấy */
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --raised: #e9eef8;
+  --sunken: #eef2f9;
 
-  /* Pencil: màu ô tô chì trên phiếu */
-  --pencil: #2b2723;
-  --pencil-2: #3a3530;
+  /* Mực */
+  --text: #101935;
+  --text-2: #475170;
+  --text-3: #66708f;
+  --line: rgba(16, 25, 53, 0.08);
+  --line-strong: rgba(16, 25, 53, 0.16);
 
-  /* Accent: teal lấy từ project mẫu, làm tối để đạt tương phản 4.5:1 */
-  --accent: #0f766e;
-  --accent-ink: #0b5f58;
-  --accent-soft: rgba(15, 118, 110, 0.1);
+  /* Bìa đề */
+  --navy: #101935;
+  --navy-2: #1a2654;
+  --navy-text: #dfe5ff;
+  --navy-muted: #98a3cf;
 
-  /* Semantic */
-  --ok: #16a34a;
-  --ok-soft: rgba(22, 163, 74, 0.1);
-  --bad: #dc2626;
-  --bad-soft: rgba(220, 38, 38, 0.08);
-  --warn: #b45309;
+  /* Bút chì */
+  --pencil: #262b3a;
+  --pencil-2: #3b4152;
+
+  /* Mực in xanh: màu chính */
+  --accent: #2448d8;
+  --accent-ink: #1a36ad;
+  --accent-soft: rgba(36, 72, 216, 0.1);
+  --accent-tint: #eef2ff;
+  --print: rgba(36, 72, 216, 0.55);
+
+  /* Bút dạ quang */
+  --hl: #ffd23f;
+  --hl-soft: #fff4bf;
+  --hl-ink: #6b5200;
+
+  /* Listening và Reading */
+  --listen: #2448d8;
+  --listen-soft: #eef2ff;
+  --read: #f08c00;
+  --read-ink: #a35a00;
+  --read-soft: #fff3e0;
+
+  /* Đúng / sai */
+  --ok: #0f9d58;
+  --ok-ink: #0b7a43;
+  --ok-soft: #e7f6ee;
+  --bad: #e03131;
+  --bad-ink: #c11f1f;
+  --bad-soft: #fdeeee;
+  --warn: #a35a00;
 
   /* Type */
   --font: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --code: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
 
   /* Radius */
   --r-xs: 4px;
   --r-sm: 6px;
   --r-md: 10px;
   --r-lg: 14px;
-  --r-xl: 18px;
+  --r-xl: 20px;
 
-  /* Depth (light theme: nhỏ, trung tính) */
-  --shadow-sm: 0 1px 2px rgba(31, 27, 22, 0.05);
-  --shadow-md: 0 8px 24px rgba(31, 27, 22, 0.06);
-  --shadow-lg: 0 24px 48px rgba(31, 27, 22, 0.12);
+  /* Depth */
+  --shadow-sm: 0 1px 2px rgba(16, 25, 53, 0.06);
+  --shadow-md: 0 8px 24px rgba(16, 25, 53, 0.08);
+  --shadow-lg: 0 24px 48px rgba(16, 25, 53, 0.16);
 
-  /* Motion: một easing, ít thời lượng */
+  /* Motion */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --t-fast: 150ms;
   --t-menu: 200ms;

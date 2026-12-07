@@ -7,7 +7,12 @@ export default function RippleButton({ children, className = '', onClick, type =
   const handleClick = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const size = Math.max(rect.width, rect.height) * 2;
-    const ripple = { id: Date.now() + Math.random(), size, x: e.clientX - rect.left - size / 2, y: e.clientY - rect.top - size / 2 };
+    const ripple = {
+      id: Date.now() + Math.random(),
+      size,
+      x: e.clientX - rect.left - size / 2,
+      y: e.clientY - rect.top - size / 2,
+    };
     setRipples((prev) => [...prev, ripple]);
     setTimeout(() => setRipples((prev) => prev.filter((r) => r.id !== ripple.id)), 600);
     onClick?.(e);

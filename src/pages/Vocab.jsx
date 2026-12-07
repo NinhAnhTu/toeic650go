@@ -33,7 +33,14 @@ export default function Vocab() {
       />
       {words.length === 0 ? (
         <div className="card">
-          <EmptyState title="Chưa có từ nào" action={<Link to="/ngay/1" className="btn btn-primary">Mở Ngày 1</Link>}>
+          <EmptyState
+            title="Chưa có từ nào"
+            action={
+              <Link to="/ngay/1" className="btn btn-primary">
+                Mở Ngày 1
+              </Link>
+            }
+          >
             Từ vựng của một ngày được thêm vào đây khi bạn mở bài ngày đó.
           </EmptyState>
         </div>
@@ -56,7 +63,7 @@ function Flashcards({ words }) {
   const [doneCount, setDoneCount] = useState(0);
   const byKey = useMemo(() => Object.fromEntries(words.map((w) => [w.key, w])), [words]);
   const card = byKey[queue[0]];
-  const box = card ? state.vocab[card.key]?.box ?? 0 : 0;
+  const box = card ? (state.vocab[card.key]?.box ?? 0) : 0;
 
   const answer = (remembered) => {
     if (!card) return;
@@ -113,8 +120,8 @@ function Flashcards({ words }) {
       <div key={card.key} className={`card flashcard rise ${flipped ? 'flipped' : ''}`}>
         <button className="flash-face" onClick={() => setFlipped((f) => !f)} aria-label="Lật thẻ">
           <span className="flash-word">{card.word}</span>
-          <span className="mono muted">
-            {card.ipa} · {card.pos}
+          <span className="flash-ipa">
+            <span className="code">{card.ipa}</span> · {card.pos}
           </span>
           {flipped ? (
             <span className="flash-back">
@@ -127,7 +134,12 @@ function Flashcards({ words }) {
             </span>
           )}
         </button>
-        <button className="btn btn-ghost btn-icon flash-say" onClick={() => say(flipped ? card.example : card.word)} aria-label="Nghe" disabled={!speech.supported}>
+        <button
+          className="btn btn-ghost btn-icon flash-say"
+          onClick={() => say(flipped ? card.example : card.word)}
+          aria-label="Nghe"
+          disabled={!speech.supported}
+        >
           <Volume2 size={18} strokeWidth={1.5} />
         </button>
       </div>
@@ -161,12 +173,17 @@ function WordList({ words }) {
             const box = state.vocab[w.key]?.box ?? 0;
             return (
               <div key={w.key} className="vocab-row">
-                <button className="btn btn-ghost btn-icon" onClick={() => speech.play(w.key, [{ s: 'N', a: 'us', t: w.word }])} aria-label={`Nghe ${w.word}`} disabled={!speech.supported}>
+                <button
+                  className="btn btn-ghost btn-icon"
+                  onClick={() => speech.play(w.key, [{ s: 'N', a: 'us', t: w.word }])}
+                  aria-label={`Nghe ${w.word}`}
+                  disabled={!speech.supported}
+                >
                   <Volume2 size={16} strokeWidth={1.5} />
                 </button>
                 <div className="vocab-word">
                   <b>{w.word}</b>
-                  <span className="mono muted">{w.ipa}</span>
+                  <span className="code muted">{w.ipa}</span>
                   <span className="muted">{w.pos}</span>
                 </div>
                 <div className="vocab-vi">{w.vi}</div>

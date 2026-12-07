@@ -3,13 +3,14 @@ import { TARGET } from '../lib/scoring.js';
 
 /*
   "Đường lên 650": điểm ước lượng theo ngày học.
-  Đường accent là điểm thật, nét đứt là kế hoạch tuyến tính từ điểm xuất phát tới 650,
-  đường mảnh là mục tiêu. Đo bề rộng thật để chữ trên trục luôn đúng cỡ.
+  Đường xanh là điểm thật, nét đứt là kế hoạch tuyến tính tới ngày thi, dải dạ quang là mục tiêu.
+  Trục ngang dài theo lộ trình thật (30 ngày hoặc hơn nếu dời ngày thi).
+  Đo bề rộng thật để chữ trên trục luôn đúng cỡ.
 */
 const H = 280;
 const PAD = { l: 40, r: 12, t: 24, b: 32 };
 
-export default function ScoreChart({ points, today, baseline = 450 }) {
+export default function ScoreChart({ points, today, total = 30, baseline = 450 }) {
   const ref = useRef(null);
   const [W, setW] = useState(720);
 
@@ -27,12 +28,17 @@ export default function ScoreChart({ points, today, baseline = 450 }) {
   const start = points[0]?.total ?? baseline;
   const narrow = W < 520;
 
-  const x = (day) => PAD.l + ((Math.min(30, Math.max(1, day)) - 1) / 29) * (W - PAD.l - PAD.r);
+  const x = (day) => PAD.l + ((Math.min(total, Math.max(1, day)) - 1) / (total - 1)) * (W - PAD.l - PAD.r);
   const y = (v) => PAD.t + (1 - (v - yMin) / (yMax - yMin)) * (H - PAD.t - PAD.b);
 
   const ticks = [];
   for (let v = yMin; v <= yMax; v += 100) ticks.push(v);
-  const days = narrow ? [1, 14, 30] : [1, 7, 14, 21, 30];
+  // Mốc trục ngang: ngày 1, mỗi tuần (hoặc 2 tuần nếu lộ trình dài), ngày cuối
+  const step = total > 45 ? 14 : 7;
+  const days = [1];
+  if (narrow) days.push(Math.round(total / 2));
+  else for (let d = step; d < total; d += step) if (total - d >= 4) days.push(d);
+  days.push(total);
 
   const line = points.map((p) => `${x(p.day)},${y(p.total)}`).join(' ');
   const area =
@@ -43,7 +49,14 @@ export default function ScoreChart({ points, today, baseline = 450 }) {
 
   return (
     <div ref={ref} className="score-chart-wrap">
-      <svg className="score-chart" width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Biểu đồ điểm ước lượng, mục tiêu ${TARGET}`}>
+      <svg
+        className="score-chart"
+        width={W}
+        height={H}
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Biểu đồ điểm ước lượng, mục tiêu ${TARGET}`}
+      >
         {ticks.map((v) => (
           <g key={v}>
             <line x1={PAD.l} x2={W - PAD.r} y1={y(v)} y2={y(v)} className="grid" />
@@ -53,24 +66,44 @@ export default function ScoreChart({ points, today, baseline = 450 }) {
           </g>
         ))}
         {days.map((d) => (
-          <text key={d} x={x(d)} y={H - 10} textAnchor={d === 1 ? 'start' : d === 30 ? 'end' : 'middle'} className="axis">
+          <text
+            key={d}
+            x={x(d)}
+            y={H - 10}
+            textAnchor={d === 1 ? 'start' : d === total ? 'end' : 'middle'}
+            className="axis"
+          >
             Ngày {d}
           </text>
         ))}
 
         <line x1={x(today)} x2={x(today)} y1={PAD.t} y2={H - PAD.b} className="today" />
 
+        <rect
+          x={PAD.l}
+          width={W - PAD.l - PAD.r}
+          y={y(TARGET + 12)}
+          height={y(TARGET - 12) - y(TARGET + 12)}
+          className="target-band"
+        />
         <line x1={PAD.l} x2={W - PAD.r} y1={y(TARGET)} y2={y(TARGET)} className="target" />
         <text x={W - PAD.r} y={y(TARGET) - 8} textAnchor="end" className="target-label">
           Mục tiêu {TARGET}
         </text>
 
-        <line x1={x(1)} y1={y(start)} x2={x(30)} y2={y(TARGET)} className="plan" />
+        <line x1={x(1)} y1={y(start)} x2={x(total)} y2={y(TARGET)} className="plan" />
+        {total > 30 && <line x1={x(30)} x2={x(30)} y1={PAD.t} y2={H - PAD.b} className="boost-start" />}
 
         {area && <path d={area} className="area" />}
         {points.length > 1 && <polyline points={line} className="actual" />}
         {points.map((p, i) => (
-          <circle key={i} cx={x(p.day)} cy={y(p.total)} r={p === last ? 5.5 : 4} className={p === last ? 'pt last' : 'pt'}>
+          <circle
+            key={i}
+            cx={x(p.day)}
+            cy={y(p.total)}
+            r={p === last ? 5.5 : 4}
+            className={p === last ? 'pt last' : 'pt'}
+          >
             <title>{`${p.label}: ${p.total} (L ${p.l}, R ${p.r})`}</title>
           </circle>
         ))}
@@ -78,7 +111,7 @@ export default function ScoreChart({ points, today, baseline = 450 }) {
           <text
             x={x(last.day) + (last.day < 3 ? 10 : 0)}
             y={y(last.total) - 12}
-            textAnchor={last.day > 26 ? 'end' : last.day < 3 ? 'start' : 'middle'}
+            textAnchor={last.day > total - 4 ? 'end' : last.day < 3 ? 'start' : 'middle'}
             className="pt-label"
           >
             {last.total}

@@ -3,7 +3,9 @@ import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import { Check, Lock, Volume2 } from 'lucide-react';
 import PageHeader from '../components/PageHeader.jsx';
 import DayPlan from '../components/DayPlan.jsx';
-import { getDay, getSet, roadmapOf } from '../content/index.js';
+import { getDay, getSet } from '../content/index.js';
+import { roadmapFor } from '../content/roadmap.js';
+import { totalDays } from '../lib/plan.js';
 import { useProgress } from '../store/ProgressContext.jsx';
 import useSpeech from '../hooks/useSpeech.js';
 import { formatClock, formatDate } from '../lib/dates.js';
@@ -13,9 +15,11 @@ const KIND = { diagnostic: 'Test chẩn đoán', practice: 'Luyện tập', mock
 export default function Day() {
   const n = Number(useParams().n);
   const day = getDay(n);
-  const plan = roadmapOf(n);
   const { hash } = useLocation();
   const { state, openDay, markStep } = useProgress();
+  // File nội dung của ngày có thể tự đặt tiêu đề; ngày ngoài lộ trình vẫn mở được nếu có file
+  const plan =
+    roadmapFor(n, totalDays(state)) ?? (day ? { day: n, title: day.title, focus: day.focus ?? 'Bài thêm' } : null);
   const speech = useSpeech({ rate: state.settings.rate, overrides: state.settings.voices });
 
   useEffect(() => {
@@ -31,13 +35,18 @@ export default function Day() {
   if (!day) {
     return (
       <>
-        <PageHeader back={{ to: '/lo-trinh', label: 'Lộ trình' }} eyebrow={`Ngày ${n} · ${plan.focus}`} title={plan.title} />
+        <PageHeader
+          back={{ to: '/lo-trinh', label: 'Lộ trình' }}
+          eyebrow={`Ngày ${n} · ${plan.focus}`}
+          title={plan.title}
+        />
         <div className="card locked">
           <Lock size={18} strokeWidth={1.5} className="muted" />
           <div>
             <div className="card-title">Chưa mở</div>
             <p className="secondary">
-              Bài của ngày này được soạn sau khi gia sư xem Sổ lỗi của bạn, để đúng chỗ bạn còn yếu. Hãy hoàn thành các ngày trước rồi gửi báo cáo.
+              Bài của ngày này được soạn sau khi gia sư xem Sổ lỗi của bạn, để đúng chỗ bạn còn yếu. Hãy hoàn thành các
+              ngày trước rồi gửi báo cáo.
             </p>
           </div>
         </div>
@@ -49,7 +58,12 @@ export default function Day() {
 
   return (
     <>
-      <PageHeader back={{ to: '/lo-trinh', label: 'Lộ trình' }} eyebrow={`Ngày ${n} · ${plan.focus}`} title={day.title} desc={day.summary} />
+      <PageHeader
+        back={{ to: '/lo-trinh', label: 'Lộ trình' }}
+        eyebrow={`Ngày ${n} · ${day.focus ?? plan.focus}`}
+        title={day.title}
+        desc={day.summary}
+      />
 
       <div className="day-top">
         <section className="card rise">
@@ -73,7 +87,10 @@ export default function Day() {
             <div className="eyebrow">Bài học</div>
             <h2 className="section-title">{day.lesson.title}</h2>
           </div>
-          <button className={`btn btn-sm ${done.lesson ? '' : 'btn-accent'}`} onClick={() => markStep(n, 'lesson', !done.lesson)}>
+          <button
+            className={`btn btn-sm ${done.lesson ? '' : 'btn-accent'}`}
+            onClick={() => markStep(n, 'lesson', !done.lesson)}
+          >
             {done.lesson && <Check size={14} strokeWidth={1.5} />}
             {done.lesson ? 'Đã học xong' : 'Đánh dấu đã học'}
           </button>
@@ -138,7 +155,10 @@ export default function Day() {
             <Link to="/tu-vung" className="btn btn-sm">
               Ôn bằng flashcard
             </Link>
-            <button className={`btn btn-sm ${done.vocab ? '' : 'btn-accent'}`} onClick={() => markStep(n, 'vocab', !done.vocab)}>
+            <button
+              className={`btn btn-sm ${done.vocab ? '' : 'btn-accent'}`}
+              onClick={() => markStep(n, 'vocab', !done.vocab)}
+            >
               {done.vocab && <Check size={14} strokeWidth={1.5} />}
               {done.vocab ? 'Đã học xong' : 'Đánh dấu đã học'}
             </button>
@@ -149,7 +169,12 @@ export default function Day() {
             <div key={v.word} className="vocab-row">
               <button
                 className="btn btn-ghost btn-icon"
-                onClick={() => speech.play(v.word, [{ s: 'N', a: 'us', t: v.word }, { s: 'N', a: 'us', t: v.example }])}
+                onClick={() =>
+                  speech.play(v.word, [
+                    { s: 'N', a: 'us', t: v.word },
+                    { s: 'N', a: 'us', t: v.example },
+                  ])
+                }
                 aria-label={`Nghe ${v.word}`}
                 disabled={!speech.supported}
               >
@@ -157,7 +182,7 @@ export default function Day() {
               </button>
               <div className="vocab-word">
                 <b>{v.word}</b>
-                <span className="mono muted">{v.ipa}</span>
+                <span className="code muted">{v.ipa}</span>
                 <span className="muted">{v.pos}</span>
               </div>
               <div className="vocab-vi">{v.vi}</div>
@@ -182,7 +207,9 @@ function SetCard({ setId, i }) {
   return (
     <div className="card set-card rise" style={{ '--i': i + 1 }}>
       <div className="set-top">
-        <span className={`tag ${set.kind === 'diagnostic' || set.kind === 'mock' ? 'accent' : ''}`}>{KIND[set.kind]}</span>
+        <span className={`tag ${set.kind === 'diagnostic' || set.kind === 'mock' ? 'accent' : ''}`}>
+          {KIND[set.kind]}
+        </span>
         <span className="muted mono">
           {set.total} câu · {set.minutes}′
         </span>
@@ -217,4 +244,3 @@ function SetCard({ setId, i }) {
     </div>
   );
 }
-

@@ -3,7 +3,8 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { BookOpen, ClipboardCheck, House, Layers, ListChecks, NotebookPen, Route, Settings } from 'lucide-react';
 import { useProgress } from '../store/ProgressContext.jsx';
 import { dueVocab, openMistakes } from '../lib/analytics.js';
-import { dayNumber, diffDays, toKey } from '../lib/dates.js';
+import { toKey } from '../lib/dates.js';
+import { currentDay, daysLeft, totalDays } from '../lib/plan.js';
 
 const ICON = { size: 18, strokeWidth: 1.5 };
 
@@ -18,8 +19,9 @@ export default function Layout() {
   const mistakes = openMistakes(state).length;
   const due = dueVocab(state).length;
   const today = toKey();
-  const day = Math.min(30, Math.max(1, dayNumber(state.startDate, today)));
-  const left = Math.max(0, diffDays(today, state.examDate));
+  const total = totalDays(state);
+  const day = Math.min(total, currentDay(state, today));
+  const left = Math.max(0, daysLeft(state, today));
 
   const study = [
     { to: '/', label: 'Hôm nay', icon: House, end: true },
@@ -27,7 +29,7 @@ export default function Layout() {
     { to: '/thi-thu', label: 'Thi thử', icon: ClipboardCheck },
   ];
   const review = [
-    { to: '/so-loi', label: 'Sổ lỗi', icon: NotebookPen, count: mistakes },
+    { to: '/so-loi', label: 'Sổ lỗi', icon: NotebookPen, count: mistakes, tone: 'bad' },
     { to: '/tu-vung', label: 'Từ vựng', icon: Layers, count: due },
     { to: '/phieu-ets', label: 'Phiếu ETS', icon: ListChecks },
   ];
@@ -37,11 +39,11 @@ export default function Layout() {
   ];
 
   const renderLinks = (items) =>
-    items.map(({ to, label, icon: Icon, end, count }) => (
+    items.map(({ to, label, icon: Icon, end, count, tone }) => (
       <NavLink key={to} to={to} end={end} className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
         <Icon {...ICON} />
         {label}
-        {count > 0 && <span className="nav-count">{count}</span>}
+        {count > 0 && <span className={`nav-count ${tone ?? ''}`}>{count}</span>}
       </NavLink>
     ));
 
@@ -66,10 +68,13 @@ export default function Layout() {
           </nav>
           <div className="countdown">
             <div className="countdown-row">
-              Ngày <b>{day}/30</b>
+              Ngày{' '}
+              <b>
+                {day}/{total}
+              </b>
             </div>
             <div className="bar accent" aria-hidden="true">
-              <span style={{ width: `${(day / 30) * 100}%` }} />
+              <span style={{ width: `${(day / total) * 100}%` }} />
             </div>
             <div className="countdown-row">
               Còn tới ngày thi <b>{left} ngày</b>
@@ -85,7 +90,7 @@ export default function Layout() {
             toeic650go
           </NavLink>
           <span className="mono muted" style={{ fontSize: 13 }}>
-            Ngày {day}/30
+            Ngày {day}/{total}
           </span>
         </div>
         {/* key theo đường dẫn để animation chuyển trang chạy lại mỗi lần đổi trang */}

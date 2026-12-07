@@ -7,8 +7,10 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 */
 const LANG = { us: 'en-US', gb: 'en-GB', au: 'en-AU', ca: 'en-CA' };
 
-const FEMALE = /(zira|aria|jenny|michelle|ana\b|emma|ava|hazel|susan|libby|sonia|maisie|natasha|catherine|clara|samantha|karen|moira|tessa|serena|fiona|victoria|allison|female|woman|elsa|linda|heather|amber|ashley|cora|elizabeth|jane|nancy|sara|kate|olivia|isla|freya)/i;
-const MALE = /(david|mark|guy|george|ryan|william|daniel|alex|fred|christopher|eric|brian|andrew|thomas|liam|james|richard|male|man\b|roger|steffan|tony|jason|davis|noah|oliver|elliot|ethan|duncan|ken|connor|alfie)/i;
+const FEMALE =
+  /(zira|aria|jenny|michelle|ana\b|emma|ava|hazel|susan|libby|sonia|maisie|natasha|catherine|clara|samantha|karen|moira|tessa|serena|fiona|victoria|allison|female|woman|elsa|linda|heather|amber|ashley|cora|elizabeth|jane|nancy|sara|kate|olivia|isla|freya)/i;
+const MALE =
+  /(david|mark|guy|george|ryan|william|daniel|alex|fred|christopher|eric|brian|andrew|thomas|liam|james|richard|male|man\b|roger|steffan|tony|jason|davis|noah|oliver|elliot|ethan|duncan|ken|connor|alfie)/i;
 
 export const speechSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
 
@@ -46,7 +48,12 @@ export function pickVoice(voices, accent = 'us', speaker = 'N', overrides = {}) 
 
 // Tách câu dài để tránh lỗi Chrome tự dừng khi một utterance quá dài
 function splitSentences(text) {
-  return text.match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)?.map((s) => s.trim()).filter(Boolean) ?? [text];
+  return (
+    text
+      .match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)
+      ?.map((s) => s.trim())
+      .filter(Boolean) ?? [text]
+  );
 }
 
 export default function useSpeech({ rate = 0.95, overrides = {} } = {}) {
@@ -69,7 +76,12 @@ export default function useSpeech({ rate = 0.95, overrides = {} } = {}) {
       const queue = [];
       for (const line of lines) {
         const voice = pickVoice(voices, line.a, line.s, overrides);
-        const pitch = line.s === 'W' && genderOf(voice ?? {}) !== 'W' ? 1.15 : line.s === 'M' && genderOf(voice ?? {}) === 'W' ? 0.85 : 1;
+        const pitch =
+          line.s === 'W' && genderOf(voice ?? {}) !== 'W'
+            ? 1.15
+            : line.s === 'M' && genderOf(voice ?? {}) === 'W'
+              ? 0.85
+              : 1;
         for (const sentence of splitSentences(line.t)) queue.push({ text: sentence, voice, pitch, pause: false });
         queue.push({ pause: true });
       }

@@ -2,6 +2,7 @@ import { QUESTIONS, DAYS } from '../content/index.js';
 import { TAGS, tagName, PART_NAMES } from '../content/tags.js';
 import { LETTERS } from '../content/indexer.js';
 import { dayNumber, formatDate, toKey } from './dates.js';
+import { currentDay, totalDays } from './plan.js';
 import { isDue, vocabKey } from './leitner.js';
 import { TOEIC_PARTS } from './scoring.js';
 
@@ -50,7 +51,11 @@ export function partAccuracy(state) {
 }
 
 export function allVocab(state) {
-  const opened = new Set(Object.keys(state.days).filter((d) => state.days[d]?.opened).map(Number));
+  const opened = new Set(
+    Object.keys(state.days)
+      .filter((d) => state.days[d]?.opened)
+      .map(Number)
+  );
   return DAYS.filter((d) => opened.has(d.day)).flatMap((d) =>
     (d.vocab ?? []).map((v) => ({ ...v, day: d.day, key: vocabKey(d.day, v.word) }))
   );
@@ -66,7 +71,9 @@ export function tutorReport(state) {
   const today = toKey();
   const latest = latestScore(state);
   lines.push(`TOEIC650GO – báo cáo cho gia sư (${formatDate(today)})`);
-  lines.push(`Ngày học: ${Math.min(30, Math.max(1, dayNumber(state.startDate, today)))}/30 · Ngày thi dự kiến: ${formatDate(state.examDate)}`);
+  lines.push(
+    `Ngày học: ${currentDay(state, today)}/${totalDays(state)} · Ngày thi dự kiến: ${formatDate(state.examDate)}`
+  );
   if (latest) lines.push(`Điểm ước lượng gần nhất: ${latest.total} (L ${latest.l}, R ${latest.r}) – ${latest.label}`);
 
   const acc = partAccuracy(state);
@@ -83,7 +90,8 @@ export function tutorReport(state) {
     lines.push('', `Câu sai chưa thuộc (${open.length}):`);
     open.slice(0, 25).forEach((m, i) => {
       const { q, group } = QUESTIONS[m.qid];
-      const text = q.stem ?? (group.part === 2 ? group.audio?.[0]?.t : group.part === 1 ? 'Mô tả tranh' : `Câu điền đoạn văn`);
+      const text =
+        q.stem ?? (group.part === 2 ? group.audio?.[0]?.t : group.part === 1 ? 'Mô tả tranh' : `Câu điền đoạn văn`);
       const mine = m.lastChoice == null ? 'bỏ trống' : `(${LETTERS[m.lastChoice]}) ${q.options[m.lastChoice]}`;
       lines.push(
         `${i + 1}. [Part ${group.part} · ${tagName(m.tag)}] ${text}`,

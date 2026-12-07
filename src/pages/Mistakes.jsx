@@ -5,6 +5,7 @@ import PageHeader from '../components/PageHeader.jsx';
 import EmptyState from '../components/EmptyState.jsx';
 import Bubble from '../components/Bubble.jsx';
 import Modal from '../components/Modal.jsx';
+import Highlight from '../components/Highlight.jsx';
 import { useNotify } from '../components/Toast.jsx';
 import { QUESTIONS } from '../content/index.js';
 import { LETTERS } from '../content/indexer.js';
@@ -32,7 +33,9 @@ export default function Mistakes() {
   const tags = weakTags(state);
 
   const filter = (list) =>
-    list.filter((m) => (skill === 'all' ? true : skill === 'l' ? m.part <= 4 : m.part >= 5)).filter((m) => (tag ? m.tag === tag : true));
+    list
+      .filter((m) => (skill === 'all' ? true : skill === 'l' ? m.part <= 4 : m.part >= 5))
+      .filter((m) => (tag ? m.tag === tag : true));
 
   const shown = filter(open);
 
@@ -69,7 +72,14 @@ export default function Mistakes() {
 
       {all.length === 0 ? (
         <div className="card">
-          <EmptyState title="Sổ lỗi đang trống" action={<Link to="/lam-bai/d01-diagnostic" className="btn btn-primary">Làm test chẩn đoán</Link>}>
+          <EmptyState
+            title="Sổ lỗi đang trống"
+            action={
+              <Link to="/lam-bai/d01-diagnostic" className="btn btn-primary">
+                Làm test chẩn đoán
+              </Link>
+            }
+          >
             Sau mỗi bài làm, các câu sai sẽ tự vào đây kèm giải thích tiếng Việt.
           </EmptyState>
         </div>
@@ -113,7 +123,9 @@ export default function Mistakes() {
                   {showMastered ? 'Ẩn' : 'Hiện'} {mastered.length} câu đã thuộc
                 </button>
                 {showMastered &&
-                  filter(mastered).map((m, i) => <MistakeCard key={m.qid} m={m} i={i} mastered onToggle={() => setMastered(m.qid, false)} />)}
+                  filter(mastered).map((m, i) => (
+                    <MistakeCard key={m.qid} m={m} i={i} mastered onToggle={() => setMastered(m.qid, false)} />
+                  ))}
               </div>
             )}
           </div>
@@ -124,7 +136,13 @@ export default function Mistakes() {
         <p className="secondary" style={{ marginBottom: 12 }}>
           Trình duyệt chặn copy tự động. Chọn hết đoạn dưới và copy thủ công.
         </p>
-        <textarea className="input mono report" readOnly value={report ?? ''} rows={14} onFocus={(e) => e.target.select()} />
+        <textarea
+          className="input mono report"
+          readOnly
+          value={report ?? ''}
+          rows={14}
+          onFocus={(e) => e.target.select()}
+        />
       </Modal>
     </>
   );
@@ -134,19 +152,32 @@ function MistakeCard({ m, i, mastered, onToggle }) {
   const { q, group, set, number } = QUESTIONS[m.qid];
   const prompt =
     q.stem ??
-    (group.part === 2 ? `“${group.audio[0].t}”` : group.part === 1 ? 'Câu mô tả tranh' : group.part === 6 ? `Chỗ trống ${number} trong đoạn văn` : '');
+    (group.part === 2
+      ? `“${group.audio[0].t}”`
+      : group.part === 1
+        ? 'Câu mô tả tranh'
+        : group.part === 6
+          ? `Chỗ trống ${number} trong đoạn văn`
+          : '');
 
   return (
     <article className={`card mistake rise ${mastered ? 'is-mastered' : ''}`} style={{ '--i': i }}>
       <header className="mistake-head">
-        <span className="tag">Part {group.part}</span>
+        <span className={`tag ${group.part <= 4 ? 'listen' : 'read'}`}>Part {group.part}</span>
         <span className="tag">{tagName(m.tag)}</span>
         <span className="muted mistake-src">
           {set.title} · câu {number}
           {m.count > 1 && <span className="mono"> · sai {m.count} lần</span>}
         </span>
       </header>
-      <p className="mistake-prompt">{prompt.split('-------').reduce((acc, part, idx) => (idx === 0 ? [part] : [...acc, <span key={idx} className="stem-blank" />, part]), [])}</p>
+      <p className="mistake-prompt">
+        {prompt
+          .split('-------')
+          .reduce(
+            (acc, part, idx) => (idx === 0 ? [part] : [...acc, <span key={idx} className="stem-blank" />, part]),
+            []
+          )}
+      </p>
       <div className="mistake-answers">
         {m.lastChoice != null && (
           <div className="mistake-ans">
@@ -159,10 +190,14 @@ function MistakeCard({ m, i, mastered, onToggle }) {
           <span>{q.options[q.answer]}</span>
         </div>
       </div>
-      <p className="mistake-explain">{q.explain}</p>
+      <p className="mistake-explain">
+        <Highlight text={q.explain} />
+      </p>
       {q.vi && <p className="explain-vi">{q.vi}</p>}
       <footer className="mistake-foot">
-        <span className="muted">{PART_NAMES[group.part]} · đáp án ({LETTERS[q.answer]})</span>
+        <span className="muted">
+          {PART_NAMES[group.part]} · đáp án ({LETTERS[q.answer]})
+        </span>
         <button className="btn btn-sm btn-ghost" onClick={onToggle}>
           {mastered ? <Undo2 size={14} strokeWidth={1.5} /> : <Check size={14} strokeWidth={1.5} />}
           {mastered ? 'Đưa lại vào Sổ lỗi' : 'Đã hiểu'}

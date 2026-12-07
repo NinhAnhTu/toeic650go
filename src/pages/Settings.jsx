@@ -5,12 +5,23 @@ import Modal from '../components/Modal.jsx';
 import { useNotify } from '../components/Toast.jsx';
 import { useProgress } from '../store/ProgressContext.jsx';
 import useSpeech, { pickVoice } from '../hooks/useSpeech.js';
-import { toKey } from '../lib/dates.js';
+import { formatDate, toKey } from '../lib/dates.js';
+import { extendedExamDate, totalDays } from '../lib/plan.js';
 
 const ACCENTS = [
-  { key: 'us', label: 'Giọng Mỹ', lang: 'en-us', sample: 'Where should I put these boxes? In the storage room, please.' },
+  {
+    key: 'us',
+    label: 'Giọng Mỹ',
+    lang: 'en-us',
+    sample: 'Where should I put these boxes? In the storage room, please.',
+  },
   { key: 'gb', label: 'Giọng Anh', lang: 'en-gb', sample: 'The meeting has been moved to Thursday afternoon.' },
-  { key: 'au', label: 'Giọng Úc', lang: 'en-au', sample: 'Our office will be painted next week, so please work from the third floor.' },
+  {
+    key: 'au',
+    label: 'Giọng Úc',
+    lang: 'en-au',
+    sample: 'Our office will be painted next week, so please work from the third floor.',
+  },
 ];
 
 export default function Settings() {
@@ -20,7 +31,8 @@ export default function Settings() {
   const fileRef = useRef(null);
   const [confirmReset, setConfirmReset] = useState(false);
 
-  const setVoice = (accent, uri) => updateSettings({ voices: { ...state.settings.voices, [accent]: uri || undefined } });
+  const setVoice = (accent, uri) =>
+    updateSettings({ voices: { ...state.settings.voices, [accent]: uri || undefined } });
 
   const exportData = () => {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
@@ -48,20 +60,52 @@ export default function Settings() {
 
   return (
     <>
-      <PageHeader title="Cài đặt" desc="Dữ liệu chỉ lưu trong trình duyệt này. Xuất file backup để chuyển sang máy khác." />
+      <PageHeader
+        title="Cài đặt"
+        desc="Dữ liệu chỉ lưu trong trình duyệt này. Xuất file backup để chuyển sang máy khác."
+      />
 
       <div className="settings">
         <section className="card">
           <div className="card-title">Lịch học</div>
+          <p className="muted settings-note">
+            Lộ trình hiện dài {totalDays(state)} ngày. Ngày thi sau ngày 30 thì phần dư thành vòng tăng cường theo Sổ
+            lỗi.
+          </p>
           <div className="form two">
             <label className="field">
               <span className="field-label">Ngày bắt đầu (Ngày 1)</span>
-              <input className="input mono" type="date" value={state.startDate} onChange={(e) => e.target.value && update({ startDate: e.target.value })} />
+              <input
+                className="input mono"
+                type="date"
+                value={state.startDate}
+                onChange={(e) => e.target.value && update({ startDate: e.target.value })}
+              />
             </label>
             <label className="field">
               <span className="field-label">Ngày thi</span>
-              <input className="input mono" type="date" value={state.examDate} onChange={(e) => e.target.value && update({ examDate: e.target.value })} />
+              <input
+                className="input mono"
+                type="date"
+                value={state.examDate}
+                onChange={(e) => e.target.value && update({ examDate: e.target.value })}
+              />
             </label>
+          </div>
+          <div className="btn-row settings-extend">
+            {[7, 14, 30].map((n) => (
+              <button
+                key={n}
+                className="btn btn-sm"
+                onClick={() => {
+                  const examDate = extendedExamDate(state, n);
+                  update({ examDate });
+                  notify(`Ngày thi mới: ${formatDate(examDate)}`);
+                }}
+              >
+                Dời thêm {n} ngày
+              </button>
+            ))}
           </div>
         </section>
 
@@ -79,7 +123,11 @@ export default function Settings() {
               return (
                 <div key={a.key} className="voice-row">
                   <span className="voice-label">{a.label}</span>
-                  <select className="select" value={state.settings.voices?.[a.key] ?? ''} onChange={(e) => setVoice(a.key, e.target.value)}>
+                  <select
+                    className="select"
+                    value={state.settings.voices?.[a.key] ?? ''}
+                    onChange={(e) => setVoice(a.key, e.target.value)}
+                  >
                     <option value="">Tự chọn{auto ? ` (${auto.name})` : ''}</option>
                     {options.map((v) => (
                       <option key={v.voiceURI} value={v.voiceURI}>
@@ -87,7 +135,12 @@ export default function Settings() {
                       </option>
                     ))}
                   </select>
-                  <button className="btn btn-icon" onClick={() => speech.play(a.key, [{ s: 'N', a: a.key, t: a.sample }])} aria-label={`Nghe thử ${a.label}`} disabled={!speech.supported}>
+                  <button
+                    className="btn btn-icon"
+                    onClick={() => speech.play(a.key, [{ s: 'N', a: a.key, t: a.sample }])}
+                    aria-label={`Nghe thử ${a.label}`}
+                    disabled={!speech.supported}
+                  >
                     <Volume2 size={16} strokeWidth={1.5} />
                   </button>
                 </div>
@@ -99,14 +152,22 @@ export default function Settings() {
               <span className="field-label">Tốc độ</span>
               <div className="segmented">
                 {[0.8, 0.9, 0.95, 1].map((r) => (
-                  <button key={r} className={state.settings.rate === r ? 'on' : ''} onClick={() => updateSettings({ rate: r })}>
+                  <button
+                    key={r}
+                    className={state.settings.rate === r ? 'on' : ''}
+                    onClick={() => updateSettings({ rate: r })}
+                  >
                     <span className="mono">{r}×</span>
                   </button>
                 ))}
               </div>
             </div>
             <label className="check settings-check">
-              <input type="checkbox" checked={state.settings.strictListening} onChange={(e) => updateSettings({ strictListening: e.target.checked })} />
+              <input
+                type="checkbox"
+                checked={state.settings.strictListening}
+                onChange={(e) => updateSettings({ strictListening: e.target.checked })}
+              />
               Bài test chỉ cho nghe một lần
             </label>
           </div>
@@ -115,7 +176,8 @@ export default function Settings() {
         <section className="card">
           <div className="card-title">Dữ liệu</div>
           <p className="muted settings-note">
-            {state.attempts.length} lần làm bài · {Object.keys(state.mistakes).length} câu trong Sổ lỗi · {Object.keys(state.vocab).length} thẻ từ đã ôn · {state.ets.length} phiếu ETS
+            {state.attempts.length} lần làm bài · {Object.keys(state.mistakes).length} câu trong Sổ lỗi ·{' '}
+            {Object.keys(state.vocab).length} thẻ từ đã ôn · {state.ets.length} phiếu ETS
           </p>
           <div className="btn-row">
             <button className="btn" onClick={exportData}>

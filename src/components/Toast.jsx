@@ -13,7 +13,11 @@ export function ToastProvider({ children }) {
       {toast &&
         createPortal(
           <div key={toast.id} className={`toast toast-${toast.type}`} role="status">
-            {toast.type === 'error' ? <TriangleAlert size={16} strokeWidth={1.5} /> : <Check size={16} strokeWidth={1.5} />}
+            {toast.type === 'error' ? (
+              <TriangleAlert size={16} strokeWidth={1.5} />
+            ) : (
+              <Check size={16} strokeWidth={1.5} />
+            )}
             {toast.message}
           </div>,
           document.body

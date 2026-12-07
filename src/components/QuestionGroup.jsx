@@ -2,6 +2,7 @@ import Bubble from './Bubble.jsx';
 import AudioPlayer from './AudioPlayer.jsx';
 import Passage from './Passage.jsx';
 import Scene from './Scene.jsx';
+import Highlight from './Highlight.jsx';
 import { LETTERS } from '../content/indexer.js';
 import { PART_NAMES, tagName } from '../content/tags.js';
 
@@ -36,7 +37,18 @@ function Stem({ text }) {
   );
 }
 
-export default function QuestionGroup({ group, numbers, answers, onAnswer, submitted, speech, strict, plays, onPlayed, revealOptions }) {
+export default function QuestionGroup({
+  group,
+  numbers,
+  answers,
+  onAnswer,
+  submitted,
+  speech,
+  strict,
+  plays,
+  onPlayed,
+  revealOptions,
+}) {
   const listening = group.part <= 4;
   const hideOptionText = (group.part === 1 || group.part === 2) && !submitted && !revealOptions;
   const first = numbers[0];
@@ -45,7 +57,7 @@ export default function QuestionGroup({ group, numbers, answers, onAnswer, submi
   return (
     <section className="qgroup" aria-label={`Part ${group.part}, câu ${first}${last !== first ? `–${last}` : ''}`}>
       <header className="qgroup-head">
-        <span className="tag">Part {group.part}</span>
+        <span className={`tag ${listening ? 'listen' : 'read'}`}>Part {group.part}</span>
         <span className="muted">{PART_NAMES[group.part]}</span>
         <span className="mono muted qgroup-range">
           Câu {first}
@@ -88,7 +100,19 @@ export default function QuestionGroup({ group, numbers, answers, onAnswer, submi
             <div key={q.id} className={`question ${submitted ? (right ? 'is-right' : 'is-wrong') : ''}`} id={`q-${n}`}>
               <div className="q-top">
                 <span className="q-num mono">{n}</span>
-                {q.stem ? <Stem text={q.stem} /> : group.part === 6 ? <p className="q-stem muted">Chọn đáp án cho chỗ trống {n}</p> : <p className="q-stem muted">{hideOptionText ? 'Nghe và chọn đáp án đúng' : group.part === 2 ? group.audio[0].t : 'Chọn câu mô tả đúng nhất bức tranh'}</p>}
+                {q.stem ? (
+                  <Stem text={q.stem} />
+                ) : group.part === 6 ? (
+                  <p className="q-stem muted">Chọn đáp án cho chỗ trống {n}</p>
+                ) : (
+                  <p className="q-stem muted">
+                    {hideOptionText
+                      ? 'Nghe và chọn đáp án đúng'
+                      : group.part === 2
+                        ? group.audio[0].t
+                        : 'Chọn câu mô tả đúng nhất bức tranh'}
+                  </p>
+                )}
               </div>
 
               <div className={`options ${hideOptionText ? 'compact' : ''}`} role="radiogroup" aria-label={`Câu ${n}`}>
@@ -130,7 +154,9 @@ export default function QuestionGroup({ group, numbers, answers, onAnswer, submi
                       </span>
                     )}
                   </div>
-                  <p>{q.explain}</p>
+                  <p>
+                    <Highlight text={q.explain} />
+                  </p>
                   {q.vi && <p className="explain-vi">{q.vi}</p>}
                 </div>
               )}

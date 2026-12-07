@@ -26,7 +26,11 @@ export default {
         table: {
           head: ['Từ loại', 'Hậu tố hay gặp', 'Ví dụ'],
           rows: [
-            ['Danh từ (vật, việc)', '-tion, -sion, -ment, -ness, -ity, -ance, -ence, -al', 'application, agreement, approval'],
+            [
+              'Danh từ (vật, việc)',
+              '-tion, -sion, -ment, -ness, -ity, -ance, -ence, -al',
+              'application, agreement, approval',
+            ],
             ['Danh từ (người)', '-er, -or, -ee, -ant, -ist', 'employer, employee, applicant'],
             ['Động từ', '-ize, -ify, -en, -ate', 'organize, notify, widen, create'],
             ['Tính từ', '-ful, -less, -ous, -ive, -able, -ible, -al, -ic', 'useful, various, effective'],
@@ -77,26 +81,128 @@ export default {
   },
 
   vocab: [
-    { word: 'agenda', ipa: '/əˈdʒendə/', pos: 'n', vi: 'chương trình họp', example: 'Please review the agenda before the meeting.' },
-    { word: 'deadline', ipa: '/ˈdedlaɪn/', pos: 'n', vi: 'hạn chót', example: 'The deadline for the report is Friday.' },
-    { word: 'colleague', ipa: '/ˈkɑːliːɡ/', pos: 'n', vi: 'đồng nghiệp', example: 'I discussed the plan with a colleague.' },
-    { word: 'supervisor', ipa: '/ˈsuːpərvaɪzər/', pos: 'n', vi: 'người quản lý trực tiếp', example: 'Submit your timesheet to your supervisor.' },
+    {
+      word: 'agenda',
+      ipa: '/əˈdʒendə/',
+      pos: 'n',
+      vi: 'chương trình họp',
+      example: 'Please review the agenda before the meeting.',
+    },
+    {
+      word: 'deadline',
+      ipa: '/ˈdedlaɪn/',
+      pos: 'n',
+      vi: 'hạn chót',
+      example: 'The deadline for the report is Friday.',
+    },
+    {
+      word: 'colleague',
+      ipa: '/ˈkɑːliːɡ/',
+      pos: 'n',
+      vi: 'đồng nghiệp',
+      example: 'I discussed the plan with a colleague.',
+    },
+    {
+      word: 'supervisor',
+      ipa: '/ˈsuːpərvaɪzər/',
+      pos: 'n',
+      vi: 'người quản lý trực tiếp',
+      example: 'Submit your timesheet to your supervisor.',
+    },
     { word: 'submit', ipa: '/səbˈmɪt/', pos: 'v', vi: 'nộp', example: 'All applicants must submit a résumé.' },
     { word: 'approve', ipa: '/əˈpruːv/', pos: 'v', vi: 'phê duyệt', example: 'The director approved the new budget.' },
     { word: 'assign', ipa: '/əˈsaɪn/', pos: 'v', vi: 'giao (việc)', example: 'She was assigned to the sales team.' },
-    { word: 'department', ipa: '/dɪˈpɑːrtmənt/', pos: 'n', vi: 'phòng ban', example: 'He works in the accounting department.' },
-    { word: 'personnel', ipa: '/ˌpɜːrsəˈnel/', pos: 'n', vi: 'nhân sự', example: 'Only authorized personnel may enter.' },
-    { word: 'schedule', ipa: '/ˈskedʒuːl/', pos: 'n, v', vi: 'lịch; lên lịch', example: 'The interview is scheduled for Monday.' },
-    { word: 'postpone', ipa: '/poʊstˈpoʊn/', pos: 'v', vi: 'hoãn lại', example: 'The meeting was postponed until next week.' },
-    { word: 'reimbursement', ipa: '/ˌriːɪmˈbɜːrsmənt/', pos: 'n', vi: 'khoản hoàn tiền (chi phí)', example: 'Keep your receipts for reimbursement.' },
-    { word: 'complimentary', ipa: '/ˌkɑːmplɪˈmentri/', pos: 'adj', vi: 'miễn phí, tặng kèm', example: 'Guests receive a complimentary breakfast.' },
-    { word: 'mandatory', ipa: '/ˈmændətɔːri/', pos: 'adj', vi: 'bắt buộc', example: 'Attendance at the safety training is mandatory.' },
-    { word: 'promote', ipa: '/prəˈmoʊt/', pos: 'v', vi: 'thăng chức; quảng bá', example: 'She was promoted to sales manager.' },
-    { word: 'attach', ipa: '/əˈtætʃ/', pos: 'v', vi: 'đính kèm', example: 'I have attached the contract to this e-mail.' },
-    { word: 'conference', ipa: '/ˈkɑːnfərəns/', pos: 'n', vi: 'hội nghị', example: 'The annual conference will be held in Singapore.' },
-    { word: 'inventory', ipa: '/ˈɪnvəntɔːri/', pos: 'n', vi: 'hàng tồn kho; kiểm kê', example: 'We check the inventory every Friday.' },
-    { word: 'headquarters', ipa: '/ˈhedkwɔːrtərz/', pos: 'n', vi: 'trụ sở chính', example: 'The company headquarters is in Hanoi.' },
-    { word: 'extension', ipa: '/ɪkˈstenʃn/', pos: 'n', vi: 'số máy lẻ; sự gia hạn', example: 'You can reach me at extension 204.' },
+    {
+      word: 'department',
+      ipa: '/dɪˈpɑːrtmənt/',
+      pos: 'n',
+      vi: 'phòng ban',
+      example: 'He works in the accounting department.',
+    },
+    {
+      word: 'personnel',
+      ipa: '/ˌpɜːrsəˈnel/',
+      pos: 'n',
+      vi: 'nhân sự',
+      example: 'Only authorized personnel may enter.',
+    },
+    {
+      word: 'schedule',
+      ipa: '/ˈskedʒuːl/',
+      pos: 'n, v',
+      vi: 'lịch; lên lịch',
+      example: 'The interview is scheduled for Monday.',
+    },
+    {
+      word: 'postpone',
+      ipa: '/poʊstˈpoʊn/',
+      pos: 'v',
+      vi: 'hoãn lại',
+      example: 'The meeting was postponed until next week.',
+    },
+    {
+      word: 'reimbursement',
+      ipa: '/ˌriːɪmˈbɜːrsmənt/',
+      pos: 'n',
+      vi: 'khoản hoàn tiền (chi phí)',
+      example: 'Keep your receipts for reimbursement.',
+    },
+    {
+      word: 'complimentary',
+      ipa: '/ˌkɑːmplɪˈmentri/',
+      pos: 'adj',
+      vi: 'miễn phí, tặng kèm',
+      example: 'Guests receive a complimentary breakfast.',
+    },
+    {
+      word: 'mandatory',
+      ipa: '/ˈmændətɔːri/',
+      pos: 'adj',
+      vi: 'bắt buộc',
+      example: 'Attendance at the safety training is mandatory.',
+    },
+    {
+      word: 'promote',
+      ipa: '/prəˈmoʊt/',
+      pos: 'v',
+      vi: 'thăng chức; quảng bá',
+      example: 'She was promoted to sales manager.',
+    },
+    {
+      word: 'attach',
+      ipa: '/əˈtætʃ/',
+      pos: 'v',
+      vi: 'đính kèm',
+      example: 'I have attached the contract to this e-mail.',
+    },
+    {
+      word: 'conference',
+      ipa: '/ˈkɑːnfərəns/',
+      pos: 'n',
+      vi: 'hội nghị',
+      example: 'The annual conference will be held in Singapore.',
+    },
+    {
+      word: 'inventory',
+      ipa: '/ˈɪnvəntɔːri/',
+      pos: 'n',
+      vi: 'hàng tồn kho; kiểm kê',
+      example: 'We check the inventory every Friday.',
+    },
+    {
+      word: 'headquarters',
+      ipa: '/ˈhedkwɔːrtərz/',
+      pos: 'n',
+      vi: 'trụ sở chính',
+      example: 'The company headquarters is in Hanoi.',
+    },
+    {
+      word: 'extension',
+      ipa: '/ɪkˈstenʃn/',
+      pos: 'n',
+      vi: 'số máy lẻ; sự gia hạn',
+      example: 'You can reach me at extension 204.',
+    },
   ],
 
   sets: [
@@ -215,8 +321,7 @@ export default {
               options: ['It starts at nine.', 'I trained for a marathon.', 'Ms. Tanaka from Human Resources.'],
               answer: 2,
               tag: 'p2-wh',
-              explain:
-                'Who hỏi người nên chọn tên người. (B) lặp âm "train" là bẫy âm giống. (A) trả lời thời gian.',
+              explain: 'Who hỏi người nên chọn tên người. (B) lặp âm "train" là bẫy âm giống. (A) trả lời thời gian.',
               vi: 'Ai sẽ dẫn buổi đào tạo ngày mai? – Chị Tanaka bên phòng Nhân sự.',
             },
           ],
@@ -246,7 +351,11 @@ export default {
           questions: [
             {
               id: 'd01-dx-08',
-              options: ['Yes, the restaurant is downtown.', 'Dinner was delicious.', 'I have to finish a report, unfortunately.'],
+              options: [
+                'Yes, the restaurant is downtown.',
+                'Dinner was delicious.',
+                'I have to finish a report, unfortunately.',
+              ],
               answer: 2,
               tag: 'p2-indirect',
               explain:
@@ -310,27 +419,55 @@ export default {
           id: 'd01-dx-g12',
           part: 3,
           audio: [
-            { s: 'W', a: 'gb', t: "Hi, this is Laura from Brightline Design. We ordered twenty office chairs from your store last week, but they haven't arrived yet. They were supposed to be delivered on Monday." },
-            { s: 'M', a: 'us', t: "I'm sorry about that. Let me check your order. It looks like there was a problem with one of our delivery trucks. The chairs will arrive tomorrow morning." },
-            { s: 'W', a: 'gb', t: "That's a relief. We're opening our new office on Thursday, so we really need them by then." },
-            { s: 'M', a: 'us', t: "I understand. To apologize for the delay, we'll take fifteen percent off your order." },
+            {
+              s: 'W',
+              a: 'gb',
+              t: "Hi, this is Laura from Brightline Design. We ordered twenty office chairs from your store last week, but they haven't arrived yet. They were supposed to be delivered on Monday.",
+            },
+            {
+              s: 'M',
+              a: 'us',
+              t: "I'm sorry about that. Let me check your order. It looks like there was a problem with one of our delivery trucks. The chairs will arrive tomorrow morning.",
+            },
+            {
+              s: 'W',
+              a: 'gb',
+              t: "That's a relief. We're opening our new office on Thursday, so we really need them by then.",
+            },
+            {
+              s: 'M',
+              a: 'us',
+              t: "I understand. To apologize for the delay, we'll take fifteen percent off your order.",
+            },
           ],
           questions: [
             {
               id: 'd01-dx-12',
               stem: 'Why is the woman calling?',
-              options: ['To ask about a late delivery', 'To place an order', 'To cancel a purchase', 'To request a catalog'],
+              options: [
+                'To ask about a late delivery',
+                'To place an order',
+                'To cancel a purchase',
+                'To request a catalog',
+              ],
               answer: 0,
               tag: 'p3-gist',
-              explain: 'Ngay câu đầu: ghế đã đặt "haven\'t arrived yet", tức giao trễ. Câu hỏi mục đích nằm ở đầu hội thoại.',
+              explain:
+                'Ngay câu đầu: ghế đã đặt "haven\'t arrived yet", tức giao trễ. Câu hỏi mục đích nằm ở đầu hội thoại.',
             },
             {
               id: 'd01-dx-13',
               stem: 'What does the woman say will happen on Thursday?',
-              options: ['A sale will begin.', 'A new office will open.', 'An interview will take place.', 'A truck will be repaired.'],
+              options: [
+                'A sale will begin.',
+                'A new office will open.',
+                'An interview will take place.',
+                'A truck will be repaired.',
+              ],
               answer: 1,
               tag: 'p3-detail',
-              explain: '"We\'re opening our new office on Thursday." Bắt keyword Thursday trong câu hỏi rồi chờ nó xuất hiện.',
+              explain:
+                '"We\'re opening our new office on Thursday." Bắt keyword Thursday trong câu hỏi rồi chờ nó xuất hiện.',
             },
             {
               id: 'd01-dx-14',
@@ -338,7 +475,8 @@ export default {
               options: ['Free installation', 'A full refund', 'A discount', 'Express shipping'],
               answer: 2,
               tag: 'p3-detail',
-              explain: '"take fifteen percent off" được paraphrase thành "A discount". Đáp án đúng ít khi lặp nguyên văn.',
+              explain:
+                '"take fifteen percent off" được paraphrase thành "A discount". Đáp án đúng ít khi lặp nguyên văn.',
             },
           ],
         },
@@ -346,10 +484,26 @@ export default {
           id: 'd01-dx-g13',
           part: 3,
           audio: [
-            { s: 'M', a: 'au', t: 'Jenna, are you going to the workshop on the new accounting software this afternoon?' },
-            { s: 'W', a: 'us', t: "I'd like to, but I have a client meeting at two. Do you know if there will be another session?" },
-            { s: 'M', a: 'au', t: "I don't think so, but the IT department said they'd record it and post the video on the company intranet." },
-            { s: 'W', a: 'us', t: "Great. Then I'll watch it this evening. By the way, do you know who's running the session?" },
+            {
+              s: 'M',
+              a: 'au',
+              t: 'Jenna, are you going to the workshop on the new accounting software this afternoon?',
+            },
+            {
+              s: 'W',
+              a: 'us',
+              t: "I'd like to, but I have a client meeting at two. Do you know if there will be another session?",
+            },
+            {
+              s: 'M',
+              a: 'au',
+              t: "I don't think so, but the IT department said they'd record it and post the video on the company intranet.",
+            },
+            {
+              s: 'W',
+              a: 'us',
+              t: "Great. Then I'll watch it this evening. By the way, do you know who's running the session?",
+            },
             { s: 'M', a: 'au', t: 'Ken Morales. He helped choose the software, so he knows it really well.' },
           ],
           questions: [
@@ -364,7 +518,12 @@ export default {
             {
               id: 'd01-dx-16',
               stem: 'Why is the woman unable to attend?',
-              options: ['She is on vacation.', 'She has a client meeting.', 'She is not feeling well.', 'She has to train new staff.'],
+              options: [
+                'She is on vacation.',
+                'She has a client meeting.',
+                'She is not feeling well.',
+                'She has to train new staff.',
+              ],
               answer: 1,
               tag: 'p3-detail',
               explain: '"I have a client meeting at two."',
@@ -383,10 +542,26 @@ export default {
           id: 'd01-dx-g14',
           part: 3,
           audio: [
-            { s: 'W', a: 'au', t: "Hello, I'm calling from Kestrel Engineering. We're holding a retirement party for one of our managers next Friday, and we'd like to order catering for about forty people." },
-            { s: 'M', a: 'gb', t: 'Certainly. We have several lunch packages. Most of our customers choose the buffet, which includes salads, three main dishes, and dessert.' },
-            { s: 'W', a: 'au', t: 'That sounds good. One of our staff members is vegetarian, though. Is that a problem?' },
-            { s: 'M', a: 'gb', t: "Not at all. I can add a vegetarian main dish at no extra charge. I'll e-mail you a menu and a price quote this afternoon." },
+            {
+              s: 'W',
+              a: 'au',
+              t: "Hello, I'm calling from Kestrel Engineering. We're holding a retirement party for one of our managers next Friday, and we'd like to order catering for about forty people.",
+            },
+            {
+              s: 'M',
+              a: 'gb',
+              t: 'Certainly. We have several lunch packages. Most of our customers choose the buffet, which includes salads, three main dishes, and dessert.',
+            },
+            {
+              s: 'W',
+              a: 'au',
+              t: 'That sounds good. One of our staff members is vegetarian, though. Is that a problem?',
+            },
+            {
+              s: 'M',
+              a: 'gb',
+              t: "Not at all. I can add a vegetarian main dish at no extra charge. I'll e-mail you a menu and a price quote this afternoon.",
+            },
           ],
           questions: [
             {
@@ -408,7 +583,8 @@ export default {
               ],
               answer: 0,
               tag: 'p3-detail',
-              explain: '"vegetarian" (ăn chay) được paraphrase thành "dietary restriction" (hạn chế ăn uống). Hãy nhớ cặp này.',
+              explain:
+                '"vegetarian" (ăn chay) được paraphrase thành "dietary restriction" (hạn chế ăn uống). Hãy nhớ cặp này.',
             },
             {
               id: 'd01-dx-20',
@@ -436,7 +612,12 @@ export default {
             {
               id: 'd01-dx-21',
               stem: 'What is the purpose of the message?',
-              options: ['To announce a new service', 'To remind a patient of an appointment', 'To request a payment', 'To introduce a new dentist'],
+              options: [
+                'To announce a new service',
+                'To remind a patient of an appointment',
+                'To request a payment',
+                'To introduce a new dentist',
+              ],
               answer: 1,
               tag: 'p4-purpose',
               explain: '"I\'m calling to remind you of your appointment". Mục đích nằm ở 1–2 câu đầu.',
@@ -444,15 +625,26 @@ export default {
             {
               id: 'd01-dx-22',
               stem: 'What does the speaker say about the clinic?',
-              options: ['It has moved to a new address.', 'It is closed tomorrow.', 'It has hired more staff.', 'It offers free parking.'],
+              options: [
+                'It has moved to a new address.',
+                'It is closed tomorrow.',
+                'It has hired more staff.',
+                'It offers free parking.',
+              ],
               answer: 0,
               tag: 'p4-detail',
-              explain: '"our clinic has moved to a new location". (D) là bẫy: bài chỉ nói có chỗ đậu xe, không nói miễn phí.',
+              explain:
+                '"our clinic has moved to a new location". (D) là bẫy: bài chỉ nói có chỗ đậu xe, không nói miễn phí.',
             },
             {
               id: 'd01-dx-23',
               stem: 'How can the listener change the appointment?',
-              options: ['By sending an e-mail', 'By visiting the library', 'By calling the clinic before 5 P.M.', 'By going online'],
+              options: [
+                'By sending an e-mail',
+                'By visiting the library',
+                'By calling the clinic before 5 P.M.',
+                'By going online',
+              ],
               answer: 2,
               tag: 'p4-detail',
               explain: '"If you need to reschedule, please call us … before five o\'clock today."',
@@ -473,7 +665,12 @@ export default {
             {
               id: 'd01-dx-24',
               stem: 'According to the speaker, what caused the increase in sales?',
-              options: ['Lower prices', 'A television advertisement', 'More sales staff', 'A new online ordering system'],
+              options: [
+                'Lower prices',
+                'A television advertisement',
+                'More sales staff',
+                'A new online ordering system',
+              ],
               answer: 3,
               tag: 'p4-detail',
               explain: '"mainly because of the new online ordering system".',
@@ -489,7 +686,12 @@ export default {
             {
               id: 'd01-dx-26',
               stem: 'Why will employees work in a different area next week?',
-              options: ['New furniture is arriving.', 'The office will be painted.', 'A client is visiting.', 'The elevator is broken.'],
+              options: [
+                'New furniture is arriving.',
+                'The office will be painted.',
+                'A client is visiting.',
+                'The elevator is broken.',
+              ],
               answer: 1,
               tag: 'p4-detail',
               explain: '"our office will be painted next week, so … work from the meeting rooms".',
@@ -517,7 +719,8 @@ export default {
               options: ['submits', 'will submit', 'submitted', 'has submitted'],
               answer: 2,
               tag: 'tense',
-              explain: '"yesterday afternoon" là mốc quá khứ xác định nên dùng quá khứ đơn. Hiện tại hoàn thành không đi với mốc thời gian cụ thể.',
+              explain:
+                '"yesterday afternoon" là mốc quá khứ xác định nên dùng quá khứ đơn. Hiện tại hoàn thành không đi với mốc thời gian cụ thể.',
               vi: 'Chị Chen đã nộp báo cáo quý cho quản lý vào chiều hôm qua.',
             },
             {
@@ -526,7 +729,8 @@ export default {
               options: ['while', 'during', 'because of', 'despite'],
               answer: 0,
               tag: 'conjunction',
-              explain: 'Sau chỗ trống là mệnh đề (they are…) nên cần liên từ "while". During, because of, despite là giới từ, chỉ đi với danh từ.',
+              explain:
+                'Sau chỗ trống là mệnh đề (they are…) nên cần liên từ "while". During, because of, despite là giới từ, chỉ đi với danh từ.',
               vi: 'Mọi nhân viên phải đeo thẻ khi ở trong tòa nhà.',
             },
             {
@@ -535,7 +739,8 @@ export default {
               options: ['very', 'more', 'most', 'much'],
               answer: 3,
               tag: 'comparison',
-              explain: 'Nhấn mạnh so sánh hơn (easier … than) dùng much, far, even. Không dùng "very" trước so sánh hơn.',
+              explain:
+                'Nhấn mạnh so sánh hơn (easier … than) dùng much, far, even. Không dùng "very" trước so sánh hơn.',
               vi: 'Phần mềm mới dễ dùng hơn nhiều so với phiên bản trước.',
             },
             {
@@ -553,7 +758,8 @@ export default {
               options: ['mandatory', 'eventual', 'previous', 'complimentary'],
               answer: 3,
               tag: 'vocab',
-              explain: 'complimentary là miễn phí, tặng kèm. Mandatory là bắt buộc, không hợp nghĩa. Từ này có trong bộ từ vựng hôm nay.',
+              explain:
+                'complimentary là miễn phí, tặng kèm. Mandatory là bắt buộc, không hợp nghĩa. Từ này có trong bộ từ vựng hôm nay.',
               vi: 'Khách sạn tặng bữa sáng miễn phí cho khách ở từ ba đêm.',
             },
             {
@@ -562,7 +768,8 @@ export default {
               options: ['careful', 'carefully', 'care', 'carefulness'],
               answer: 1,
               tag: 'word-form',
-              explain: 'Câu đã đủ động từ (complete) và tân ngữ (the survey). Chỗ trống ở cuối câu bổ nghĩa cho động từ nên cần trạng từ.',
+              explain:
+                'Câu đã đủ động từ (complete) và tân ngữ (the survey). Chỗ trống ở cuối câu bổ nghĩa cho động từ nên cần trạng từ.',
               vi: 'Anh Ito nhờ chúng tôi điền khảo sát cẩn thận.',
             },
             {
@@ -580,7 +787,8 @@ export default {
               options: ['cleans', 'is cleaned', 'cleaning', 'has cleaning'],
               answer: 1,
               tag: 'passive',
-              explain: 'Phòng họp không tự dọn và phía sau có "by the cleaning staff", nên dùng bị động. "every evening" là thói quen, nên dùng hiện tại đơn: is cleaned.',
+              explain:
+                'Phòng họp không tự dọn và phía sau có "by the cleaning staff", nên dùng bị động. "every evening" là thói quen, nên dùng hiện tại đơn: is cleaned.',
               vi: 'Phòng hội nghị được nhân viên vệ sinh dọn mỗi tối.',
             },
             {
@@ -589,7 +797,8 @@ export default {
               options: ['who', 'which', 'whom', 'whose'],
               answer: 0,
               tag: 'relative',
-              explain: 'Thay cho người (Mr. Lopez) và đứng làm chủ ngữ của "is" nên dùng who. Whom là tân ngữ, whose chỉ sở hữu.',
+              explain:
+                'Thay cho người (Mr. Lopez) và đứng làm chủ ngữ của "is" nên dùng who. Whom là tân ngữ, whose chỉ sở hữu.',
               vi: 'Vui lòng liên hệ anh Lopez, người phụ trách sự kiện.',
             },
             {
@@ -616,7 +825,8 @@ export default {
               options: ['because', 'although', 'due to', 'so that'],
               answer: 2,
               tag: 'conjunction',
-              explain: '"bad weather" là cụm danh từ, không phải mệnh đề, nên cần giới từ due to. Because, although, so that phải đi với mệnh đề.',
+              explain:
+                '"bad weather" là cụm danh từ, không phải mệnh đề, nên cần giới từ due to. Because, although, so that phải đi với mệnh đề.',
               vi: 'Lô hàng bị chậm do thời tiết xấu trong khu vực.',
             },
             {
@@ -661,8 +871,7 @@ export default {
                 ['From', 'Facilities Management'],
                 ['Subject', 'Parking lot repairs'],
               ],
-              body:
-                'Dear staff,\n\nPlease be aware that the north parking lot will be closed for repairs from June 3 to June 7. During this time, employees {{1}} in the south lot or on Grant Street.\n\nThe south lot has fewer spaces. {{2}}, we encourage you to share rides with coworkers whenever possible. {{3}}\n\nWe apologize for any {{4}} this may cause. Thank you for your patience.\n\nFacilities Management',
+              body: 'Dear staff,\n\nPlease be aware that the north parking lot will be closed for repairs from June 3 to June 7. During this time, employees {{1}} in the south lot or on Grant Street.\n\nThe south lot has fewer spaces. {{2}}, we encourage you to share rides with coworkers whenever possible. {{3}}\n\nWe apologize for any {{4}} this may cause. Thank you for your patience.\n\nFacilities Management',
             },
           ],
           questions: [
@@ -671,14 +880,16 @@ export default {
               options: ['park', 'parked', 'should park', 'parking'],
               answer: 2,
               tag: 'verb-form',
-              explain: 'Đây là lời hướng dẫn cho tương lai (bãi xe sẽ đóng), nên dùng "should park". "parked" là quá khứ, không hợp.',
+              explain:
+                'Đây là lời hướng dẫn cho tương lai (bãi xe sẽ đóng), nên dùng "should park". "parked" là quá khứ, không hợp.',
             },
             {
               id: 'd01-dx-44',
               options: ['However', 'Therefore', 'Instead', 'Otherwise'],
               answer: 1,
               tag: 'p6-context',
-              explain: 'Ít chỗ đậu xe dẫn đến kết quả là khuyến khích đi chung xe. Đây là quan hệ nguyên nhân – kết quả nên dùng Therefore.',
+              explain:
+                'Ít chỗ đậu xe dẫn đến kết quả là khuyến khích đi chung xe. Đây là quan hệ nguyên nhân – kết quả nên dùng Therefore.',
             },
             {
               id: 'd01-dx-45',
@@ -698,7 +909,8 @@ export default {
               options: ['inconvenience', 'inconvenient', 'inconveniently', 'convenient'],
               answer: 0,
               tag: 'word-form',
-              explain: 'Sau "any" cần danh từ. "We apologize for any inconvenience" là câu xin lỗi cố định trong email công việc.',
+              explain:
+                'Sau "any" cần danh từ. "We apologize for any inconvenience" là câu xin lỗi cố định trong email công việc.',
             },
           ],
         },
@@ -712,10 +924,18 @@ export default {
               kind: 'chat',
               messages: [
                 { name: 'Mai Nguyen', time: '9:12 A.M.', text: "Hi Tom, are you still at the printer's?" },
-                { name: 'Tom Baker', time: '9:14 A.M.', text: 'Yes. They just finished the brochures, but the color on the cover looks darker than the sample.' },
+                {
+                  name: 'Tom Baker',
+                  time: '9:14 A.M.',
+                  text: 'Yes. They just finished the brochures, but the color on the cover looks darker than the sample.',
+                },
                 { name: 'Mai Nguyen', time: '9:15 A.M.', text: 'Hmm. Is it something the client would notice?' },
                 { name: 'Tom Baker', time: '9:16 A.M.', text: "Probably not, but I'll send you a photo." },
-                { name: 'Mai Nguyen', time: '9:17 A.M.', text: 'Thanks. The client meeting is at 11, so we need to decide quickly.' },
+                {
+                  name: 'Mai Nguyen',
+                  time: '9:17 A.M.',
+                  text: 'Thanks. The client meeting is at 11, so we need to decide quickly.',
+                },
               ],
             },
           ],
@@ -739,7 +959,8 @@ export default {
               ],
               answer: 1,
               tag: 'p7-inference',
-              explain: 'Anh ấy trả lời câu "Is it something the client would notice?". "Probably not" nghĩa là khách chắc không nhận ra, tức chênh lệch màu không đáng kể.',
+              explain:
+                'Anh ấy trả lời câu "Is it something the client would notice?". "Probably not" nghĩa là khách chắc không nhận ra, tức chênh lệch màu không đáng kể.',
             },
           ],
         },
@@ -750,15 +971,19 @@ export default {
             {
               kind: 'notice',
               heading: 'Riverside Public Library – Notice to Patrons',
-              body:
-                'Beginning on May 1, the library will extend its weekday hours. The main building will open at 8:00 A.M. instead of 9:00 A.M., and it will close at 9:00 P.M. Weekend hours will not change.\n\nIn addition, patrons can now reserve study rooms online at www.riversidelib.org/rooms. Rooms may be reserved for up to three hours per day. Patrons who do not arrive within fifteen minutes of their reservation time may lose the room to another patron.\n\nFor questions, please speak with a staff member at the information desk.',
+              body: 'Beginning on May 1, the library will extend its weekday hours. The main building will open at 8:00 A.M. instead of 9:00 A.M., and it will close at 9:00 P.M. Weekend hours will not change.\n\nIn addition, patrons can now reserve study rooms online at www.riversidelib.org/rooms. Rooms may be reserved for up to three hours per day. Patrons who do not arrive within fifteen minutes of their reservation time may lose the room to another patron.\n\nFor questions, please speak with a staff member at the information desk.',
             },
           ],
           questions: [
             {
               id: 'd01-dx-49',
               stem: 'What is the purpose of the notice?',
-              options: ['To announce changes in services', 'To advertise a book sale', 'To recruit volunteers', 'To explain a closure'],
+              options: [
+                'To announce changes in services',
+                'To advertise a book sale',
+                'To recruit volunteers',
+                'To explain a closure',
+              ],
               answer: 0,
               tag: 'p7-purpose',
               explain: 'Thông báo nói về giờ mở cửa dài hơn và đặt phòng online, tức là thay đổi dịch vụ.',
@@ -766,7 +991,12 @@ export default {
             {
               id: 'd01-dx-50',
               stem: 'What is indicated about weekend hours?',
-              options: ['They will be longer.', 'They will remain the same.', 'They start on May 1.', 'They are listed online.'],
+              options: [
+                'They will be longer.',
+                'They will remain the same.',
+                'They start on May 1.',
+                'They are listed online.',
+              ],
               answer: 1,
               tag: 'p7-detail',
               explain: '"Weekend hours will not change" được paraphrase thành "remain the same".',
@@ -774,7 +1004,12 @@ export default {
             {
               id: 'd01-dx-51',
               stem: 'What may happen if a patron is more than fifteen minutes late for a reservation?',
-              options: ['A fee will be charged.', 'The reservation will be extended.', 'The room may be given to someone else.', 'A staff member will call them.'],
+              options: [
+                'A fee will be charged.',
+                'The reservation will be extended.',
+                'The room may be given to someone else.',
+                'A staff member will call them.',
+              ],
               answer: 2,
               tag: 'p7-detail',
               explain: '"may lose the room to another patron" được paraphrase thành "may be given to someone else".',
@@ -793,15 +1028,19 @@ export default {
                 ['Date', 'April 8'],
                 ['Subject', 'Your application'],
               ],
-              body:
-                'Dear Ms. Okafor,\n\nThank you for applying for the position of junior software developer at Northbridge Technologies. We were impressed by your résumé, especially your experience building mobile applications during your internship at Pixel Harbor.\n\nWe would like to invite you to a first interview at our office on April 15 at 2:00 P.M. The interview will last about one hour and will include a short coding exercise. Please bring a copy of your university transcript and a valid photo ID.\n\nIf this time is not convenient, please reply to this e-mail by April 11 so that we can arrange another time. We look forward to meeting you.\n\nSincerely,\nVictor Hale\nRecruiting Coordinator, Northbridge Technologies',
+              body: 'Dear Ms. Okafor,\n\nThank you for applying for the position of junior software developer at Northbridge Technologies. We were impressed by your résumé, especially your experience building mobile applications during your internship at Pixel Harbor.\n\nWe would like to invite you to a first interview at our office on April 15 at 2:00 P.M. The interview will last about one hour and will include a short coding exercise. Please bring a copy of your university transcript and a valid photo ID.\n\nIf this time is not convenient, please reply to this e-mail by April 11 so that we can arrange another time. We look forward to meeting you.\n\nSincerely,\nVictor Hale\nRecruiting Coordinator, Northbridge Technologies',
             },
           ],
           questions: [
             {
               id: 'd01-dx-52',
               stem: 'Why was the e-mail sent?',
-              options: ['To arrange a job interview', 'To offer a promotion', 'To request references', 'To announce a training course'],
+              options: [
+                'To arrange a job interview',
+                'To offer a promotion',
+                'To request references',
+                'To announce a training course',
+              ],
               answer: 0,
               tag: 'p7-purpose',
               explain: '"We would like to invite you to a first interview" là mời phỏng vấn.',
@@ -817,7 +1056,8 @@ export default {
               ],
               answer: 1,
               tag: 'p7-detail',
-              explain: '"your experience building mobile applications during your internship". (A) sai vì cô ấy thực tập ở Pixel Harbor. (D) sai vì bài code sẽ làm trong buổi phỏng vấn.',
+              explain:
+                '"your experience building mobile applications during your internship". (A) sai vì cô ấy thực tập ở Pixel Harbor. (D) sai vì bài code sẽ làm trong buổi phỏng vấn.',
             },
             {
               id: 'd01-dx-54',
@@ -833,7 +1073,8 @@ export default {
               options: ['comfortable', 'nearby', 'affordable', 'suitable'],
               answer: 3,
               tag: 'p7-vocab',
-              explain: '"If this time is not convenient" nghĩa là nếu giờ này không phù hợp, nên chọn suitable. Câu đồng nghĩa phải xét theo ngữ cảnh, không chọn nghĩa phổ biến nhất.',
+              explain:
+                '"If this time is not convenient" nghĩa là nếu giờ này không phù hợp, nên chọn suitable. Câu đồng nghĩa phải xét theo ngữ cảnh, không chọn nghĩa phổ biến nhất.',
             },
           ],
         },
@@ -844,8 +1085,7 @@ export default {
             {
               kind: 'ad',
               heading: 'Greenleaf Office Supplies – Spring Sale',
-              body:
-                'March 20–31 only\n\n• 20% off all printer paper and ink\n• 30% off desk chairs and filing cabinets\n• Free delivery on orders over $150\n\nMembers of the Greenleaf Rewards program receive an additional 5% off every purchase. Sign up for free at any store or at greenleaf.com.',
+              body: 'March 20–31 only\n\n• 20% off all printer paper and ink\n• 30% off desk chairs and filing cabinets\n• Free delivery on orders over $150\n\nMembers of the Greenleaf Rewards program receive an additional 5% off every purchase. Sign up for free at any store or at greenleaf.com.',
             },
             {
               kind: 'email',
@@ -855,8 +1095,7 @@ export default {
                 ['Date', 'April 2'],
                 ['Subject', 'Order #58213'],
               ],
-              body:
-                "Hello,\n\nI placed an order on March 29 for two desk chairs and three boxes of printer paper. The total came to $210. I am a Greenleaf Rewards member, but I don't think the extra member discount was applied to my order. Could you please check this and refund the difference to my credit card?\n\nAlso, the chairs arrived yesterday, but one of them is missing a wheel. Please let me know how I can get a replacement part.\n\nThank you,\nAhmed Rahimi",
+              body: "Hello,\n\nI placed an order on March 29 for two desk chairs and three boxes of printer paper. The total came to $210. I am a Greenleaf Rewards member, but I don't think the extra member discount was applied to my order. Could you please check this and refund the difference to my credit card?\n\nAlso, the chairs arrived yesterday, but one of them is missing a wheel. Please let me know how I can get a replacement part.\n\nThank you,\nAhmed Rahimi",
             },
           ],
           questions: [
@@ -871,7 +1110,12 @@ export default {
             {
               id: 'd01-dx-57',
               stem: 'According to the advertisement, how can customers receive free delivery?',
-              options: ['By joining a rewards program', 'By ordering online', 'By spending more than $150', 'By shopping before March 20'],
+              options: [
+                'By joining a rewards program',
+                'By ordering online',
+                'By spending more than $150',
+                'By shopping before March 20',
+              ],
               answer: 2,
               tag: 'p7-detail',
               explain: '"Free delivery on orders over $150".',
@@ -879,10 +1123,16 @@ export default {
             {
               id: 'd01-dx-58',
               stem: "What is suggested about Mr. Rahimi's order?",
-              options: ['It qualified for free delivery.', 'It was placed after the sale ended.', 'It was paid for in cash.', 'It included filing cabinets.'],
+              options: [
+                'It qualified for free delivery.',
+                'It was placed after the sale ended.',
+                'It was paid for in cash.',
+                'It included filing cabinets.',
+              ],
               answer: 0,
               tag: 'p7-cross',
-              explain: 'Đối chiếu hai văn bản: đơn $210 lớn hơn $150 (quảng cáo), nên được miễn phí giao. (B) sai vì 29/3 vẫn trong đợt sale. (C) sai vì anh ấy trả bằng thẻ tín dụng.',
+              explain:
+                'Đối chiếu hai văn bản: đơn $210 lớn hơn $150 (quảng cáo), nên được miễn phí giao. (B) sai vì 29/3 vẫn trong đợt sale. (C) sai vì anh ấy trả bằng thẻ tín dụng.',
             },
             {
               id: 'd01-dx-59',
@@ -890,12 +1140,18 @@ export default {
               options: ['20 percent', '30 percent', '15 percent', '5 percent'],
               answer: 3,
               tag: 'p7-cross',
-              explain: 'Email nói "the extra member discount", còn quảng cáo cho biết thành viên được giảm thêm 5%. Phải ghép hai đoạn mới ra đáp án.',
+              explain:
+                'Email nói "the extra member discount", còn quảng cáo cho biết thành viên được giảm thêm 5%. Phải ghép hai đoạn mới ra đáp án.',
             },
             {
               id: 'd01-dx-60',
               stem: 'What problem does Mr. Rahimi mention?',
-              options: ['An item was delivered late.', 'A chair is missing a part.', 'He received the wrong paper.', 'He was charged twice.'],
+              options: [
+                'An item was delivered late.',
+                'A chair is missing a part.',
+                'He received the wrong paper.',
+                'He was charged twice.',
+              ],
               answer: 1,
               tag: 'p7-detail',
               explain: '"one of them is missing a wheel" được paraphrase thành "missing a part".',
@@ -1030,7 +1286,8 @@ export default {
               options: ['merge', 'merger', 'merged', 'merging'],
               answer: 1,
               tag: 'word-form',
-              explain: 'Giữa "The" và "between" cần danh từ. Khi có danh từ thật (merger) thì ưu tiên nó hơn dạng V-ing.',
+              explain:
+                'Giữa "The" và "between" cần danh từ. Khi có danh từ thật (merger) thì ưu tiên nó hơn dạng V-ing.',
               vi: 'Việc sáp nhập hai công ty sẽ tạo ra nhà bán lẻ lớn nhất khu vực.',
             },
             {
@@ -1039,7 +1296,8 @@ export default {
               options: ['increase', 'increasing', 'increasingly', 'increases'],
               answer: 1,
               tag: 'word-form',
-              explain: 'Trước danh từ "demand" cần tính từ. V-ing được dùng như tính từ: increasing demand (nhu cầu ngày càng tăng).',
+              explain:
+                'Trước danh từ "demand" cần tính từ. V-ing được dùng như tính từ: increasing demand (nhu cầu ngày càng tăng).',
               vi: 'Do nhu cầu ngày càng tăng, buổi hòa nhạc đã thêm suất diễn thứ hai.',
             },
             {

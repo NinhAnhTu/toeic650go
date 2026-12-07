@@ -70,5 +70,8 @@ export function buildMistakeSet(mistakes) {
     const questions = group.part === 6 ? group.questions : group.questions.filter((q) => wanted.has(q.id));
     groups.push({ ...group, questions });
   }
-  return flattenSet({ id: 'on-loi', title: 'Làm lại câu sai', kind: 'review', minutes: Math.max(5, open.length), groups }, null);
+  return flattenSet(
+    { id: 'on-loi', title: 'Làm lại câu sai', kind: 'review', minutes: Math.max(5, open.length), groups },
+    null
+  );
 }
