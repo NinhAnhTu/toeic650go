@@ -534,7 +534,7 @@
 
   .vocab-vi,
   .vocab-ex,
-  .vocab-row .flash-box {
+  .vocab-end {
     grid-column: 2;
   }
 
@@ -1065,18 +1065,6 @@
   color: var(--text-2);
 }
 
-.transcript p {
-  display: grid;
-  grid-template-columns: 108px 1fr;
-  gap: 12px;
-  margin-top: 10px;
-}
-
-.transcript p .mono {
-  font-size: 11px;
-  padding-top: 2px;
-}
-
 @media (max-width: 640px) {
   .qgroup {
     padding: 16px;
@@ -1092,11 +1080,6 @@
 
   .passage {
     padding: 16px;
-  }
-
-  .transcript p {
-    grid-template-columns: 1fr;
-    gap: 2px;
   }
 }
 
@@ -2262,11 +2245,10 @@ a.day-row:hover {
   color: var(--hl-ink);
 }
 
-/* ---------- Flashcard: thẻ index với vạch đỏ ---------- */
+/* ---------- Flashcard ---------- */
 .flashcard {
-  background:
-    linear-gradient(var(--bad), var(--bad)) 0 64px / 100% 2px no-repeat,
-    #fff;
+  position: relative;
+  background: #fff;
 }
 
 .flash-word {
@@ -2279,7 +2261,7 @@ a.day-row:hover {
 }
 
 .flash-back {
-  border-top: 0;
+  border-top: 1px dashed var(--line-strong);
 }
 
 .flash-vi {
@@ -2294,4 +2276,328 @@ a.day-row:hover {
 /* ---------- Cài đặt ---------- */
 .settings-extend {
   margin-top: 12px;
+}
+
+.target-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.target-opt {
+  min-width: 64px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--r-md);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-2);
+  background: var(--sunken);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition:
+    background var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+.target-opt:hover {
+  color: var(--accent-ink);
+  background: var(--accent-tint);
+}
+
+.target-opt.on {
+  color: var(--navy);
+  background: var(--hl);
+  box-shadow: none;
+}
+
+.restart {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.restart .field {
+  flex: 1;
+}
+
+.restart .input {
+  max-width: 120px;
+}
+
+/* ---------- Đọc bài: tô sáng, ghi chú, bản dịch ---------- */
+.text-tools {
+  position: relative;
+}
+
+.note-mark {
+  padding: 0 1px;
+  border-radius: 2px;
+  color: inherit;
+  background: var(--hl-soft);
+  box-shadow: inset 0 -2px 0 var(--hl);
+  cursor: pointer;
+}
+
+.note-mark.has-note {
+  background: var(--hl);
+}
+
+.tt-hint {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.tt-pop {
+  position: fixed;
+  z-index: 60;
+  max-width: min(520px, calc(100vw - 16px));
+  padding: 6px;
+  border-radius: var(--r-md);
+  background: var(--navy);
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+  animation: rise 160ms var(--ease);
+}
+
+.tt-close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-sm);
+  color: var(--navy-muted);
+}
+
+.tt-close:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.tt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding-right: 28px;
+}
+
+.tt-actions button,
+.tt-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--r-sm);
+  font-size: 13px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.tt-actions button:hover,
+.tt-actions a:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.tt-actions svg {
+  color: var(--hl);
+}
+
+.tt-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 320px;
+  max-width: 100%;
+  padding: 10px 8px 6px;
+  color: var(--text);
+  background: var(--surface);
+  border-radius: var(--r-sm);
+}
+
+.tt-pop:has(.tt-form) {
+  padding: 4px;
+  background: var(--surface);
+  box-shadow:
+    var(--shadow-lg),
+    inset 0 0 0 1px var(--line);
+}
+
+.tt-pop:has(.tt-form) .tt-close {
+  color: var(--text-3);
+}
+
+.tt-pop:has(.tt-form) .tt-close:hover {
+  color: var(--text);
+  background: var(--sunken);
+}
+
+.tt-quote {
+  margin-right: 24px;
+  padding: 2px 6px;
+  border-radius: var(--r-xs);
+  font-weight: 500;
+  background: var(--hl-soft);
+  box-shadow: inset 2px 0 0 var(--hl);
+}
+
+.tt-example {
+  font-size: 12px;
+}
+
+.passage-vi {
+  margin-top: -4px;
+  margin-bottom: 12px;
+  padding: 6px 10px;
+  border-radius: var(--r-sm);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--accent-ink);
+  background: var(--accent-tint);
+  white-space: pre-line;
+}
+
+.chat-msg .passage-vi {
+  margin: 4px 0 0;
+}
+
+.vi-toggle {
+  margin-left: auto;
+}
+
+.vi-toggle.on {
+  color: var(--accent-ink);
+  background: var(--accent-tint);
+}
+
+.vi-toggle + .qgroup-range {
+  margin-left: 12px;
+}
+
+/* Transcript: mỗi câu một dòng, có nút nghe lại và bản dịch */
+.transcript .text-tools {
+  margin-top: 8px;
+}
+
+.tline {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 8px;
+  padding: 8px 4px;
+  border-radius: var(--r-sm);
+  border-top: 1px solid var(--line);
+}
+
+.tline:first-child {
+  border-top: 0;
+}
+
+.tline.on {
+  background: var(--accent-tint);
+}
+
+.tline-play {
+  width: 32px;
+  height: 32px;
+}
+
+.tline-who {
+  font-size: 12px;
+}
+
+.tline-en {
+  margin-top: 2px;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--text);
+}
+
+.tline-vi {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--accent-ink);
+}
+
+/* ---------- Từ vựng: chế độ ôn ---------- */
+.review-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.deck-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.filter-chip {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 16px;
+  font-size: 13px;
+  color: var(--text-2);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.filter-chip:hover {
+  color: var(--accent-ink);
+}
+
+.filter-chip.on {
+  color: var(--navy);
+  background: var(--hl);
+  box-shadow: none;
+}
+
+.deck-bar .btn {
+  margin-left: auto;
+}
+
+.flash-deck {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  font-size: 12px;
+}
+
+.flash-word.is-vi {
+  font-size: 30px;
+  line-height: 1.25;
+}
+
+.flash-note-text {
+  font-size: 13px;
+}
+
+.flash-ipa-inline {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-3);
+}
+
+.vocab-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.vocab-note {
+  font-size: 13px;
+}
+
+.section-note {
+  margin: -4px 0 12px;
+  font-size: 13px;
 }

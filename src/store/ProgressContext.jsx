@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo } from 'reac
 import useLocalStorage from '../hooks/useLocalStorage.js';
 import { addDays, toKey } from '../lib/dates.js';
 import { review } from '../lib/leitner.js';
+import { activeDay } from '../lib/analytics.js';
 
 const KEY = 'toeic650go/v1';
 export const STORAGE_KEY = KEY;
@@ -18,7 +19,9 @@ export const EMPTY = {
   studyLog: {},
   ets: [],
   drafts: {},
-  settings: { rate: 0.95, voices: {}, strictListening: true },
+  notes: {},
+  myWords: {},
+  settings: { rate: 0.95, voices: {}, strictListening: true, target: 650 },
 };
 
 const Ctx = createContext(null);
@@ -93,6 +96,8 @@ export function ProgressProvider({ children }) {
         }
         const drafts = { ...s.drafts };
         delete drafts[attempt.setId];
+        // Bài làm lại câu sai không thuộc ngày nào: tính cho ngày đang học dở
+        if (!attempt.day && attempt.step === 'review') attempt = { ...attempt, day: activeDay(s) };
         const days = attempt.day
           ? {
               ...s.days,
@@ -119,6 +124,43 @@ export function ProgressProvider({ children }) {
         vocab: { ...s.vocab, [key]: review(s.vocab[key], remembered) },
         studyLog: logStudy(s),
       })),
+    [setState]
+  );
+
+  // Tô sáng và ghi chú trên đoạn văn, transcript. scope: id nhóm câu
+  const addNote = useCallback(
+    (scope, note) =>
+      setState((s) => ({
+        ...s,
+        notes: { ...s.notes, [scope]: [...(s.notes?.[scope] ?? []).filter((n) => n.text !== note.text), note] },
+      })),
+    [setState]
+  );
+
+  const removeNote = useCallback(
+    (scope, id) =>
+      setState((s) => ({
+        ...s,
+        notes: { ...s.notes, [scope]: (s.notes?.[scope] ?? []).filter((n) => n.id !== id) },
+      })),
+    [setState]
+  );
+
+  // Từ người học tự lưu khi đọc bài; ôn chung với flashcard
+  const saveWord = useCallback(
+    (word) => setState((s) => ({ ...s, myWords: { ...s.myWords, [word.key]: word }, studyLog: logStudy(s) })),
+    [setState]
+  );
+
+  const removeWord = useCallback(
+    (key) =>
+      setState((s) => {
+        const myWords = { ...s.myWords };
+        delete myWords[key];
+        const vocab = { ...s.vocab };
+        delete vocab[key];
+        return { ...s, myWords, vocab };
+      }),
     [setState]
   );
 
@@ -161,6 +203,10 @@ export function ProgressProvider({ children }) {
       addAttempt,
       setMastered,
       reviewWord,
+      addNote,
+      removeNote,
+      saveWord,
+      removeWord,
       saveEts,
       deleteEts,
       updateSettings,
@@ -177,6 +223,10 @@ export function ProgressProvider({ children }) {
       addAttempt,
       setMastered,
       reviewWord,
+      addNote,
+      removeNote,
+      saveWord,
+      removeWord,
       saveEts,
       deleteEts,
       updateSettings,

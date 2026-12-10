@@ -46,9 +46,15 @@ export function estimate({ lc = 0, lt = 0, rc = 0, rt = 0 }) {
   return { l, r, total: l !== null && r !== null ? l + r : null };
 }
 
-export const TARGET = 650;
-export const TARGET_L = 350;
-export const TARGET_R = 300;
+// Mục tiêu do người học chọn trong Cài đặt. Listening thường dễ hơn nên chia khoảng 54/46.
+export const DEFAULT_TARGET = 650;
+export const TARGET_OPTIONS = [500, 550, 600, 650, 700, 750, 800, 850, 900];
+
+export function targetsOf(state) {
+  const total = state?.settings?.target ?? DEFAULT_TARGET;
+  const l = Math.min(495, Math.round((total * 0.54) / 5) * 5);
+  return { total, l, r: total - l };
+}
 
 // Cấu trúc đề thật: số câu theo từng part
 export const TOEIC_PARTS = [

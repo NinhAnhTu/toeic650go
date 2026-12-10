@@ -23,7 +23,9 @@ export function buildIndex(days) {
   const questions = {};
   for (const day of days) {
     for (const set of day.sets ?? []) {
-      const indexed = flattenSet(set, day.day);
+      // Bước trong kế hoạch ngày mà bộ đề này hoàn thành, nếu kế hoạch chỉ rõ
+      const step = day.plan?.find((p) => p.set === set.id)?.step;
+      const indexed = flattenSet(step ? { ...set, step } : set, day.day);
       sets[set.id] = indexed;
       for (const entry of indexed.flat) questions[entry.q.id] = entry;
     }

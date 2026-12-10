@@ -15,7 +15,7 @@ import useTimer from '../hooks/useTimer.js';
 import { buildMistakeSet, gradeSet } from '../lib/grade.js';
 import { formatClock } from '../lib/dates.js';
 import { tutorReport } from '../lib/analytics.js';
-import { TARGET_L, TARGET_R } from '../lib/scoring.js';
+import { targetsOf } from '../lib/scoring.js';
 
 const KIND = { diagnostic: 'Test chẩn đoán', practice: 'Luyện tập', mock: 'Thi thử', review: 'Ôn câu sai' };
 
@@ -61,7 +61,7 @@ function Runner({ set, past }) {
   const elapsed = useTimer(startedAt, !submitted);
   const topRef = useRef(null);
 
-  const speech = useSpeech({ rate: state.settings.rate, overrides: state.settings.voices });
+  const speech = useSpeech(state.settings);
   const hasListening = set.flat.some((e) => e.group.part <= 4);
 
   // Lưu nháp để tải lại trang không mất bài
@@ -150,6 +150,8 @@ function Runner({ set, past }) {
               strict={strict}
               plays={plays[g.id] ?? 0}
               onPlayed={onPlayed}
+              lookup={submitted || !['diagnostic', 'mock'].includes(set.kind)}
+              day={set.day}
             />
           ))}
           {!submitted && (
@@ -248,6 +250,7 @@ function Runner({ set, past }) {
 }
 
 function Summary({ attempt, set, onRestart, onCopy }) {
+  const { state } = useProgress();
   const pct = Math.round((attempt.correct / attempt.total) * 100);
   const parts = Object.entries(attempt.byPart).sort(([a], [b]) => a - b);
   const weakest = Object.entries(attempt.byTag)
@@ -271,11 +274,11 @@ function Summary({ attempt, set, onRestart, onCopy }) {
             <div className="summary-lr">
               <span className="lr listen">
                 Listening <b className="mono">{est.l}</b>
-                <span className="muted"> / mục tiêu {TARGET_L}</span>
+                <span className="muted"> / mục tiêu {targetsOf(state).l}</span>
               </span>
               <span className="lr read">
                 Reading <b className="mono">{est.r}</b>
-                <span className="muted"> / mục tiêu {TARGET_R}</span>
+                <span className="muted"> / mục tiêu {targetsOf(state).r}</span>
               </span>
             </div>
           </>

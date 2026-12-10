@@ -2,6 +2,27 @@
 
 Ghi theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Phiên bản theo [SemVer](https://semver.org/lang/vi/).
 
+## [0.3.0] - 2026-12-10
+
+### Thêm
+
+- Ngày 2: thì động từ và mô tả tranh. Bài học, 20 câu chia thì, 6 tranh Part 1 (3 tranh mới), 10 câu ôn lại từ loại, 20 từ vựng Part 1.
+- Chọn điểm mục tiêu trong Cài đặt, từ 500 tới 900. Biểu đồ, kết quả và báo cáo cho gia sư tính theo mục tiêu đã chọn.
+- Transcript có bản dịch từng câu và nút nghe lại riêng từng câu.
+- Bản dịch đoạn văn Part 6–7 sau khi nộp bài, hiện ngay dưới từng đoạn tiếng Anh.
+- Bôi đen chữ trong đoạn văn hoặc transcript để tô sáng, ghi chú, lưu vào Từ của tôi, tra từ điển Cambridge Anh–Việt hoặc mở Google Dịch.
+- Ôn tự do trong Từ vựng: ôn lại bất cứ lúc nào theo bộ Tất cả, Từ khó, từng ngày hoặc Từ của tôi, có chiều Việt → Anh. Không làm đổi lịch ôn Leitner.
+- Nghỉ vài hôm thì trang Hôm nay đề nghị học tiếp đúng ngày kế tiếp và dời ngày thi theo. Cài đặt có ô đặt hôm nay là ngày bất kỳ.
+- Bước trong kế hoạch ngày có thể gắn với một bộ đề riêng và tự đánh dấu khi nộp.
+- Tùy chọn ưu tiên giọng đọc cài sẵn trên máy khi giọng online bị giật.
+
+### Sửa
+
+- Học qua 0 giờ vẫn tính cho ngày hôm trước. Một ngày học kết thúc lúc 4 giờ sáng.
+- Làm lại câu sai giờ được ghi nhận vào ngày đang học dở.
+- Đáp án Part 1–2 đọc liền "A. câu trả lời" thay vì tách hai lần đọc, đỡ bị khựng. Chờ một nhịp sau khi dừng để không bị nuốt câu đầu.
+- Bỏ vạch đỏ cắt ngang chữ khi lật thẻ từ vựng.
+
 ## [0.2.0] - 2026-12-07
 
 ### Thêm
@@ -32,5 +53,6 @@ Ghi theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Phiên bản 
 - Ngày 1: test chẩn đoán 60 câu đủ 7 part, bài học từ loại, 15 câu luyện Part 5 và 20 từ vựng văn phòng.
 - Deploy tự động lên GitHub Pages.
 
+[0.3.0]: https://github.com/NinhAnhTu/toeic650go/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/NinhAnhTu/toeic650go/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/NinhAnhTu/toeic650go/releases/tag/v0.1.0

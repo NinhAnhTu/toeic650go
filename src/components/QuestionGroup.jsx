@@ -1,4 +1,7 @@
+import { useState } from 'react';
+import { Languages, Volume2 } from 'lucide-react';
 import Bubble from './Bubble.jsx';
+import TextTools, { Marked } from './TextTools.jsx';
 import AudioPlayer from './AudioPlayer.jsx';
 import Passage from './Passage.jsx';
 import Scene from './Scene.jsx';
@@ -10,12 +13,17 @@ import { PART_NAMES, tagName } from '../content/tags.js';
 export function audioLines(group) {
   if (group.part === 1) {
     const q = group.questions[0];
-    return q.options.map((o, i) => ({ s: 'N', a: group.accent ?? 'gb', t: `${LETTERS[i]}. ${o}` }));
+    return q.options.map((o, i) => ({
+      s: 'N',
+      a: group.accent ?? 'gb',
+      t: `${LETTERS[i]}. ${o}`,
+      vi: q.optionsVi?.[i],
+    }));
   }
   if (group.part === 2) {
     const r = group.responder ?? { s: 'M', a: 'us' };
     const q = group.questions[0];
-    return [...group.audio, ...q.options.map((o, i) => ({ ...r, t: `${LETTERS[i]}. ${o}` }))];
+    return [...group.audio, ...q.options.map((o, i) => ({ ...r, t: `${LETTERS[i]}. ${o}`, vi: q.optionsVi?.[i] }))];
   }
   return group.audio ?? [];
 }
@@ -48,7 +56,11 @@ export default function QuestionGroup({
   plays,
   onPlayed,
   revealOptions,
+  lookup = true,
+  day = null,
 }) {
+  const [showVi, setShowVi] = useState(false);
+  const hasVi = group.passages?.some((p) => p.vi || p.messages?.some((m) => m.vi));
   const listening = group.part <= 4;
   const hideOptionText = (group.part === 1 || group.part === 2) && !submitted && !revealOptions;
   const first = numbers[0];
@@ -59,6 +71,17 @@ export default function QuestionGroup({
       <header className="qgroup-head">
         <span className={`tag ${listening ? 'listen' : 'read'}`}>Part {group.part}</span>
         <span className="muted">{PART_NAMES[group.part]}</span>
+        {submitted && hasVi && (
+          <button
+            type="button"
+            className={`btn btn-sm btn-ghost vi-toggle ${showVi ? 'on' : ''}`}
+            onClick={() => setShowVi((v) => !v)}
+            aria-pressed={showVi}
+          >
+            <Languages size={14} strokeWidth={1.5} />
+            {showVi ? 'Ẩn bản dịch' : 'Bản dịch'}
+          </button>
+        )}
         <span className="mono muted qgroup-range">
           Câu {first}
           {last !== first ? `–${last}` : ''}
@@ -84,11 +107,14 @@ export default function QuestionGroup({
       )}
 
       {group.passages && (
-        <div className={`passages ${group.passages.length > 1 ? 'multi' : ''}`}>
-          {group.passages.map((p, i) => (
-            <Passage key={i} passage={p} blanks={group.part === 6 ? numbers : undefined} />
-          ))}
-        </div>
+        <TextTools scope={group.id} lookup={lookup} day={day}>
+          <div className={`passages ${group.passages.length > 1 ? 'multi' : ''}`}>
+            {group.passages.map((p, i) => (
+              <Passage key={i} passage={p} blanks={group.part === 6 ? numbers : undefined} showVi={showVi} />
+            ))}
+          </div>
+          {!submitted && lookup && <p className="muted tt-hint">Bôi đen chữ để tô sáng, ghi chú hoặc lưu từ</p>}
+        </TextTools>
       )}
 
       <div className="questions">
@@ -167,15 +193,36 @@ export default function QuestionGroup({
 
       {submitted && listening && (
         <details className="transcript">
-          <summary>Transcript</summary>
-          {audioLines(group).map((l, i) => (
-            <p key={i}>
-              <span className="mono muted">
-                {SPEAKER[l.s]} · {ACCENT[l.a] ?? 'Mỹ'}
-              </span>
-              {l.t}
-            </p>
-          ))}
+          <summary>Transcript và bản dịch</summary>
+          <TextTools scope={group.id} lookup day={day}>
+            {audioLines(group).map((l, i) => {
+              const id = `${group.id}:${i}`;
+              const on = speech.speaking && speech.current === id;
+              return (
+                <div key={i} className={`tline ${on ? 'on' : ''}`}>
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-icon btn-sm tline-play"
+                    onClick={() => (on ? speech.stop() : speech.play(id, [l]))}
+                    aria-label={`Nghe lại câu ${i + 1}`}
+                    disabled={!speech.supported}
+                  >
+                    <Volume2 size={16} strokeWidth={1.5} />
+                  </button>
+                  <div className="tline-body">
+                    <span className="tline-who muted">
+                      {SPEAKER[l.s]} · {ACCENT[l.a] ?? 'Mỹ'}
+                    </span>
+                    <p className="tline-en">
+                      <Marked text={l.t} />
+                    </p>
+                    {l.vi && <p className="tline-vi">{l.vi}</p>}
+                  </div>
+                </div>
+              );
+            })}
+            <p className="muted tt-hint">Bấm loa để nghe lại từng câu. Bôi đen chữ để lưu từ hoặc ghi chú</p>
+          </TextTools>
         </details>
       )}
     </section>

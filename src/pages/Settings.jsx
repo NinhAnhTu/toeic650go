@@ -6,7 +6,8 @@ import { useNotify } from '../components/Toast.jsx';
 import { useProgress } from '../store/ProgressContext.jsx';
 import useSpeech, { pickVoice } from '../hooks/useSpeech.js';
 import { formatDate, toKey } from '../lib/dates.js';
-import { extendedExamDate, totalDays } from '../lib/plan.js';
+import { currentDay, extendedExamDate, restartAt, totalDays } from '../lib/plan.js';
+import { TARGET_OPTIONS, targetsOf } from '../lib/scoring.js';
 
 const ACCENTS = [
   {
@@ -27,9 +28,12 @@ const ACCENTS = [
 export default function Settings() {
   const { state, updateSettings, update, importData, reset } = useProgress();
   const notify = useNotify();
-  const speech = useSpeech({ rate: state.settings.rate, overrides: state.settings.voices });
+  const speech = useSpeech(state.settings);
   const fileRef = useRef(null);
   const [confirmReset, setConfirmReset] = useState(false);
+  const dayNo = currentDay(state);
+  const [restartDay, setRestartDay] = useState(dayNo);
+  const target = targetsOf(state);
 
   const setVoice = (accent, uri) =>
     updateSettings({ voices: { ...state.settings.voices, [accent]: uri || undefined } });
@@ -66,6 +70,30 @@ export default function Settings() {
       />
 
       <div className="settings">
+        <section className="card">
+          <div className="card-title">Mục tiêu</div>
+          <p className="muted settings-note">
+            Điểm cần đạt khi đi thi. Biểu đồ, kế hoạch và báo cáo cho gia sư đều tính theo mục tiêu này.
+          </p>
+          <div className="target-pick" role="radiogroup" aria-label="Điểm mục tiêu">
+            {TARGET_OPTIONS.map((t) => (
+              <button
+                key={t}
+                type="button"
+                role="radio"
+                aria-checked={target.total === t}
+                className={`target-opt mono ${target.total === t ? 'on' : ''}`}
+                onClick={() => updateSettings({ target: t })}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+          <p className="secondary settings-note">
+            Chia ra: Listening <b className="mono">{target.l}</b> · Reading <b className="mono">{target.r}</b>
+          </p>
+        </section>
+
         <section className="card">
           <div className="card-title">Lịch học</div>
           <p className="muted settings-note">
@@ -107,6 +135,34 @@ export default function Settings() {
               </button>
             ))}
           </div>
+          <div className="restart">
+            <label className="field">
+              <span className="field-label">Nghỉ vài hôm? Đặt hôm nay là ngày</span>
+              <input
+                className="input mono"
+                type="number"
+                min="1"
+                max={totalDays(state)}
+                value={restartDay}
+                onChange={(e) => setRestartDay(Math.max(1, Number(e.target.value) || 1))}
+              />
+            </label>
+            <button
+              className="btn"
+              disabled={restartDay === dayNo}
+              onClick={() => {
+                const next = restartAt(state, restartDay);
+                update(next);
+                notify(`Hôm nay là Ngày ${restartDay}. Ngày thi dời sang ${formatDate(next.examDate)}`);
+              }}
+            >
+              Áp dụng
+            </button>
+          </div>
+          <p className="muted settings-note">
+            Hôm nay đang là Ngày {dayNo}. Ngày thi dời theo cùng số ngày để lộ trình không bị ngắn lại. Một ngày học
+            tính tới 4 giờ sáng hôm sau.
+          </p>
         </section>
 
         <section className="card">
@@ -119,7 +175,7 @@ export default function Settings() {
           <div className="voice-list">
             {ACCENTS.map((a) => {
               const options = speech.voices.filter((v) => v.lang.toLowerCase().replace('_', '-').startsWith(a.lang));
-              const auto = pickVoice(speech.voices, a.key, 'N', {});
+              const auto = pickVoice(speech.voices, a.key, 'N', {}, state.settings.localVoices);
               return (
                 <div key={a.key} className="voice-row">
                   <span className="voice-label">{a.label}</span>
@@ -170,6 +226,18 @@ export default function Settings() {
               />
               Bài test chỉ cho nghe một lần
             </label>
+            <label className="check settings-check">
+              <input
+                type="checkbox"
+                checked={Boolean(state.settings.localVoices)}
+                onChange={(e) => updateSettings({ localVoices: e.target.checked })}
+              />
+              Ưu tiên giọng cài sẵn trên máy
+            </label>
+            <p className="muted settings-note">
+              Giọng có chữ Online (Natural) tự nhiên hơn nhưng đọc qua mạng, mạng chập chờn thì bị giật. Bật mục này nếu
+              hay nghe không rõ. Sau khi nộp bài, bấm nút loa ở từng câu trong Transcript để nghe lại riêng câu đó.
+            </p>
           </div>
         </section>
 

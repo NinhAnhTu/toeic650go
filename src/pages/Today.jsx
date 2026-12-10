@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, CalendarPlus } from 'lucide-react';
+import { ArrowRight, CalendarClock, CalendarPlus } from 'lucide-react';
 import ScoreChart from '../components/ScoreChart.jsx';
 import DayPlan from '../components/DayPlan.jsx';
 import RippleButton from '../components/RippleButton.jsx';
@@ -7,10 +7,10 @@ import { useNotify } from '../components/Toast.jsx';
 import { useProgress } from '../store/ProgressContext.jsx';
 import { DAYS, getDay } from '../content/index.js';
 import { roadmapFor } from '../content/roadmap.js';
-import { dueVocab, openMistakes, scorePoints, weakTags } from '../lib/analytics.js';
+import { dueVocab, isDayDone, lastStudiedDay, openMistakes, scorePoints, weakTags } from '../lib/analytics.js';
 import { formatDate, formatLong, streak, toKey } from '../lib/dates.js';
-import { currentDay, daysLeft, extendedExamDate, totalDays } from '../lib/plan.js';
-import { TARGET } from '../lib/scoring.js';
+import { currentDay, daysLeft, extendedExamDate, restartAt, totalDays } from '../lib/plan.js';
+import { targetsOf } from '../lib/scoring.js';
 
 export default function Today() {
   const { state, update } = useProgress();
@@ -20,11 +20,13 @@ export default function Today() {
   const total = totalDays(state);
   const dayNo = currentDay(state, today);
   const left = daysLeft(state, today);
+  const TARGET = targetsOf(state).total;
 
-  // Ngày nên học: ngày đầu tiên đã có nội dung mà chưa xong, không vượt quá hôm nay
-  const isDone = (d) => d.plan.every((p) => state.days[d.day]?.[p.step]);
+  // Ngày nên học: bài của hôm nay nếu đã có và chưa xong, không thì ngày gần nhất còn dở
+  const isDone = (d) => isDayDone(state, d);
+  const todayDay = getDay(dayNo);
   const unfinished = DAYS.find((d) => d.day <= dayNo && !isDone(d));
-  const focus = unfinished ?? getDay(dayNo) ?? DAYS[DAYS.length - 1];
+  const focus = (todayDay && !isDone(todayDay) ? todayDay : unfinished) ?? todayDay ?? DAYS[DAYS.length - 1];
   const points = scorePoints(state);
   const latest = points[points.length - 1];
   const weak = weakTags(state).slice(0, 6);
@@ -39,6 +41,16 @@ export default function Today() {
     const examDate = extendedExamDate(state, n, today);
     update({ examDate });
     notify(`Đã dời ngày thi sang ${formatDate(examDate)}. Lộ trình có thêm vòng tăng cường`);
+  };
+
+  // Nghỉ vài hôm: lịch đã sang Ngày 4 mà mới học tới Ngày 1
+  const last = lastStudiedDay(state);
+  const lastDone = last ? isDayDone(state, getDay(last)) : true;
+  const skipped = last > 0 && dayNo > last + 1;
+  const resume = (n) => {
+    const next = restartAt(state, n, today);
+    update(next);
+    notify(`Hôm nay là Ngày ${n}. Ngày thi dời sang ${formatDate(next.examDate)}`);
   };
 
   const dayState = (n) => {
@@ -115,6 +127,31 @@ export default function Today() {
         </div>
       </section>
 
+      {skipped && (
+        <section className="notice rise" style={{ '--i': 1 }}>
+          <CalendarClock size={20} strokeWidth={1.5} className="notice-icon" />
+          <div className="notice-text">
+            <div className="card-title">
+              Lịch đang ở Ngày {dayNo}, bạn mới học tới Ngày {last}
+            </div>
+            <p className="secondary">
+              Học tiếp đúng thứ tự thay vì nhảy cóc. Lộ trình và ngày thi dời theo số ngày đã nghỉ.
+              {!lastDone && ` Ngày ${last} còn bước chưa đánh dấu, bạn có thể làm nốt hoặc sang ngày mới.`}
+            </p>
+          </div>
+          <div className="btn-row">
+            <button className="btn btn-accent" onClick={() => resume(last + 1)}>
+              Hôm nay học Ngày {last + 1}
+            </button>
+            {!lastDone && (
+              <button className="btn" onClick={() => resume(last)}>
+                Làm nốt Ngày {last}
+              </button>
+            )}
+          </div>
+        </section>
+      )}
+
       {(examPassed || behind) && (
         <section className="notice rise" style={{ '--i': 1 }}>
           <CalendarPlus size={20} strokeWidth={1.5} className="notice-icon" />
@@ -161,7 +198,7 @@ export default function Today() {
             </span>
           </div>
         </div>
-        <ScoreChart points={points} today={dayNo} total={total} />
+        <ScoreChart points={points} today={dayNo} total={total} target={TARGET} />
       </section>
 
       <section className="stats">

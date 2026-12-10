@@ -237,7 +237,153 @@ function Meeting() {
   );
 }
 
-const SCENES = { desk: Desk, shelves: Shelves, meeting: Meeting };
+// Ngày 2: người phụ nữ tưới cây cạnh cửa sổ
+function Plants() {
+  return (
+    <Frame label="Tranh câu hỏi Part 1">
+      <rect y="250" width="480" height="50" fill={FLOOR} />
+      {/* cửa sổ */}
+      <rect x="48" y="34" width="190" height="112" rx="4" fill="#f7f9fd" stroke={INK} strokeWidth="2" />
+      <path d="M143 34v112M48 90h190" stroke={INK} strokeWidth="2" />
+      {/* tủ thấp */}
+      <rect x="40" y="186" width="250" height="10" rx="2" fill={WOOD} stroke={INK} strokeWidth="2" />
+      <rect x="48" y="196" width="234" height="56" fill="#b7a58e" stroke={INK} strokeWidth="2" />
+      <path d="M165 196v56" stroke={INK} strokeWidth="1.5" />
+      <circle cx="152" cy="224" r="3" fill={INK} />
+      <circle cx="178" cy="224" r="3" fill={INK} />
+      {/* ba chậu cây */}
+      {[86, 160, 234].map((x, i) => (
+        <g key={x}>
+          <path d={`M${x - 18} 186 l5 -28 h26 l5 28z`} fill="#c4a57a" stroke={INK} strokeWidth="2" />
+          <ellipse
+            cx={x - 8}
+            cy="136"
+            rx="9"
+            ry="20"
+            fill="#8b9484"
+            stroke={INK}
+            strokeWidth="1.5"
+            transform={`rotate(-22 ${x - 8} 136)`}
+          />
+          <ellipse
+            cx={x + 8}
+            cy={132 - i * 4}
+            rx="9"
+            ry="22"
+            fill="#7d8676"
+            stroke={INK}
+            strokeWidth="1.5"
+            transform={`rotate(20 ${x + 8} 132)`}
+          />
+          <ellipse cx={x} cy="128" rx="7" ry="20" fill="#7f8a80" stroke={INK} strokeWidth="1.5" />
+        </g>
+      ))}
+      {/* tia nước từ bình tưới xuống chậu giữa */}
+      <path d="M262 132 q-40 4 -96 6" fill="none" stroke="#6f8fb8" strokeWidth="2" strokeDasharray="3 5" />
+      <path d="M258 128 q-36 0 -84 2" fill="none" stroke="#6f8fb8" strokeWidth="2" strokeDasharray="3 5" />
+      {/* người phụ nữ đứng, cầm bình tưới */}
+      <path d="M362 204v46M384 204v46" stroke="#3f3a34" strokeWidth="12" strokeLinecap="round" />
+      <path d="M354 252h16M376 252h16" stroke={INK} strokeWidth="6" strokeLinecap="round" />
+      <path d="M352 96 q20 -24 40 0 l4 44 h-48z" fill="#4a3f35" />
+      <rect x="350" y="130" width="46" height="80" rx="16" fill="#9aa1a8" stroke={INK} strokeWidth="2" />
+      <circle cx="373" cy="110" r="16" fill={SKIN} stroke={INK} strokeWidth="2" />
+      <path d="M357 106 q16 -24 32 0 q-16 -8 -32 0z" fill="#4a3f35" />
+      <path d="M356 150 L318 146" stroke="#9aa1a8" strokeWidth="11" strokeLinecap="round" />
+      <circle cx="314" cy="146" r="5" fill={SKIN} stroke={INK} strokeWidth="1.5" />
+      <rect x="282" y="136" width="30" height="24" rx="4" fill="#5c6670" stroke={INK} strokeWidth="2" />
+      <path d="M284 142 L262 130" stroke={INK} strokeWidth="4" strokeLinecap="round" />
+      <path d="M296 136 q2 -14 14 -6" fill="none" stroke={INK} strokeWidth="2" />
+    </Frame>
+  );
+}
+
+// Ngày 2: xe đạp đỗ thành hàng cạnh lan can, không có người
+function Bikes() {
+  const bikes = [40, 144, 248, 352];
+  return (
+    <Frame label="Tranh câu hỏi Part 1">
+      <rect y="256" width="480" height="44" fill={FLOOR} />
+      <path d="M0 256h480" stroke={INK} strokeWidth="1.5" />
+      {/* lan can */}
+      <path d="M16 160h448M16 196h448" stroke="#5f574d" strokeWidth="5" strokeLinecap="round" />
+      {[24, 112, 200, 288, 376, 456].map((x) => (
+        <rect key={x} x={x - 4} y="150" width="8" height="106" fill="#5f574d" stroke={INK} strokeWidth="1.5" />
+      ))}
+      {/* cây phía xa */}
+      <circle cx="420" cy="84" r="34" fill="#8b9484" stroke={INK} strokeWidth="2" />
+      <rect x="414" y="112" width="12" height="40" fill="#7a7062" stroke={INK} strokeWidth="1.5" />
+      {bikes.map((x) => (
+        <g key={x} fill="none" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round">
+          <circle cx={x} cy="230" r="26" />
+          <circle cx={x + 66} cy="230" r="26" />
+          <circle cx={x} cy="230" r="3" fill={INK} />
+          <circle cx={x + 66} cy="230" r="3" fill={INK} />
+          <path d={`M${x} 230 L${x + 28} 230 L${x + 18} 196 Z`} stroke="#5c6670" strokeWidth="4" />
+          <path
+            d={`M${x + 28} 230 L${x + 54} 196 L${x + 18} 196 M${x + 54} 196 L${x + 66} 230`}
+            stroke="#5c6670"
+            strokeWidth="4"
+          />
+          <path d={`M${x + 18} 196 l-4 -12 M${x + 6} 182 h16`} strokeWidth="4" />
+          <path d={`M${x + 54} 196 l4 -16 q6 -4 12 0`} strokeWidth="3" />
+        </g>
+      ))}
+    </Frame>
+  );
+}
+
+// Ngày 2: người đàn ông dùng máy photocopy
+function Copier() {
+  return (
+    <Frame label="Tranh câu hỏi Part 1">
+      <rect y="250" width="480" height="50" fill={FLOOR} />
+      {/* đồng hồ và bảng ghim trên tường */}
+      <circle cx="96" cy="78" r="22" fill="#f7f9fd" stroke={INK} strokeWidth="2" />
+      <path d="M96 64v14l10 6" fill="none" stroke={INK} strokeWidth="2" strokeLinecap="round" />
+      <rect x="30" y="122" width="132" height="84" rx="3" fill="#cdbfab" stroke={INK} strokeWidth="2" />
+      <rect
+        x="44"
+        y="134"
+        width="34"
+        height="42"
+        fill="#f7f9fd"
+        stroke={INK}
+        strokeWidth="1.5"
+        transform="rotate(-4 61 155)"
+      />
+      <rect x="92" y="138" width="50" height="30" fill="#f7f9fd" stroke={INK} strokeWidth="1.5" />
+      <rect x="96" y="176" width="40" height="22" fill="#f7f9fd" stroke={INK} strokeWidth="1.5" />
+      {/* máy photocopy */}
+      <rect x="206" y="150" width="116" height="100" rx="4" fill="#9aa1a8" stroke={INK} strokeWidth="2" />
+      <rect x="200" y="136" width="128" height="16" rx="3" fill="#8a8f96" stroke={INK} strokeWidth="2" />
+      <rect x="290" y="126" width="34" height="10" rx="2" fill="#5c6670" stroke={INK} strokeWidth="1.5" />
+      <rect x="216" y="190" width="96" height="10" rx="2" fill="#8a8f96" stroke={INK} strokeWidth="1.5" />
+      <rect x="216" y="214" width="96" height="10" rx="2" fill="#8a8f96" stroke={INK} strokeWidth="1.5" />
+      {/* khay giấy ra */}
+      <path d="M206 176 L176 182 L176 188 L206 186" fill="#8a8f96" stroke={INK} strokeWidth="1.5" />
+      <rect
+        x="178"
+        y="172"
+        width="30"
+        height="9"
+        fill="#f7f9fd"
+        stroke={INK}
+        strokeWidth="1.5"
+        transform="rotate(-8 193 176)"
+      />
+      {/* người đàn ông đứng bấm bảng điều khiển */}
+      <path d="M364 204v46M386 204v46" stroke="#3f3a34" strokeWidth="12" strokeLinecap="round" />
+      <path d="M356 252h16M378 252h16" stroke={INK} strokeWidth="6" strokeLinecap="round" />
+      <rect x="352" y="130" width="46" height="80" rx="16" fill="#5c6670" stroke={INK} strokeWidth="2" />
+      <path d="M358 148 L326 132" stroke="#5c6670" strokeWidth="11" strokeLinecap="round" />
+      <circle cx="322" cy="130" r="5" fill={SKIN} stroke={INK} strokeWidth="1.5" />
+      <circle cx="375" cy="110" r="16" fill={SKIN} stroke={INK} strokeWidth="2" />
+      <path d="M359 106 q16 -22 32 0 q-16 -6 -32 0z" fill="#2f2a26" />
+    </Frame>
+  );
+}
+
+const SCENES = { desk: Desk, shelves: Shelves, meeting: Meeting, plants: Plants, bikes: Bikes, copier: Copier };
 
 export default function Scene({ name }) {
   const Comp = SCENES[name];

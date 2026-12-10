@@ -10,7 +10,10 @@ export default function DayPlan({ day, compact }) {
   const firstSet = day.sets?.find((s) => s.kind === 'diagnostic' || s.kind === 'mock') ?? day.sets?.[0];
   const practiceSet = day.sets?.find((s) => s.kind === 'practice');
 
-  const linkFor = (step) => {
+  // Bước có set riêng (ví dụ Part 1 của Ngày 2) mở đúng bộ đề đó và tự đánh dấu khi nộp
+  const linkFor = (p) => {
+    if (p.set) return `/lam-bai/${p.set}`;
+    const step = p.step;
     if (step === 'test') return firstSet && `/lam-bai/${firstSet.id}`;
     if (step === 'practice') return practiceSet && `/lam-bai/${practiceSet.id}`;
     if (step === 'lesson') return `/ngay/${day.day}#bai-hoc`;
@@ -18,16 +21,16 @@ export default function DayPlan({ day, compact }) {
     if (step === 'review') return '/so-loi';
     return null;
   };
-  const auto = (step) => step === 'test' || step === 'practice';
+  const auto = (p) => Boolean(p.set) || p.step === 'test' || p.step === 'practice';
 
   return (
     <ol className={`plan ${compact ? 'compact' : ''}`}>
       {day.plan.map((p, i) => {
         const isDone = Boolean(done[p.step]);
-        const to = linkFor(p.step);
+        const to = linkFor(p);
         return (
           <li key={p.step} className={`plan-row ${isDone ? 'done' : ''}`} style={{ '--i': i }}>
-            {auto(p.step) ? (
+            {auto(p) ? (
               <span className="plan-check" title={isDone ? 'Đã xong' : 'Tự đánh dấu khi nộp bài'}>
                 <Bubble label={i + 1} state={isDone ? 'filled' : 'empty'} size="sm" />
               </span>

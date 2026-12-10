@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { TARGET } from '../lib/scoring.js';
 
 /*
   "Đường lên 650": điểm ước lượng theo ngày học.
@@ -10,7 +9,7 @@ import { TARGET } from '../lib/scoring.js';
 const H = 280;
 const PAD = { l: 40, r: 12, t: 24, b: 32 };
 
-export default function ScoreChart({ points, today, total = 30, baseline = 450 }) {
+export default function ScoreChart({ points, today, total = 30, baseline = 450, target = 650 }) {
   const ref = useRef(null);
   const [W, setW] = useState(720);
 
@@ -24,7 +23,11 @@ export default function ScoreChart({ points, today, total = 30, baseline = 450 }
 
   const values = points.map((p) => p.total);
   const yMin = Math.min(300, ...values.map((v) => Math.floor((v - 50) / 100) * 100));
-  const yMax = Math.max(800, ...values.map((v) => Math.ceil((v + 50) / 100) * 100));
+  const yMax = Math.max(
+    800,
+    Math.ceil((target + 50) / 100) * 100,
+    ...values.map((v) => Math.ceil((v + 50) / 100) * 100)
+  );
   const start = points[0]?.total ?? baseline;
   const narrow = W < 520;
 
@@ -55,7 +58,7 @@ export default function ScoreChart({ points, today, total = 30, baseline = 450 }
         height={H}
         viewBox={`0 0 ${W} ${H}`}
         role="img"
-        aria-label={`Biểu đồ điểm ước lượng, mục tiêu ${TARGET}`}
+        aria-label={`Biểu đồ điểm ước lượng, mục tiêu ${target}`}
       >
         {ticks.map((v) => (
           <g key={v}>
@@ -82,16 +85,16 @@ export default function ScoreChart({ points, today, total = 30, baseline = 450 }
         <rect
           x={PAD.l}
           width={W - PAD.l - PAD.r}
-          y={y(TARGET + 12)}
-          height={y(TARGET - 12) - y(TARGET + 12)}
+          y={y(target + 12)}
+          height={y(target - 12) - y(target + 12)}
           className="target-band"
         />
-        <line x1={PAD.l} x2={W - PAD.r} y1={y(TARGET)} y2={y(TARGET)} className="target" />
-        <text x={W - PAD.r} y={y(TARGET) - 8} textAnchor="end" className="target-label">
-          Mục tiêu {TARGET}
+        <line x1={PAD.l} x2={W - PAD.r} y1={y(target)} y2={y(target)} className="target" />
+        <text x={W - PAD.r} y={y(target) - 8} textAnchor="end" className="target-label">
+          Mục tiêu {target}
         </text>
 
-        <line x1={x(1)} y1={y(start)} x2={x(total)} y2={y(TARGET)} className="plan" />
+        <line x1={x(1)} y1={y(start)} x2={x(total)} y2={y(target)} className="plan" />
         {total > 30 && <line x1={x(30)} x2={x(30)} y1={PAD.t} y2={H - PAD.b} className="boost-start" />}
 
         {area && <path d={area} className="area" />}

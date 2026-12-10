@@ -20,7 +20,7 @@ export default function Day() {
   // File nội dung của ngày có thể tự đặt tiêu đề; ngày ngoài lộ trình vẫn mở được nếu có file
   const plan =
     roadmapFor(n, totalDays(state)) ?? (day ? { day: n, title: day.title, focus: day.focus ?? 'Bài thêm' } : null);
-  const speech = useSpeech({ rate: state.settings.rate, overrides: state.settings.voices });
+  const speech = useSpeech(state.settings);
 
   useEffect(() => {
     if (day) openDay(n);
@@ -149,7 +149,7 @@ export default function Day() {
         <div className="section-head">
           <div>
             <div className="eyebrow">Từ vựng · {day.vocab.length} từ</div>
-            <h2 className="section-title">Chủ đề văn phòng</h2>
+            <h2 className="section-title">{day.vocabTitle ?? 'Từ vựng của ngày'}</h2>
           </div>
           <div className="btn-row">
             <Link to="/tu-vung" className="btn btn-sm">

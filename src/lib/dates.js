@@ -1,5 +1,13 @@
+// Một ngày học kéo dài tới 4 giờ sáng hôm sau: học tới 0h30 vẫn tính cho hôm trước.
+export const DAY_START_HOUR = 4;
+
+export function studyNow(now = new Date()) {
+  return new Date(now.getTime() - DAY_START_HOUR * 3600000);
+}
+
 // Ngày dạng chuỗi YYYY-MM-DD theo giờ máy, tránh lệch múi giờ khi so sánh.
-export function toKey(d = new Date()) {
+// Không truyền tham số thì trả về ngày học hiện tại (đã trừ 4 giờ).
+export function toKey(d = studyNow()) {
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, '0');
   const day = String(d.getDate()).padStart(2, '0');

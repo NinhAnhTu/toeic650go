@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { TAGS } from '../src/content/tags.js';
 import { buildIndex } from '../src/content/indexer.js';
+import { SCENE_NAMES } from '../src/content/scenes.js';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const dir = path.join(root, 'src/content/days');
@@ -31,15 +32,31 @@ for (const day of days) {
     for (const k of ['word', 'ipa', 'pos', 'vi', 'example'])
       if (!v[k]) errors.push(`Ngày ${day.day}: từ "${v.word}" thiếu ${k}`);
   }
+  for (const p of day.plan ?? []) {
+    if (p.set && !(day.sets ?? []).some((s) => s.id === p.set))
+      errors.push(`Ngày ${day.day}: bước ${p.step} trỏ tới bộ đề ${p.set} không tồn tại`);
+  }
   for (const set of day.sets ?? []) {
     if (setIds.has(set.id)) errors.push(`Trùng set id ${set.id}`);
     setIds.add(set.id);
     for (const g of set.groups) {
       const where = `${set.id}/${g.id}`;
       if (!(g.part >= 1 && g.part <= 7)) errors.push(`${where}: part không hợp lệ`);
-      if (g.part === 1 && !g.scene) errors.push(`${where}: Part 1 thiếu scene`);
+      if (g.part === 1 && !SCENE_NAMES.includes(g.scene)) errors.push(`${where}: Part 1 cần scene trong scenes.js`);
       if ([2, 3, 4].includes(g.part) && !g.audio?.length) errors.push(`${where}: thiếu audio`);
       if ([6, 7].includes(g.part) && !g.passages?.length) errors.push(`${where}: thiếu passages`);
+      // Bản dịch: mỗi câu trong audio, mỗi đáp án Part 1–2 và từng đoạn văn
+      for (const [i, l] of (g.audio ?? []).entries()) if (!l.vi) errors.push(`${where}: audio câu ${i + 1} thiếu vi`);
+      if ([1, 2].includes(g.part))
+        for (const q of g.questions)
+          if (q.optionsVi?.length !== q.options?.length) errors.push(`${where}/${q.id}: thiếu optionsVi`);
+      for (const [i, p] of (g.passages ?? []).entries()) {
+        if (p.messages) {
+          if (p.messages.some((m) => !m.vi)) errors.push(`${where}: tin nhắn trong đoạn ${i + 1} thiếu vi`);
+        } else if (!p.vi) errors.push(`${where}: đoạn ${i + 1} thiếu vi`);
+        else if (p.vi.split(/\n{2,}/).length !== (p.body ?? '').split(/\n{2,}/).length)
+          errors.push(`${where}: đoạn ${i + 1} có số đoạn dịch khác số đoạn gốc`);
+      }
       if (g.part === 6) {
         const text = g.passages.map((p) => p.body ?? '').join(' ');
         g.questions.forEach((_, i) => {

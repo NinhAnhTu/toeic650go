@@ -32,35 +32,46 @@ function genderOf(voice) {
   return null;
 }
 
-// Ưu tiên: giọng người dùng chọn > đúng accent + giới tính > đúng accent > en-US > bất kỳ giọng tiếng Anh
-export function pickVoice(voices, accent = 'us', speaker = 'N', overrides = {}) {
+// Ưu tiên: giọng người dùng chọn > đúng accent + giới tính > đúng accent > en-US > bất kỳ giọng tiếng Anh.
+// preferLocal: chọn giọng cài sẵn trên máy trước giọng online. Giọng online tự nhiên hơn nhưng
+// tải qua mạng nên đôi khi bị giật khi mạng chập chờn.
+export function pickVoice(voices, accent = 'us', speaker = 'N', overrides = {}, preferLocal = false) {
   if (!voices.length) return null;
   const chosen = overrides[accent] && voices.find((v) => v.voiceURI === overrides[accent]);
   if (chosen) return chosen;
   const lang = (LANG[accent] ?? 'en-US').toLowerCase();
   const byLang = voices.filter((v) => v.lang.toLowerCase().replace('_', '-') === lang);
-  const natural = (list) => [...list].sort((a, b) => /natural|online/i.test(b.name) - /natural|online/i.test(a.name));
+  const score = (v) => (preferLocal ? (v.localService ? 2 : 0) : /natural|online/i.test(v.name) ? 2 : 0);
+  const natural = (list) => [...list].sort((a, b) => score(b) - score(a));
   const want = speaker === 'N' ? null : speaker;
   const pool = byLang.length ? byLang : voices.filter((v) => v.lang.toLowerCase().startsWith('en-us'));
   const gendered = want ? pool.filter((v) => genderOf(v) === want) : pool;
   return natural(gendered)[0] ?? natural(pool)[0] ?? voices[0];
 }
 
-// Tách câu dài để tránh lỗi Chrome tự dừng khi một utterance quá dài
-function splitSentences(text) {
-  return (
-    text
-      .match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)
-      ?.map((s) => s.trim())
-      .filter(Boolean) ?? [text]
-  );
+// Chrome tự dừng khi một lần đọc quá dài (khoảng 15 giây), nên chỉ tách câu với đoạn dài.
+// Câu ngắn như "A. She's typing on a keyboard." đọc liền một lần, không bị ngắt giữa chữ cái và câu.
+const MAX_CHUNK = 220;
+
+export function splitSentences(text) {
+  if (text.length <= MAX_CHUNK) return [text];
+  const pieces = text.match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)?.map((s) => s.trim()) ?? [text];
+  const chunks = [];
+  for (const p of pieces) {
+    const lastChunk = chunks[chunks.length - 1];
+    if (lastChunk && lastChunk.length + p.length + 1 <= MAX_CHUNK) chunks[chunks.length - 1] = `${lastChunk} ${p}`;
+    else chunks.push(p);
+  }
+  return chunks.filter(Boolean);
 }
 
-export default function useSpeech({ rate = 0.95, overrides = {} } = {}) {
+export default function useSpeech({ rate = 0.95, voices: overrides = {}, localVoices = false } = {}) {
   const voices = useVoices();
   const [speaking, setSpeaking] = useState(false);
   const [current, setCurrent] = useState(null);
   const runId = useRef(0);
+  // Giữ tham chiếu tới utterance đang đọc: Chrome có lỗi dọn rác mất utterance làm onend không chạy
+  const alive = useRef(null);
 
   const stop = useCallback(() => {
     runId.current += 1;
@@ -75,7 +86,7 @@ export default function useSpeech({ rate = 0.95, overrides = {} } = {}) {
       const id = runId.current;
       const queue = [];
       for (const line of lines) {
-        const voice = pickVoice(voices, line.a, line.s, overrides);
+        const voice = pickVoice(voices, line.a, line.s, overrides, localVoices);
         const pitch =
           line.s === 'W' && genderOf(voice ?? {}) !== 'W'
             ? 1.15
@@ -108,11 +119,13 @@ export default function useSpeech({ rate = 0.95, overrides = {} } = {}) {
         u.pitch = item.pitch;
         u.onend = next;
         u.onerror = next;
+        alive.current = u;
         window.speechSynthesis.speak(u);
       };
-      next();
+      // Đọc ngay sau cancel() hay làm Chrome nuốt mất câu đầu, nên chờ một nhịp
+      setTimeout(next, 120);
     },
-    [voices, rate, overrides, stop]
+    [voices, rate, overrides, localVoices, stop]
   );
 
   // Phát một đoạn có id, để giao diện biết đoạn nào đang đọc

@@ -80,6 +80,7 @@ export default {
     ],
   },
 
+  vocabTitle: 'Chủ đề văn phòng',
   vocab: [
     {
       word: 'agenda',
@@ -228,6 +229,12 @@ export default {
                 "She's filing some documents.",
                 "She's hanging a picture on the wall.",
               ],
+              optionsVi: [
+                'Cô ấy đang đeo kính vào.',
+                'Cô ấy đang gõ bàn phím.',
+                'Cô ấy đang sắp xếp hồ sơ.',
+                'Cô ấy đang treo một bức tranh lên tường.',
+              ],
               answer: 1,
               tag: 'p1-photo',
               explain:
@@ -247,6 +254,12 @@ export default {
                 'Boxes have been stacked on shelves.',
                 'A ladder is leaning against a wall.',
                 'Shelves are being assembled.',
+              ],
+              optionsVi: [
+                'Vài công nhân đang dỡ hàng khỏi xe tải.',
+                'Các thùng hàng đã được xếp lên kệ.',
+                'Một cái thang đang dựa vào tường.',
+                'Các kệ đang được lắp ráp.',
               ],
               answer: 1,
               tag: 'p1-photo',
@@ -268,6 +281,12 @@ export default {
                 'Some chairs are being moved.',
                 'A woman is pouring coffee.',
               ],
+              optionsVi: [
+                'Mọi người đang ngồi quanh một cái bàn.',
+                'Một người đàn ông đang đóng cửa sổ.',
+                'Vài chiếc ghế đang được di chuyển.',
+                'Một người phụ nữ đang rót cà phê.',
+              ],
               answer: 0,
               tag: 'p1-photo',
               explain:
@@ -280,12 +299,13 @@ export default {
         {
           id: 'd01-dx-g04',
           part: 2,
-          audio: [{ s: 'W', a: 'us', t: 'Where should I put these boxes?' }],
+          audio: [{ s: 'W', a: 'us', t: 'Where should I put these boxes?', vi: 'Tôi nên để mấy cái thùng này ở đâu?' }],
           responder: { s: 'M', a: 'gb' },
           questions: [
             {
               id: 'd01-dx-04',
               options: ['In the storage room, please.', 'Yes, I put them on.', 'About twenty boxes.'],
+              optionsVi: ['Trong phòng kho nhé.', 'Vâng, tôi đã mặc chúng vào.', 'Khoảng hai mươi thùng.'],
               answer: 0,
               tag: 'p2-wh',
               explain:
@@ -297,12 +317,13 @@ export default {
         {
           id: 'd01-dx-g05',
           part: 2,
-          audio: [{ s: 'M', a: 'au', t: 'When is the budget report due?' }],
+          audio: [{ s: 'M', a: 'au', t: 'When is the budget report due?', vi: 'Khi nào phải nộp báo cáo ngân sách?' }],
           responder: { s: 'W', a: 'us' },
           questions: [
             {
               id: 'd01-dx-05',
               options: ["It's on the third floor.", 'By Friday afternoon.', "Yes, it's a good report."],
+              optionsVi: ['Nó ở tầng ba.', 'Trước chiều thứ Sáu.', 'Vâng, đó là một bản báo cáo hay.'],
               answer: 1,
               tag: 'p2-wh',
               explain: 'When hỏi thời gian nên chọn "By Friday afternoon". "due" nghĩa là đến hạn.',
@@ -313,12 +334,24 @@ export default {
         {
           id: 'd01-dx-g06',
           part: 2,
-          audio: [{ s: 'W', a: 'gb', t: "Who's leading the training session tomorrow?" }],
+          audio: [
+            {
+              s: 'W',
+              a: 'gb',
+              t: "Who's leading the training session tomorrow?",
+              vi: 'Ai sẽ phụ trách buổi đào tạo ngày mai?',
+            },
+          ],
           responder: { s: 'M', a: 'us' },
           questions: [
             {
               id: 'd01-dx-06',
               options: ['It starts at nine.', 'I trained for a marathon.', 'Ms. Tanaka from Human Resources.'],
+              optionsVi: [
+                'Nó bắt đầu lúc 9 giờ.',
+                'Tôi đã tập luyện để chạy marathon.',
+                'Chị Tanaka bên phòng Nhân sự.',
+              ],
               answer: 2,
               tag: 'p2-wh',
               explain: 'Who hỏi người nên chọn tên người. (B) lặp âm "train" là bẫy âm giống. (A) trả lời thời gian.',
@@ -329,12 +362,20 @@ export default {
         {
           id: 'd01-dx-g07',
           part: 2,
-          audio: [{ s: 'M', a: 'us', t: "Didn't you send the invoice to the client yesterday?" }],
+          audio: [
+            {
+              s: 'M',
+              a: 'us',
+              t: "Didn't you send the invoice to the client yesterday?",
+              vi: 'Hôm qua anh chưa gửi hóa đơn cho khách hàng à?',
+            },
+          ],
           responder: { s: 'W', a: 'au' },
           questions: [
             {
               id: 'd01-dx-07',
               options: ["I'll invoice you later.", 'Yes, right after lunch.', "She's a new client."],
+              optionsVi: ['Tôi sẽ gửi hóa đơn cho anh sau.', 'Gửi rồi, ngay sau bữa trưa.', 'Cô ấy là khách hàng mới.'],
               answer: 1,
               tag: 'p2-yesno',
               explain:
@@ -346,7 +387,14 @@ export default {
         {
           id: 'd01-dx-g08',
           part: 2,
-          audio: [{ s: 'W', a: 'au', t: 'Would you like to join us for dinner tonight, or are you busy?' }],
+          audio: [
+            {
+              s: 'W',
+              a: 'au',
+              t: 'Would you like to join us for dinner tonight, or are you busy?',
+              vi: 'Tối nay bạn đi ăn tối với bọn mình không, hay bạn bận?',
+            },
+          ],
           responder: { s: 'M', a: 'gb' },
           questions: [
             {
@@ -355,6 +403,11 @@ export default {
                 'Yes, the restaurant is downtown.',
                 'Dinner was delicious.',
                 'I have to finish a report, unfortunately.',
+              ],
+              optionsVi: [
+                'Vâng, nhà hàng ở trung tâm.',
+                'Bữa tối rất ngon.',
+                'Tiếc quá, mình phải làm xong một bản báo cáo.',
               ],
               answer: 2,
               tag: 'p2-indirect',
@@ -367,12 +420,20 @@ export default {
         {
           id: 'd01-dx-g09',
           part: 2,
-          audio: [{ s: 'M', a: 'gb', t: 'Why was the meeting moved to Thursday?' }],
+          audio: [
+            {
+              s: 'M',
+              a: 'gb',
+              t: 'Why was the meeting moved to Thursday?',
+              vi: 'Sao cuộc họp bị dời sang thứ Năm vậy?',
+            },
+          ],
           responder: { s: 'W', a: 'us' },
           questions: [
             {
               id: 'd01-dx-09',
               options: ['Room 302.', 'It lasted two hours.', 'Because the director is out of town.'],
+              optionsVi: ['Phòng 302.', 'Nó kéo dài hai tiếng.', 'Vì giám đốc đi công tác.'],
               answer: 2,
               tag: 'p2-wh',
               explain: 'Why hỏi lý do, đáp án thường bắt đầu bằng Because hoặc To + V.',
@@ -383,12 +444,20 @@ export default {
         {
           id: 'd01-dx-g10',
           part: 2,
-          audio: [{ s: 'W', a: 'us', t: "The printer on this floor isn't working again." }],
+          audio: [
+            {
+              s: 'W',
+              a: 'us',
+              t: "The printer on this floor isn't working again.",
+              vi: 'Máy in ở tầng này lại hỏng nữa rồi.',
+            },
+          ],
           responder: { s: 'M', a: 'au' },
           questions: [
             {
               id: 'd01-dx-10',
               options: ['Print twenty copies.', "I'll call the technician.", 'Yes, I work on this floor.'],
+              optionsVi: ['In hai mươi bản.', 'Để tôi gọi kỹ thuật viên.', 'Vâng, tôi làm việc ở tầng này.'],
               answer: 1,
               tag: 'p2-statement',
               explain:
@@ -400,12 +469,20 @@ export default {
         {
           id: 'd01-dx-g11',
           part: 2,
-          audio: [{ s: 'M', a: 'au', t: 'How often do you check the inventory?' }],
+          audio: [
+            {
+              s: 'M',
+              a: 'au',
+              t: 'How often do you check the inventory?',
+              vi: 'Bạn kiểm tra hàng tồn kho bao lâu một lần?',
+            },
+          ],
           responder: { s: 'W', a: 'gb' },
           questions: [
             {
               id: 'd01-dx-11',
               options: ['About fifty items.', 'Once a week.', 'In the warehouse.'],
+              optionsVi: ['Khoảng năm mươi món.', 'Mỗi tuần một lần.', 'Trong nhà kho.'],
               answer: 1,
               tag: 'p2-wh',
               explain: 'How often hỏi tần suất. Khác với How many (số lượng, đáp án A) và Where (nơi chốn, đáp án C).',
@@ -423,21 +500,25 @@ export default {
               s: 'W',
               a: 'gb',
               t: "Hi, this is Laura from Brightline Design. We ordered twenty office chairs from your store last week, but they haven't arrived yet. They were supposed to be delivered on Monday.",
+              vi: 'Chào anh, tôi là Laura bên Brightline Design. Tuần trước chúng tôi đặt hai mươi chiếc ghế văn phòng ở cửa hàng anh nhưng đến giờ vẫn chưa nhận được. Lẽ ra hàng phải giao vào thứ Hai.',
             },
             {
               s: 'M',
               a: 'us',
               t: "I'm sorry about that. Let me check your order. It looks like there was a problem with one of our delivery trucks. The chairs will arrive tomorrow morning.",
+              vi: 'Tôi rất xin lỗi. Để tôi kiểm tra đơn hàng của chị. Có vẻ một xe giao hàng của chúng tôi bị trục trặc. Ghế sẽ đến vào sáng mai.',
             },
             {
               s: 'W',
               a: 'gb',
               t: "That's a relief. We're opening our new office on Thursday, so we really need them by then.",
+              vi: 'Vậy thì may quá. Thứ Năm chúng tôi khai trương văn phòng mới nên thật sự cần ghế trước hôm đó.',
             },
             {
               s: 'M',
               a: 'us',
               t: "I understand. To apologize for the delay, we'll take fifteen percent off your order.",
+              vi: 'Tôi hiểu. Để xin lỗi vì giao chậm, chúng tôi sẽ giảm 15% cho đơn hàng của chị.',
             },
           ],
           questions: [
@@ -488,23 +569,32 @@ export default {
               s: 'M',
               a: 'au',
               t: 'Jenna, are you going to the workshop on the new accounting software this afternoon?',
+              vi: 'Jenna, chiều nay chị có đi buổi hướng dẫn phần mềm kế toán mới không?',
             },
             {
               s: 'W',
               a: 'us',
               t: "I'd like to, but I have a client meeting at two. Do you know if there will be another session?",
+              vi: 'Tôi muốn đi lắm, nhưng 2 giờ tôi có cuộc họp với khách hàng. Anh có biết sẽ có buổi khác không?',
             },
             {
               s: 'M',
               a: 'au',
               t: "I don't think so, but the IT department said they'd record it and post the video on the company intranet.",
+              vi: 'Chắc là không, nhưng phòng IT nói họ sẽ quay lại và đăng video lên mạng nội bộ công ty.',
             },
             {
               s: 'W',
               a: 'us',
               t: "Great. Then I'll watch it this evening. By the way, do you know who's running the session?",
+              vi: 'Tuyệt. Vậy tối nay tôi sẽ xem. À, anh có biết ai phụ trách buổi đó không?',
             },
-            { s: 'M', a: 'au', t: 'Ken Morales. He helped choose the software, so he knows it really well.' },
+            {
+              s: 'M',
+              a: 'au',
+              t: 'Ken Morales. He helped choose the software, so he knows it really well.',
+              vi: 'Ken Morales. Anh ấy tham gia chọn phần mềm nên hiểu nó rất rõ.',
+            },
           ],
           questions: [
             {
@@ -546,21 +636,25 @@ export default {
               s: 'W',
               a: 'au',
               t: "Hello, I'm calling from Kestrel Engineering. We're holding a retirement party for one of our managers next Friday, and we'd like to order catering for about forty people.",
+              vi: 'Xin chào, tôi gọi từ Kestrel Engineering. Thứ Sáu tới chúng tôi tổ chức tiệc nghỉ hưu cho một quản lý và muốn đặt đồ ăn cho khoảng bốn mươi người.',
             },
             {
               s: 'M',
               a: 'gb',
               t: 'Certainly. We have several lunch packages. Most of our customers choose the buffet, which includes salads, three main dishes, and dessert.',
+              vi: 'Dạ được ạ. Chúng tôi có nhiều gói tiệc trưa. Phần lớn khách chọn buffet, gồm salad, ba món chính và tráng miệng.',
             },
             {
               s: 'W',
               a: 'au',
               t: 'That sounds good. One of our staff members is vegetarian, though. Is that a problem?',
+              vi: 'Nghe ổn đấy. Nhưng có một nhân viên của chúng tôi ăn chay. Như vậy có sao không?',
             },
             {
               s: 'M',
               a: 'gb',
               t: "Not at all. I can add a vegetarian main dish at no extra charge. I'll e-mail you a menu and a price quote this afternoon.",
+              vi: 'Không sao cả. Tôi có thể thêm một món chính chay mà không tính thêm tiền. Chiều nay tôi sẽ gửi email thực đơn và báo giá cho anh.',
             },
           ],
           questions: [
@@ -606,6 +700,7 @@ export default {
               s: 'M',
               a: 'gb',
               t: "Hi, this is Daniel Kim from Parkview Dental Clinic, calling for Ms. Rivera. I'm calling to remind you of your appointment with Dr. Lee tomorrow at ten thirty. Please note that our clinic has moved to a new location at 85 Harbor Street, just across from the city library. Parking is available behind the building. If you need to reschedule, please call us at 555-0142 before five o'clock today. Thank you.",
+              vi: 'Xin chào, tôi là Daniel Kim từ Phòng khám nha khoa Parkview, gọi cho chị Rivera. Tôi gọi để nhắc chị lịch hẹn với bác sĩ Lee lúc 10 giờ 30 sáng mai. Xin lưu ý phòng khám đã chuyển đến địa chỉ mới ở số 85 đường Harbor, ngay đối diện thư viện thành phố. Có chỗ đậu xe phía sau tòa nhà. Nếu cần đổi lịch, chị vui lòng gọi số 555-0142 trước 5 giờ chiều nay. Xin cảm ơn.',
             },
           ],
           questions: [
@@ -659,6 +754,7 @@ export default {
               s: 'W',
               a: 'us',
               t: "Good morning, everyone. Before we start, I have some good news. Our team's sales increased by twelve percent last quarter, mainly because of the new online ordering system. To celebrate, the company is giving everyone an extra day off next month. Now, as you know, our office will be painted next week, so starting Monday, please work from the meeting rooms on the third floor. Maria will send you a seating chart today.",
+              vi: 'Chào buổi sáng mọi người. Trước khi bắt đầu, tôi có một tin vui. Doanh số của nhóm mình quý trước tăng 12%, chủ yếu nhờ hệ thống đặt hàng trực tuyến mới. Để ăn mừng, công ty cho mọi người nghỉ thêm một ngày vào tháng sau. Còn như mọi người đã biết, tuần sau văn phòng sẽ được sơn lại, nên từ thứ Hai mọi người làm việc ở các phòng họp tầng ba nhé. Hôm nay Maria sẽ gửi sơ đồ chỗ ngồi cho mọi người.',
             },
           ],
           questions: [
@@ -872,6 +968,7 @@ export default {
                 ['Subject', 'Parking lot repairs'],
               ],
               body: 'Dear staff,\n\nPlease be aware that the north parking lot will be closed for repairs from June 3 to June 7. During this time, employees {{1}} in the south lot or on Grant Street.\n\nThe south lot has fewer spaces. {{2}}, we encourage you to share rides with coworkers whenever possible. {{3}}\n\nWe apologize for any {{4}} this may cause. Thank you for your patience.\n\nFacilities Management',
+              vi: 'Gửi toàn thể nhân viên,\n\nXin lưu ý bãi đỗ xe phía bắc sẽ đóng cửa để sửa chữa từ ngày 3 đến ngày 7 tháng 6. Trong thời gian này, nhân viên (1) nên đỗ xe ở bãi phía nam hoặc trên đường Grant.\n\nBãi phía nam có ít chỗ hơn. (2) Vì vậy, chúng tôi khuyến khích mọi người đi chung xe với đồng nghiệp khi có thể. (3) Bảng đăng ký đi chung xe được dán ở phòng nghỉ.\n\nChúng tôi xin lỗi vì mọi (4) bất tiện có thể gây ra. Cảm ơn sự kiên nhẫn của các bạn.\n\nBan Quản lý cơ sở vật chất',
             },
           ],
           questions: [
@@ -923,18 +1020,35 @@ export default {
             {
               kind: 'chat',
               messages: [
-                { name: 'Mai Nguyen', time: '9:12 A.M.', text: "Hi Tom, are you still at the printer's?" },
+                {
+                  name: 'Mai Nguyen',
+                  time: '9:12 A.M.',
+                  text: "Hi Tom, are you still at the printer's?",
+                  vi: 'Chào Tom, anh vẫn đang ở tiệm in à?',
+                },
                 {
                   name: 'Tom Baker',
                   time: '9:14 A.M.',
                   text: 'Yes. They just finished the brochures, but the color on the cover looks darker than the sample.',
+                  vi: 'Ừ. Họ vừa in xong tờ quảng cáo, nhưng màu ở trang bìa trông đậm hơn bản mẫu.',
                 },
-                { name: 'Mai Nguyen', time: '9:15 A.M.', text: 'Hmm. Is it something the client would notice?' },
-                { name: 'Tom Baker', time: '9:16 A.M.', text: "Probably not, but I'll send you a photo." },
+                {
+                  name: 'Mai Nguyen',
+                  time: '9:15 A.M.',
+                  text: 'Hmm. Is it something the client would notice?',
+                  vi: 'Hừm. Khách hàng có nhận ra không nhỉ?',
+                },
+                {
+                  name: 'Tom Baker',
+                  time: '9:16 A.M.',
+                  text: "Probably not, but I'll send you a photo.",
+                  vi: 'Chắc là không, nhưng tôi sẽ gửi ảnh cho chị.',
+                },
                 {
                   name: 'Mai Nguyen',
                   time: '9:17 A.M.',
                   text: 'Thanks. The client meeting is at 11, so we need to decide quickly.',
+                  vi: 'Cảm ơn anh. 11 giờ có cuộc họp với khách nên mình phải quyết định nhanh.',
                 },
               ],
             },
@@ -972,6 +1086,7 @@ export default {
               kind: 'notice',
               heading: 'Riverside Public Library – Notice to Patrons',
               body: 'Beginning on May 1, the library will extend its weekday hours. The main building will open at 8:00 A.M. instead of 9:00 A.M., and it will close at 9:00 P.M. Weekend hours will not change.\n\nIn addition, patrons can now reserve study rooms online at www.riversidelib.org/rooms. Rooms may be reserved for up to three hours per day. Patrons who do not arrive within fifteen minutes of their reservation time may lose the room to another patron.\n\nFor questions, please speak with a staff member at the information desk.',
+              vi: 'Bắt đầu từ ngày 1 tháng 5, thư viện sẽ kéo dài giờ mở cửa các ngày trong tuần. Tòa nhà chính mở cửa lúc 8 giờ sáng thay vì 9 giờ, và đóng cửa lúc 9 giờ tối. Giờ mở cửa cuối tuần không thay đổi.\n\nNgoài ra, bạn đọc giờ có thể đặt phòng tự học trực tuyến tại www.riversidelib.org/rooms. Mỗi ngày được đặt phòng tối đa ba giờ. Bạn đọc không có mặt trong vòng mười lăm phút kể từ giờ đã đặt có thể bị mất phòng cho người khác.\n\nNếu có thắc mắc, vui lòng hỏi nhân viên tại quầy thông tin.',
             },
           ],
           questions: [
@@ -1029,6 +1144,7 @@ export default {
                 ['Subject', 'Your application'],
               ],
               body: 'Dear Ms. Okafor,\n\nThank you for applying for the position of junior software developer at Northbridge Technologies. We were impressed by your résumé, especially your experience building mobile applications during your internship at Pixel Harbor.\n\nWe would like to invite you to a first interview at our office on April 15 at 2:00 P.M. The interview will last about one hour and will include a short coding exercise. Please bring a copy of your university transcript and a valid photo ID.\n\nIf this time is not convenient, please reply to this e-mail by April 11 so that we can arrange another time. We look forward to meeting you.\n\nSincerely,\nVictor Hale\nRecruiting Coordinator, Northbridge Technologies',
+              vi: 'Kính gửi chị Okafor,\n\nCảm ơn chị đã ứng tuyển vị trí lập trình viên phần mềm junior tại Northbridge Technologies. Chúng tôi rất ấn tượng với hồ sơ của chị, đặc biệt là kinh nghiệm xây dựng ứng dụng di động trong thời gian thực tập tại Pixel Harbor.\n\nChúng tôi xin mời chị tham dự vòng phỏng vấn đầu tiên tại văn phòng lúc 2 giờ chiều ngày 15 tháng 4. Buổi phỏng vấn kéo dài khoảng một tiếng và có một bài kiểm tra lập trình ngắn. Vui lòng mang theo bản sao bảng điểm đại học và giấy tờ tùy thân có ảnh còn hiệu lực.\n\nNếu thời gian này không thuận tiện, vui lòng trả lời email này trước ngày 11 tháng 4 để chúng tôi sắp xếp giờ khác. Chúng tôi rất mong được gặp chị.\n\nTrân trọng,\nVictor Hale\nĐiều phối viên tuyển dụng, Northbridge Technologies',
             },
           ],
           questions: [
@@ -1086,6 +1202,7 @@ export default {
               kind: 'ad',
               heading: 'Greenleaf Office Supplies – Spring Sale',
               body: 'March 20–31 only\n\n• 20% off all printer paper and ink\n• 30% off desk chairs and filing cabinets\n• Free delivery on orders over $150\n\nMembers of the Greenleaf Rewards program receive an additional 5% off every purchase. Sign up for free at any store or at greenleaf.com.',
+              vi: 'Chỉ từ ngày 20 đến 31 tháng 3\n\n• Giảm 20% tất cả giấy in và mực in\n• Giảm 30% ghế làm việc và tủ hồ sơ\n• Miễn phí giao hàng cho đơn trên 150 đô la\n\nThành viên chương trình Greenleaf Rewards được giảm thêm 5% cho mọi lần mua. Đăng ký miễn phí tại bất kỳ cửa hàng nào hoặc tại greenleaf.com.',
             },
             {
               kind: 'email',
@@ -1096,6 +1213,7 @@ export default {
                 ['Subject', 'Order #58213'],
               ],
               body: "Hello,\n\nI placed an order on March 29 for two desk chairs and three boxes of printer paper. The total came to $210. I am a Greenleaf Rewards member, but I don't think the extra member discount was applied to my order. Could you please check this and refund the difference to my credit card?\n\nAlso, the chairs arrived yesterday, but one of them is missing a wheel. Please let me know how I can get a replacement part.\n\nThank you,\nAhmed Rahimi",
+              vi: 'Xin chào,\n\nTôi đặt hàng ngày 29 tháng 3 gồm hai ghế làm việc và ba thùng giấy in, tổng cộng 210 đô la. Tôi là thành viên Greenleaf Rewards nhưng hình như đơn hàng chưa được trừ phần giảm giá thêm cho thành viên. Anh chị vui lòng kiểm tra và hoàn phần chênh lệch vào thẻ tín dụng của tôi được không?\n\nNgoài ra, ghế đã giao tới hôm qua nhưng một chiếc bị thiếu bánh xe. Vui lòng cho tôi biết làm sao để nhận linh kiện thay thế.\n\nCảm ơn,\nAhmed Rahimi',
             },
           ],
           questions: [

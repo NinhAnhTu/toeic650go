@@ -39,7 +39,9 @@ export function gradeSet(set, answers, { startedAt, plays } = {}) {
     title: set.title,
     kind: set.kind,
     day: set.day ?? null,
-    step: set.kind === 'diagnostic' || set.kind === 'mock' ? 'test' : set.kind === 'review' ? 'review' : 'practice',
+    step:
+      set.step ??
+      (set.kind === 'diagnostic' || set.kind === 'mock' ? 'test' : set.kind === 'review' ? 'review' : 'practice'),
     at: Date.now(),
     date: toKey(),
     answers,

@@ -4,7 +4,7 @@ import { LETTERS } from '../content/indexer.js';
 import { dayNumber, formatDate, toKey } from './dates.js';
 import { currentDay, totalDays } from './plan.js';
 import { isDue, vocabKey } from './leitner.js';
-import { TOEIC_PARTS } from './scoring.js';
+import { TOEIC_PARTS, targetsOf } from './scoring.js';
 
 // Các điểm có cả L và R: dùng cho biểu đồ "đường lên 650"
 export function scorePoints(state) {
@@ -50,15 +50,39 @@ export function partAccuracy(state) {
   return acc;
 }
 
+// Ngày đã làm xong mọi bước trong kế hoạch
+export function isDayDone(state, day) {
+  return Boolean(day?.plan?.length) && day.plan.every((p) => state.days[day.day]?.[p.step]);
+}
+
+// Ngày học gần nhất có ghi nhận bước nào đó (0 nếu chưa học gì)
+export function lastStudiedDay(state) {
+  return Object.entries(state.days)
+    .filter(([, v]) => Object.entries(v ?? {}).some(([k, done]) => k !== 'opened' && done))
+    .reduce((max, [d]) => Math.max(max, Number(d)), 0);
+}
+
+// Ngày đang học dở: ngày có nội dung gần nhất đã mở mà chưa xong, nếu không có thì ngày đã mở gần nhất
+export function activeDay(state) {
+  const opened = DAYS.filter((d) => state.days[d.day]?.opened);
+  const unfinished = opened.filter((d) => !isDayDone(state, d));
+  return (unfinished[unfinished.length - 1] ?? opened[opened.length - 1])?.day ?? null;
+}
+
 export function allVocab(state) {
   const opened = new Set(
     Object.keys(state.days)
       .filter((d) => state.days[d]?.opened)
       .map(Number)
   );
-  return DAYS.filter((d) => opened.has(d.day)).flatMap((d) =>
+  const fromDays = DAYS.filter((d) => opened.has(d.day)).flatMap((d) =>
     (d.vocab ?? []).map((v) => ({ ...v, day: d.day, key: vocabKey(d.day, v.word) }))
   );
+  // Từ người học tự lưu khi đọc bài
+  const mine = Object.values(state.myWords ?? {})
+    .sort((a, b) => a.at - b.at)
+    .map((w) => ({ ...w, day: 'mine', mine: true }));
+  return [...fromDays, ...mine];
 }
 
 export function dueVocab(state, today = toKey()) {
@@ -74,6 +98,8 @@ export function tutorReport(state) {
   lines.push(
     `Ngày học: ${currentDay(state, today)}/${totalDays(state)} · Ngày thi dự kiến: ${formatDate(state.examDate)}`
   );
+  const target = targetsOf(state);
+  lines.push(`Mục tiêu: ${target.total} (L ${target.l}, R ${target.r})`);
   if (latest) lines.push(`Điểm ước lượng gần nhất: ${latest.total} (L ${latest.l}, R ${latest.r}) – ${latest.label}`);
 
   const acc = partAccuracy(state);
