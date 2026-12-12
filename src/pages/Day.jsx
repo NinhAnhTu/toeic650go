@@ -46,7 +46,7 @@ export default function Day() {
             <div className="card-title">Chưa mở</div>
             <p className="secondary">
               Bài của ngày này được soạn sau khi gia sư xem Sổ lỗi của bạn, để đúng chỗ bạn còn yếu. Hãy hoàn thành các
-              ngày trước rồi gửi báo cáo.
+              ngày trước rồi gửi báo cáo. Nếu gia sư vừa báo đã có bài, kéo trang xuống hoặc bấm tải lại.
             </p>
           </div>
         </div>

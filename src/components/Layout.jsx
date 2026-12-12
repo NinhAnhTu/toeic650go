@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { BookOpen, ClipboardCheck, House, Layers, ListChecks, NotebookPen, Route, Settings } from 'lucide-react';
 import { useProgress } from '../store/ProgressContext.jsx';
+import UpdateBanner from './UpdateBanner.jsx';
 import { dueVocab, openMistakes } from '../lib/analytics.js';
 import { toKey } from '../lib/dates.js';
 import { currentDay, daysLeft, totalDays } from '../lib/plan.js';
@@ -95,6 +96,7 @@ export default function Layout() {
         </div>
         {/* key theo đường dẫn để animation chuyển trang chạy lại mỗi lần đổi trang */}
         <main key={pathname} className="page page-enter">
+          <UpdateBanner />
           <Outlet />
         </main>
       </div>
