@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Download, Upload, Volume2 } from 'lucide-react';
+import { ClipboardCopy, ClipboardPaste, Download, Upload, Volume2 } from 'lucide-react';
 import PageHeader from '../components/PageHeader.jsx';
 import Modal from '../components/Modal.jsx';
 import { useNotify } from '../components/Toast.jsx';
@@ -31,6 +31,9 @@ export default function Settings() {
   const speech = useSpeech(state.settings);
   const fileRef = useRef(null);
   const [confirmReset, setConfirmReset] = useState(false);
+  // Chuyển dữ liệu giữa hai trình duyệt bằng sao chép và dán, vì trình duyệt trong app chat thường không tải file được
+  const [copyText, setCopyText] = useState(null);
+  const [paste, setPaste] = useState(null);
   const dayNo = currentDay(state);
   const [restartDay, setRestartDay] = useState(dayNo);
   const target = targetsOf(state);
@@ -47,6 +50,31 @@ export default function Settings() {
     a.click();
     URL.revokeObjectURL(url);
   };
+
+  const copyData = async () => {
+    const text = JSON.stringify(state);
+    try {
+      await navigator.clipboard.writeText(text);
+      notify('Đã sao chép mã dữ liệu. Mở web ở trình duyệt kia, vào Cài đặt và bấm Dán mã dữ liệu');
+    } catch {
+      setCopyText(text);
+    }
+  };
+
+  const parsed = (() => {
+    if (!paste?.trim()) return null;
+    try {
+      const data = JSON.parse(paste.trim());
+      if (data?.version !== 1 || !Array.isArray(data.attempts)) return { error: true };
+      const doneSteps = Object.values(data.days ?? {}).reduce(
+        (n, d) => n + Object.entries(d ?? {}).filter(([k, v]) => k !== 'opened' && v).length,
+        0
+      );
+      return { data, attempts: data.attempts.length, doneSteps, start: data.startDate };
+    } catch {
+      return { error: true };
+    }
+  })();
 
   const onImport = async (e) => {
     const file = e.target.files?.[0];
@@ -66,7 +94,7 @@ export default function Settings() {
     <>
       <PageHeader
         title="Cài đặt"
-        desc="Dữ liệu chỉ lưu trong trình duyệt này. Xuất file backup để chuyển sang máy khác."
+        desc="Dữ liệu chỉ lưu trong trình duyệt này. Muốn học ở máy hoặc trình duyệt khác, chuyển dữ liệu ở mục Dữ liệu cuối trang."
       />
 
       <div className="settings">
@@ -244,6 +272,11 @@ export default function Settings() {
         <section className="card">
           <div className="card-title">Dữ liệu</div>
           <p className="muted settings-note">
+            Mỗi trình duyệt giữ dữ liệu riêng: Safari, Chrome và trình duyệt trong app chat không thấy tiến độ của nhau.
+            Muốn đổi sang trình duyệt khác, bấm Sao chép mã dữ liệu ở trình duyệt cũ rồi Dán mã dữ liệu ở trình duyệt
+            mới.
+          </p>
+          <p className="muted settings-note">
             {state.attempts.length} lần làm bài · {Object.keys(state.mistakes).length} câu trong Sổ lỗi ·{' '}
             {Object.keys(state.vocab).length} thẻ từ đã ôn · {state.ets.length} phiếu ETS
           </p>
@@ -257,12 +290,77 @@ export default function Settings() {
               Nhập file backup
             </button>
             <input ref={fileRef} type="file" accept="application/json" hidden onChange={onImport} />
+            <button className="btn" onClick={copyData}>
+              <ClipboardCopy size={16} strokeWidth={1.5} />
+              Sao chép mã dữ liệu
+            </button>
+            <button className="btn" onClick={() => setPaste('')}>
+              <ClipboardPaste size={16} strokeWidth={1.5} />
+              Dán mã dữ liệu
+            </button>
             <button className="btn btn-ghost btn-danger" onClick={() => setConfirmReset(true)}>
               Xóa toàn bộ dữ liệu
             </button>
           </div>
         </section>
       </div>
+
+      <Modal open={copyText !== null} onClose={() => setCopyText(null)} size="lg" title="Mã dữ liệu">
+        <p className="secondary settings-note">
+          Trình duyệt chặn sao chép tự động. Giữ ngón tay vào ô dưới, chọn Chọn tất cả rồi Sao chép.
+        </p>
+        <textarea
+          className="input mono report"
+          readOnly
+          rows={8}
+          value={copyText ?? ''}
+          onFocus={(e) => e.target.select()}
+        />
+      </Modal>
+
+      <Modal
+        open={paste !== null}
+        onClose={() => setPaste(null)}
+        size="lg"
+        title="Dán mã dữ liệu"
+        actions={
+          <>
+            <button className="btn" onClick={() => setPaste(null)}>
+              Hủy
+            </button>
+            <button
+              className="btn btn-primary"
+              disabled={!parsed || parsed.error}
+              onClick={() => {
+                importData(parsed.data);
+                setPaste(null);
+                notify('Đã chuyển dữ liệu sang trình duyệt này');
+              }}
+            >
+              Thay bằng dữ liệu này
+            </button>
+          </>
+        }
+      >
+        <p className="secondary settings-note">
+          Dán mã đã sao chép ở trình duyệt cũ. Dữ liệu đang có ở đây sẽ được thay bằng dữ liệu dán vào.
+        </p>
+        <textarea
+          className="input mono report"
+          rows={8}
+          autoFocus
+          placeholder='{"version":1,...}'
+          value={paste ?? ''}
+          onChange={(e) => setPaste(e.target.value)}
+        />
+        {parsed?.error && <p className="settings-note bad-text">Mã không đúng. Hãy sao chép lại toàn bộ mã.</p>}
+        {parsed && !parsed.error && (
+          <p className="settings-note">
+            Mã hợp lệ: {parsed.attempts} lần làm bài · {parsed.doneSteps} bước đã xong · bắt đầu{' '}
+            {formatDate(parsed.start)}. Hiện ở đây: {state.attempts.length} lần làm bài.
+          </p>
+        )}
+      </Modal>
 
       <Modal
         open={confirmReset}

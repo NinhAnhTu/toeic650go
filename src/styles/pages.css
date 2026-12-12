@@ -2615,3 +2615,7 @@ a.day-row:hover {
   color: #fff;
   background: var(--navy);
 }
+
+.bad-text {
+  color: var(--bad-ink);
+}
