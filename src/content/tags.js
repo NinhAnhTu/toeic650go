@@ -4,6 +4,7 @@ export const TAGS = {
   'word-form': 'Từ loại',
   'verb-form': 'Dạng động từ',
   tense: 'Thì động từ',
+  'time-clause': 'Mệnh đề thời gian',
   'sv-agreement': 'Hòa hợp chủ vị',
   preposition: 'Giới từ',
   conjunction: 'Liên từ và giới từ nối',
@@ -21,8 +22,10 @@ export const TAGS = {
   'p3-gist': 'Ý chính hội thoại',
   'p3-detail': 'Chi tiết hội thoại',
   'p3-inference': 'Suy luận hội thoại',
+  'p4-gist': 'Người nói, người nghe, chủ đề',
   'p4-purpose': 'Mục đích bài nói',
   'p4-detail': 'Chi tiết bài nói',
+  'p4-next': 'Việc sắp xảy ra trong bài nói',
   // Part 6–7
   'p6-context': 'Từ nối theo ngữ cảnh',
   'p6-sentence': 'Chèn câu vào đoạn',

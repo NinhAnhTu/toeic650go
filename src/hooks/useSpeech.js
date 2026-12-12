@@ -94,7 +94,10 @@ export default function useSpeech({ rate = 0.95, voices: overrides = {}, localVo
               ? 0.85
               : 1;
         for (const sentence of splitSentences(line.t)) queue.push({ text: sentence, voice, pitch, pause: false });
-        queue.push({ pause: true });
+        // Cùng một người nói tiếp thì nghỉ ngắn như ngắt câu, đổi người thì nghỉ dài hơn
+        const nextLine = lines[lines.indexOf(line) + 1];
+        const same = nextLine && nextLine.s === line.s && nextLine.a === line.a;
+        queue.push({ pause: true, ms: same ? 180 : 450 });
       }
       setSpeaking(true);
       let i = 0;
@@ -107,7 +110,7 @@ export default function useSpeech({ rate = 0.95, voices: overrides = {}, localVo
         const item = queue[i];
         i += 1;
         if (item.pause) {
-          setTimeout(next, 450);
+          setTimeout(next, item.ms ?? 450);
           return;
         }
         const u = new SpeechSynthesisUtterance(item.text);

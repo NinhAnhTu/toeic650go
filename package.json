@@ -1,7 +1,7 @@
 {
   "name": "toeic650go",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Web ôn TOEIC 30 ngày: từ 450 lên 650. Bài học tiếng Việt, đề format mới, sổ lỗi sai, flashcard và phiếu chấm đề ETS.",
   "type": "module",
   "scripts": {

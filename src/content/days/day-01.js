@@ -699,8 +699,32 @@ export default {
             {
               s: 'M',
               a: 'gb',
-              t: "Hi, this is Daniel Kim from Parkview Dental Clinic, calling for Ms. Rivera. I'm calling to remind you of your appointment with Dr. Lee tomorrow at ten thirty. Please note that our clinic has moved to a new location at 85 Harbor Street, just across from the city library. Parking is available behind the building. If you need to reschedule, please call us at 555-0142 before five o'clock today. Thank you.",
-              vi: 'Xin chào, tôi là Daniel Kim từ Phòng khám nha khoa Parkview, gọi cho chị Rivera. Tôi gọi để nhắc chị lịch hẹn với bác sĩ Lee lúc 10 giờ 30 sáng mai. Xin lưu ý phòng khám đã chuyển đến địa chỉ mới ở số 85 đường Harbor, ngay đối diện thư viện thành phố. Có chỗ đậu xe phía sau tòa nhà. Nếu cần đổi lịch, chị vui lòng gọi số 555-0142 trước 5 giờ chiều nay. Xin cảm ơn.',
+              t: 'Hi, this is Daniel Kim from Parkview Dental Clinic, calling for Ms. Rivera.',
+              vi: 'Xin chào, tôi là Daniel Kim từ Phòng khám nha khoa Parkview, gọi cho chị Rivera.',
+            },
+            {
+              s: 'M',
+              a: 'gb',
+              t: "I'm calling to remind you of your appointment with Dr. Lee tomorrow at ten thirty.",
+              vi: 'Tôi gọi để nhắc chị lịch hẹn với bác sĩ Lee lúc 10 giờ 30 sáng mai.',
+            },
+            {
+              s: 'M',
+              a: 'gb',
+              t: 'Please note that our clinic has moved to a new location at 85 Harbor Street, just across from the city library.',
+              vi: 'Xin lưu ý phòng khám đã chuyển đến địa chỉ mới ở số 85 đường Harbor, ngay đối diện thư viện thành phố.',
+            },
+            {
+              s: 'M',
+              a: 'gb',
+              t: 'Parking is available behind the building.',
+              vi: 'Có chỗ đậu xe phía sau tòa nhà.',
+            },
+            {
+              s: 'M',
+              a: 'gb',
+              t: "If you need to reschedule, please call us at 555-0142 before five o'clock today. Thank you.",
+              vi: 'Nếu cần đổi lịch, chị vui lòng gọi số 555-0142 trước 5 giờ chiều nay. Xin cảm ơn.',
             },
           ],
           questions: [
@@ -753,8 +777,32 @@ export default {
             {
               s: 'W',
               a: 'us',
-              t: "Good morning, everyone. Before we start, I have some good news. Our team's sales increased by twelve percent last quarter, mainly because of the new online ordering system. To celebrate, the company is giving everyone an extra day off next month. Now, as you know, our office will be painted next week, so starting Monday, please work from the meeting rooms on the third floor. Maria will send you a seating chart today.",
-              vi: 'Chào buổi sáng mọi người. Trước khi bắt đầu, tôi có một tin vui. Doanh số của nhóm mình quý trước tăng 12%, chủ yếu nhờ hệ thống đặt hàng trực tuyến mới. Để ăn mừng, công ty cho mọi người nghỉ thêm một ngày vào tháng sau. Còn như mọi người đã biết, tuần sau văn phòng sẽ được sơn lại, nên từ thứ Hai mọi người làm việc ở các phòng họp tầng ba nhé. Hôm nay Maria sẽ gửi sơ đồ chỗ ngồi cho mọi người.',
+              t: 'Good morning, everyone. Before we start, I have some good news.',
+              vi: 'Chào buổi sáng mọi người. Trước khi bắt đầu, tôi có một tin vui.',
+            },
+            {
+              s: 'W',
+              a: 'us',
+              t: "Our team's sales increased by twelve percent last quarter, mainly because of the new online ordering system.",
+              vi: 'Doanh số của nhóm mình quý trước tăng 12%, chủ yếu nhờ hệ thống đặt hàng trực tuyến mới.',
+            },
+            {
+              s: 'W',
+              a: 'us',
+              t: 'To celebrate, the company is giving everyone an extra day off next month.',
+              vi: 'Để ăn mừng, công ty cho mọi người nghỉ thêm một ngày vào tháng sau.',
+            },
+            {
+              s: 'W',
+              a: 'us',
+              t: 'Now, as you know, our office will be painted next week, so starting Monday, please work from the meeting rooms on the third floor.',
+              vi: 'Còn như mọi người đã biết, tuần sau văn phòng sẽ được sơn lại, nên từ thứ Hai mọi người làm việc ở các phòng họp tầng ba nhé.',
+            },
+            {
+              s: 'W',
+              a: 'us',
+              t: 'Maria will send you a seating chart today.',
+              vi: 'Hôm nay Maria sẽ gửi sơ đồ chỗ ngồi cho mọi người.',
             },
           ],
           questions: [

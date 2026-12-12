@@ -2,6 +2,18 @@
 
 Ghi theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Phiên bản theo [SemVer](https://semver.org/lang/vi/).
 
+## [0.4.0] - 2026-12-12
+
+### Thêm
+
+- Ngày 3, soạn theo báo cáo ngày 11/12: chữa lỗi bị động "be required to" và mệnh đề thời gian, 7 quy tắc hòa hợp chủ vị, 20 câu Part 5, 12 câu hỏi Wh- Part 2, 2 bài nói Part 4 kèm cách đọc trước câu hỏi, 20 từ vựng tuyển dụng và nhân sự.
+- Chủ điểm mới để thống kê lỗi: mệnh đề thời gian, người nói và người nghe Part 4, việc sắp xảy ra Part 4.
+
+### Thay đổi
+
+- Bài nói Part 4 tách theo từng câu: transcript có bản dịch và nút nghe lại cho từng câu. Cùng một người nói thì máy nghỉ ngắn giữa các câu.
+- Ghi chú trong bài học hiện ở cuối mỗi mục.
+
 ## [0.3.0] - 2026-12-10
 
 ### Thêm
@@ -53,6 +65,7 @@ Ghi theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Phiên bản 
 - Ngày 1: test chẩn đoán 60 câu đủ 7 part, bài học từ loại, 15 câu luyện Part 5 và 20 từ vựng văn phòng.
 - Deploy tự động lên GitHub Pages.
 
+[0.4.0]: https://github.com/NinhAnhTu/toeic650go/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/NinhAnhTu/toeic650go/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/NinhAnhTu/toeic650go/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/NinhAnhTu/toeic650go/releases/tag/v0.1.0

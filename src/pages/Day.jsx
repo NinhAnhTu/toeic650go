@@ -125,7 +125,6 @@ export default function Day() {
                   </table>
                 </div>
               )}
-              {sec.note && <p className="lesson-note">{sec.note}</p>}
               {sec.examples?.map((ex) => (
                 <div key={ex.en} className="example">
                   <p className="example-en">{ex.en}</p>
@@ -140,6 +139,7 @@ export default function Day() {
                   ))}
                 </ol>
               )}
+              {sec.note && <p className="lesson-note">{sec.note}</p>}
             </div>
           ))}
         </article>
