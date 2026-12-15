@@ -30,7 +30,7 @@ Bài học tiếng Việt · đề theo format mới · sổ lỗi sai · flashc
 ## Tính năng
 
 - **Bài học theo ngày.** Mỗi ngày gồm một chủ điểm ngữ pháp hoặc kỹ năng, giải thích bằng tiếng Việt, kèm bảng, ví dụ và quy trình làm bài.
-- **Đề theo format TOEIC hiện hành.** Đủ 7 part. Part 1 có tranh vẽ, Part 2–4 có audio đọc bằng giọng Mỹ, Anh và Úc qua Web Speech API. Part 6–7 có email, thông báo, chuỗi tin nhắn và đoạn kép.
+- **Đề theo format TOEIC hiện hành.** Đủ 7 part. Part 1 có tranh vẽ, Part 1–4 có file âm thanh thu sẵn giọng Mỹ và Anh, tốc độ gần với đề thi. Part 6–7 có email, thông báo, chuỗi tin nhắn và đoạn kép.
 - **Phiếu trả lời OMR.** Tô đáp án ngay trên phiếu bên cạnh đề, có đồng hồ và lưu nháp tự động. Bài test chẩn đoán và thi thử chỉ cho nghe một lần, giống phòng thi.
 - **Chấm và quy đổi điểm.** Có điểm ước lượng Listening và Reading, tỉ lệ đúng theo part và chủ điểm cần ôn nhất. Mỗi câu có giải thích và bản dịch.
 - **Transcript và bản dịch.** Sau khi nộp bài, mỗi câu trong transcript có bản dịch và nút nghe lại riêng. Đoạn văn Part 6–7 có bản dịch theo từng đoạn.
@@ -192,7 +192,7 @@ Mỗi part có thêm vài trường riêng:
 - Part 3–4 dùng `audio` gồm các lượt nói `{ s: 'M' | 'W', a: 'us' | 'gb' | 'au', t, vi }`.
 - Part 6–7 dùng `passages` có `vi` tách đoạn giống `body`. Ở Part 6, chỗ trống đánh dấu bằng `{{1}}`, `{{2}}`…
 
-Bản dịch là bắt buộc: `check:content` báo lỗi nếu câu nghe, đáp án Part 1–2 hay đoạn văn nào thiếu `vi`. File [day-01.js](src/content/days/day-01.js) có đủ ví dụ cho cả 7 part. Chạy `npm run check:content` trước khi commit.
+Bản dịch là bắt buộc: `check:content` báo lỗi nếu câu nghe, đáp án Part 1–2 hay đoạn văn nào thiếu `vi`. Câu nghe cần file âm thanh: chạy `python scripts/make-audio.py <thư mục model>` sau khi viết xong nội dung, cách cài ghi ở đầu file. File [day-01.js](src/content/days/day-01.js) có đủ ví dụ cho cả 7 part. Chạy `npm run check:content` trước khi commit.
 
 ## Nội dung và bản quyền
 
@@ -203,7 +203,7 @@ Bản dịch là bắt buộc: `check:content` báo lỗi nếu câu nghe, đáp
 
 ## Công nghệ
 
-React 18, Vite 5 và React Router 6 (HashRouter cho GitHub Pages), CSS thuần, Lucide icons, Web Speech API. Font Be Vietnam Pro và JetBrains Mono được tự host qua Fontsource.
+React 18, Vite 5 và React Router 6 (HashRouter cho GitHub Pages), CSS thuần, Lucide icons. Bài nghe tạo sẵn bằng [Kokoro](https://github.com/hexgrad/kokoro) (Apache 2.0), từ vựng đọc bằng Web Speech API. Font Be Vietnam Pro và JetBrains Mono được tự host qua Fontsource.
 
 Thiết kế lấy cảm hứng từ tờ đề và phiếu trả lời trắc nghiệm được chấm bằng nhiều loại bút. Mỗi màu có một nghĩa cố định:
 

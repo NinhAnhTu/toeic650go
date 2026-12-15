@@ -2,6 +2,18 @@
 
 Ghi theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Phiên bản theo [SemVer](https://semver.org/lang/vi/).
 
+## [0.6.0] - 2026-12-15
+
+### Thay đổi
+
+- Bài nghe Part 1–4 phát file âm thanh thu sẵn thay vì giọng đọc của từng máy. Máy nào cũng nghe giống nhau, không còn đổi giọng giữa chừng làm khựng.
+- Mọi câu được chỉnh về tốc độ gần nhau, nghỉ rõ giữa câu hỏi và các đáp án Part 2, và được máy nhận dạng giọng nói nghe lại khi tạo.
+- Người nói giọng Úc tạm đọc bằng giọng Anh, vì bộ đọc chưa có giọng Úc.
+
+### Sửa
+
+- iPhone không còn chọn nhầm các giọng robot như Fred, Albert khi đọc từ vựng.
+
 ## [0.5.0] - 2026-12-15
 
 ### Thêm
@@ -75,6 +87,7 @@ Ghi theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Phiên bản 
 - Ngày 1: test chẩn đoán 60 câu đủ 7 part, bài học từ loại, 15 câu luyện Part 5 và 20 từ vựng văn phòng.
 - Deploy tự động lên GitHub Pages.
 
+[0.6.0]: https://github.com/NinhAnhTu/toeic650go/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/NinhAnhTu/toeic650go/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/NinhAnhTu/toeic650go/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/NinhAnhTu/toeic650go/compare/v0.2.0...v0.3.0

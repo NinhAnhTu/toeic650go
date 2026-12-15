@@ -1,10 +1,12 @@
 // Kiểm tra nội dung trước khi build: id trùng, đáp án hợp lệ, tag có trong danh sách, chỗ trống Part 6 khớp.
-import { readdir } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { readFile, readdir } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { TAGS } from '../src/content/tags.js';
 import { buildIndex } from '../src/content/indexer.js';
 import { SCENE_NAMES } from '../src/content/scenes.js';
+import { audioHash, audioLines } from '../src/lib/audioLines.js';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const dir = path.join(root, 'src/content/days');
@@ -81,6 +83,16 @@ for (const day of days) {
       }
     }
   }
+}
+
+// Mỗi nhóm câu nghe phải có file âm thanh khớp với nội dung hiện tại
+const audio = JSON.parse(await readFile(path.join(root, 'src/content/audio.json'), 'utf8'));
+for (const g of days.flatMap((d) => (d.sets ?? []).flatMap((s) => s.groups)).filter((x) => x.part <= 4)) {
+  const a = audio[g.id];
+  if (!a || !existsSync(path.join(root, 'public/audio', `${g.id}.mp3`)))
+    errors.push(`${g.id}: chưa có file âm thanh, chạy scripts/make-audio.py`);
+  else if (a.hash !== audioHash(g) || a.at.length !== audioLines(g).length)
+    errors.push(`${g.id}: file âm thanh cũ hơn nội dung, chạy lại scripts/make-audio.py`);
 }
 
 // Đáp án phải chia tương đối đều, nếu không người học đoán cũng trúng.

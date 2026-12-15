@@ -7,29 +7,14 @@ import Passage from './Passage.jsx';
 import Scene from './Scene.jsx';
 import Highlight from './Highlight.jsx';
 import { LETTERS } from '../content/indexer.js';
+import { audioLines } from '../lib/audioLines.js';
+import { hasClip } from '../lib/clip.js';
 import { PART_NAMES, tagName } from '../content/tags.js';
-
-// Script nghe đầy đủ của một nhóm câu, gồm cả các đáp án được đọc ở Part 1–2
-export function audioLines(group) {
-  if (group.part === 1) {
-    const q = group.questions[0];
-    return q.options.map((o, i) => ({
-      s: 'N',
-      a: group.accent ?? 'gb',
-      t: `${LETTERS[i]}. ${o}`,
-      vi: q.optionsVi?.[i],
-    }));
-  }
-  if (group.part === 2) {
-    const r = group.responder ?? { s: 'M', a: 'us' };
-    const q = group.questions[0];
-    return [...group.audio, ...q.options.map((o, i) => ({ ...r, t: `${LETTERS[i]}. ${o}`, vi: q.optionsVi?.[i] }))];
-  }
-  return group.audio ?? [];
-}
 
 const SPEAKER = { M: 'Nam', W: 'Nữ', N: 'Người đọc' };
 const ACCENT = { us: 'Mỹ', gb: 'Anh', au: 'Úc', ca: 'Canada' };
+// File thu sẵn chỉ có giọng Mỹ và Anh
+const accentName = (a, recorded) => ACCENT[recorded && a === 'au' ? 'gb' : a] ?? 'Mỹ';
 
 function Stem({ text }) {
   const parts = text.split('-------');
@@ -203,15 +188,15 @@ export default function QuestionGroup({
                   <button
                     type="button"
                     className="btn btn-ghost btn-icon btn-sm tline-play"
-                    onClick={() => (on ? speech.stop() : speech.play(id, [l]))}
+                    onClick={() => (on ? speech.stop() : speech.play(id, [l], { group: group.id, line: i }))}
                     aria-label={`Nghe lại câu ${i + 1}`}
-                    disabled={!speech.supported}
+                    disabled={!speech.supported && !hasClip(group.id)}
                   >
                     <Volume2 size={16} strokeWidth={1.5} />
                   </button>
                   <div className="tline-body">
                     <span className="tline-who muted">
-                      {SPEAKER[l.s]} · {ACCENT[l.a] ?? 'Mỹ'}
+                      {SPEAKER[l.s]} · {accentName(l.a, hasClip(group.id))}
                     </span>
                     <p className="tline-en">
                       <Marked text={l.t} />

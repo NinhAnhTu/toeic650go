@@ -1,4 +1,5 @@
 import { Headphones, Square } from 'lucide-react';
+import { hasClip } from '../lib/clip.js';
 
 /*
   Nút nghe cho Part 1–4. Ở chế độ thi thật chỉ được nghe 1 lần cho tới khi nộp bài.
@@ -7,7 +8,7 @@ export default function AudioPlayer({ id, lines, speech, plays = 0, onPlayed, st
   const playingThis = speech.speaking && speech.current === id;
   const locked = strict && !submitted && plays >= 1;
 
-  if (!speech.supported) {
+  if (!speech.supported && !hasClip(id)) {
     return (
       <p className="audio-note">Trình duyệt không hỗ trợ đọc tiếng Anh. Hãy dùng Chrome hoặc Edge trên máy tính.</p>
     );
@@ -18,7 +19,7 @@ export default function AudioPlayer({ id, lines, speech, plays = 0, onPlayed, st
       speech.stop();
       return;
     }
-    speech.play(id, lines);
+    speech.play(id, lines, { group: id });
     onPlayed?.(id);
   };
 

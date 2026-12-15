@@ -194,7 +194,7 @@ export default function Settings() {
         </section>
 
         <section className="card">
-          <div className="card-title">Giọng đọc phần nghe</div>
+          <div className="card-title">Giọng đọc và tốc độ</div>
           <p className="muted settings-note">
             {speech.supported
               ? `Máy có ${speech.voices.length} giọng tiếng Anh. Edge thường có nhiều giọng tự nhiên nhất.`
@@ -263,8 +263,8 @@ export default function Settings() {
               Ưu tiên giọng cài sẵn trên máy
             </label>
             <p className="muted settings-note">
-              Giọng có chữ Online (Natural) tự nhiên hơn nhưng đọc qua mạng, mạng chập chờn thì bị giật. Bật mục này nếu
-              hay nghe không rõ. Sau khi nộp bài, bấm nút loa ở từng câu trong Transcript để nghe lại riêng câu đó.
+              Bài nghe Part 1–4 dùng file thu sẵn nên máy nào cũng nghe giống nhau, chỉ đổi theo mục Tốc độ. Các giọng ở
+              trên dùng để đọc từ vựng. 0.95× là tốc độ gốc, gần với đề thi.
             </p>
           </div>
         </section>

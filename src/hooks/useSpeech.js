@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { hasClip, playClip, stopClip } from '../lib/clip.js';
 
 /*
-  Đọc script nghe bằng Web Speech API.
+  Phần nghe Part 1–4 phát file thu sẵn (lib/clip.js). Từ vựng, và câu nghe khi không tải được file,
+  thì đọc bằng Web Speech API với giọng có trên máy.
   TOEIC dùng giọng Mỹ, Anh, Úc, Canada. Ta chọn giọng theo accent và giới tính người nói.
   Line: { s: 'M' | 'W' | 'N', a: 'us' | 'gb' | 'au', t: 'text' }
 */
@@ -11,6 +13,10 @@ const FEMALE =
   /(zira|aria|jenny|michelle|ana\b|emma|ava|hazel|susan|libby|sonia|maisie|natasha|catherine|clara|samantha|karen|moira|tessa|serena|fiona|victoria|allison|female|woman|elsa|linda|heather|amber|ashley|cora|elizabeth|jane|nancy|sara|kate|olivia|isla|freya)/i;
 const MALE =
   /(david|mark|guy|george|ryan|william|daniel|alex|fred|christopher|eric|brian|andrew|thomas|liam|james|richard|male|man\b|roger|steffan|tony|jason|davis|noah|oliver|elliot|ethan|duncan|ken|connor|alfie)/i;
+
+// Giọng hiệu ứng và giọng robot đời cũ của iPhone, Mac: đọc gấp, khựng, không dùng để luyện nghe
+const NOVELTY =
+  /^(albert|bad news|bahh|bells|boing|bubbles|cellos|fred|good news|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
 
 export const speechSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
 
@@ -35,10 +41,12 @@ function genderOf(voice) {
 // Ưu tiên: giọng người dùng chọn > đúng accent + giới tính > đúng accent > en-US > bất kỳ giọng tiếng Anh.
 // preferLocal: chọn giọng cài sẵn trên máy trước giọng online. Giọng online tự nhiên hơn nhưng
 // tải qua mạng nên đôi khi bị giật khi mạng chập chờn.
-export function pickVoice(voices, accent = 'us', speaker = 'N', overrides = {}, preferLocal = false) {
-  if (!voices.length) return null;
-  const chosen = overrides[accent] && voices.find((v) => v.voiceURI === overrides[accent]);
+export function pickVoice(all, accent = 'us', speaker = 'N', overrides = {}, preferLocal = false) {
+  if (!all.length) return null;
+  const chosen = overrides[accent] && all.find((v) => v.voiceURI === overrides[accent]);
   if (chosen) return chosen;
+  const clean = all.filter((v) => !NOVELTY.test(v.name));
+  const voices = clean.length ? clean : all;
   const lang = (LANG[accent] ?? 'en-US').toLowerCase();
   const byLang = voices.filter((v) => v.lang.toLowerCase().replace('_', '-') === lang);
   const score = (v) => (preferLocal ? (v.localService ? 2 : 0) : /natural|online/i.test(v.name) ? 2 : 0);
@@ -75,6 +83,7 @@ export default function useSpeech({ rate = 0.95, voices: overrides = {}, localVo
 
   const stop = useCallback(() => {
     runId.current += 1;
+    stopClip();
     if (speechSupported) window.speechSynthesis.cancel();
     setSpeaking(false);
   }, []);
@@ -131,13 +140,30 @@ export default function useSpeech({ rate = 0.95, voices: overrides = {}, localVo
     [voices, rate, overrides, localVoices, stop]
   );
 
-  // Phát một đoạn có id, để giao diện biết đoạn nào đang đọc
+  // Phát một đoạn có id, để giao diện biết đoạn nào đang đọc.
+  // clip: { group, line } để phát file thu sẵn của nhóm câu, hoặc riêng một câu trong đó
   const play = useCallback(
-    (id, lines) => {
-      speak(lines);
+    (id, lines, clip) => {
       setCurrent(id);
+      if (!clip || !hasClip(clip.group)) {
+        speak(lines);
+        return;
+      }
+      stop();
+      const run = runId.current;
+      setSpeaking(true);
+      playClip(clip.group, {
+        line: clip.line ?? null,
+        rate,
+        onEnd: () => runId.current === run && setSpeaking(false),
+        onError: () => {
+          if (runId.current !== run) return;
+          setSpeaking(false);
+          speak(lines);
+        },
+      });
     },
-    [speak]
+    [speak, stop, rate]
   );
 
   useEffect(() => stop, [stop]);
