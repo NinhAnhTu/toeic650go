@@ -19,6 +19,8 @@ export const TAGS = {
   'p2-yesno': 'Câu hỏi Yes/No',
   'p2-indirect': 'Trả lời gián tiếp',
   'p2-statement': 'Câu trần thuật',
+  'p2-choice': 'Câu hỏi lựa chọn',
+  'p2-request': 'Lời nhờ và lời rủ',
   'p3-gist': 'Ý chính hội thoại',
   'p3-detail': 'Chi tiết hội thoại',
   'p3-inference': 'Suy luận hội thoại',

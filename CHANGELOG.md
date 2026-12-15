@@ -2,6 +2,16 @@
 
 Ghi theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Phiên bản theo [SemVer](https://semver.org/lang/vi/).
 
+## [0.5.0] - 2026-12-15
+
+### Thêm
+
+- Ngày 4: giới từ thời gian và nơi chốn, 20 câu Part 5, 12 câu Part 2 Yes/No, lựa chọn và đề nghị, 2 bài nói Part 4, 2 đoạn Part 6, 20 từ vựng mua hàng và giao hàng.
+- Chủ điểm mới để thống kê lỗi: câu hỏi lựa chọn, lời nhờ và lời rủ ở Part 2.
+- Thông báo Có bài mới kèm nút Tải lại khi web vừa cập nhật.
+- Sao chép và dán mã dữ liệu trong Cài đặt để chuyển tiến độ sang trình duyệt khác.
+- `check:content` báo lỗi khi đáp án của một bộ đề dồn vào một vài chữ cái.
+
 ## [0.4.0] - 2026-12-12
 
 ### Thêm
@@ -65,6 +75,7 @@ Ghi theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Phiên bản 
 - Ngày 1: test chẩn đoán 60 câu đủ 7 part, bài học từ loại, 15 câu luyện Part 5 và 20 từ vựng văn phòng.
 - Deploy tự động lên GitHub Pages.
 
+[0.5.0]: https://github.com/NinhAnhTu/toeic650go/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/NinhAnhTu/toeic650go/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/NinhAnhTu/toeic650go/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/NinhAnhTu/toeic650go/compare/v0.1.0...v0.2.0

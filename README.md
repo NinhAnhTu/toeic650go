@@ -70,8 +70,9 @@ Bài học tiếng Việt · đề theo format mới · sổ lỗi sai · flashc
 - [x] Ngày 1: Test chẩn đoán 60 câu, từ loại, 15 câu luyện, 20 từ văn phòng
 - [x] Ngày 2: Thì động từ, 6 tranh Part 1, ôn lại từ loại, 20 từ Part 1
 - [x] Ngày 3: Hòa hợp chủ vị, chữa lỗi bị động và mệnh đề thời gian, 12 câu Part 2 Wh-, 2 bài Part 4
-- [ ] Ngày 4: Giới từ thời gian và nơi chốn · Part 2 Yes/No
-- [ ] Ngày 5–30: mở dần theo Sổ lỗi
+- [x] Ngày 4: Giới từ, 12 câu Part 2 Yes/No, 2 bài Part 4, 2 đoạn Part 6
+- [ ] Ngày 5: Đại từ và đọc trước câu hỏi · Part 3
+- [ ] Ngày 6–30: mở dần theo Sổ lỗi
 
 ## Học quá 30 ngày
 

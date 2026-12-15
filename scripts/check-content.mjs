@@ -83,6 +83,29 @@ for (const day of days) {
   }
 }
 
+// Đáp án phải chia tương đối đều, nếu không người học đoán cũng trúng.
+// Các bộ dưới đây đã được làm trước khi có bước kiểm tra này: giữ nguyên để bài làm cũ xem lại vẫn đúng.
+const UNBALANCED_OK = new Set(['d01-diagnostic', 'd02-tense', 'd02-recap', 'd03-sv', 'd03-part2']);
+for (const day of days) {
+  for (const set of day.sets ?? []) {
+    if (UNBALANCED_OK.has(set.id)) continue;
+    const byChoices = {};
+    for (const g of set.groups)
+      for (const q of g.questions) {
+        const n = q.options?.length ?? 0;
+        byChoices[n] ??= Array(n).fill(0);
+        byChoices[n][q.answer] += 1;
+      }
+    for (const [n, counts] of Object.entries(byChoices)) {
+      const sum = counts.reduce((a, b) => a + b, 0);
+      if (sum < 8) continue;
+      const even = sum / Number(n);
+      if (counts.some((c) => c < even * 0.5 || c > even * 1.6))
+        errors.push(`${set.id}: đáp án lệch, số câu theo từng chữ cái là ${counts.join('/')}`);
+    }
+  }
+}
+
 buildIndex(days);
 
 if (errors.length) {
