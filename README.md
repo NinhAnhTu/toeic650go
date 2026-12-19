@@ -30,7 +30,7 @@ Bài học tiếng Việt · đề theo format mới · sổ lỗi sai · flashc
 ## Tính năng
 
 - **Bài học theo ngày.** Mỗi ngày gồm một chủ điểm ngữ pháp hoặc kỹ năng, giải thích bằng tiếng Việt, kèm bảng, ví dụ và quy trình làm bài.
-- **Đề theo format TOEIC hiện hành.** Đủ 7 part. Part 1 có tranh vẽ, Part 1–4 có file âm thanh thu sẵn giọng Mỹ và Anh, tốc độ gần với đề thi. Part 6–7 có email, thông báo, chuỗi tin nhắn và đoạn kép.
+- **Đề theo format TOEIC hiện hành.** Đủ 7 part. Part 1 có tranh vẽ, Part 1–4 có file âm thanh thu sẵn giọng Mỹ và Anh, đọc ở tốc độ tự nhiên như đề thi. Part 6–7 có email, thông báo, chuỗi tin nhắn và đoạn kép.
 - **Phiếu trả lời OMR.** Tô đáp án ngay trên phiếu bên cạnh đề, có đồng hồ và lưu nháp tự động. Bài test chẩn đoán và thi thử chỉ cho nghe một lần, giống phòng thi.
 - **Chấm và quy đổi điểm.** Có điểm ước lượng Listening và Reading, tỉ lệ đúng theo part và chủ điểm cần ôn nhất. Mỗi câu có giải thích và bản dịch.
 - **Transcript và bản dịch.** Sau khi nộp bài, mỗi câu trong transcript có bản dịch và nút nghe lại riêng. Đoạn văn Part 6–7 có bản dịch theo từng đoạn.
@@ -71,7 +71,7 @@ Bài học tiếng Việt · đề theo format mới · sổ lỗi sai · flashc
 - [x] Ngày 2: Thì động từ, 6 tranh Part 1, ôn lại từ loại, 20 từ Part 1
 - [x] Ngày 3: Hòa hợp chủ vị, chữa lỗi bị động và mệnh đề thời gian, 12 câu Part 2 Wh-, 2 bài Part 4
 - [x] Ngày 4: Giới từ, 12 câu Part 2 Yes/No, 2 bài Part 4, 2 đoạn Part 6
-- [ ] Ngày 5: Đại từ và đọc trước câu hỏi · Part 3
+- [x] Ngày 5: Đại từ, 4 đoạn Part 3 đọc trước câu hỏi, 8 câu Part 2 ôn tập
 - [ ] Ngày 6–30: mở dần theo Sổ lỗi
 
 ## Học quá 30 ngày

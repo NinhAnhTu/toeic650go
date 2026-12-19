@@ -2,6 +2,16 @@
 
 Ghi theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Phiên bản theo [SemVer](https://semver.org/lang/vi/).
 
+## [0.7.0] - 2026-12-19
+
+### Thêm
+
+- Ngày 5: 5 dạng đại từ chọn theo vị trí chỗ trống, another, the other, others, those who, 20 câu Part 5 (16 câu đại từ, 4 câu ôn lại), 4 đoạn hội thoại Part 3 kèm cách đọc trước câu hỏi (một đoạn 3 người nói), 8 câu Part 2 ôn tập, 20 từ vựng đi công tác và việc văn phòng.
+
+### Sửa
+
+- Bài nghe Part 1–4 đọc lại ở tốc độ tự nhiên như đề thật. Bản 0.6.0 ép giọng đọc chậm xuống 0,66–0,95 lần nên nghe bị lê, một đoạn hội thoại dài hơn khoảng 20%.
+
 ## [0.6.0] - 2026-12-15
 
 ### Thay đổi

@@ -10,8 +10,8 @@ Chạy từ thư mục gốc của repo:
 
 Chỉ tạo lại nhóm câu có nội dung thay đổi. --all để tạo lại hết.
 
-Mỗi câu được chỉnh về tốc độ gần với đề thi, rồi cho máy nhận dạng giọng nói nghe lại.
-Nghe không ra đúng script thì đọc lại ở tốc độ khác và giữ bản tốt nhất.
+Giọng đọc ở tốc độ tự nhiên như đề thi thật, rồi cho máy nhận dạng giọng nói nghe lại.
+Nghe không ra đúng script thì đọc lại hơi chậm hoặc hơi nhanh hơn và giữ bản tốt nhất.
 """
 import difflib
 import json
@@ -39,11 +39,8 @@ VOICES = {
 }
 LETTERS = {'A': 'ˈeɪ.', 'B': 'bˈiː.', 'C': 'sˈiː.', 'D': 'dˈiː.'}
 DIGITS = dict(zip('0123456789', 'oh one two three four five six seven eight nine'.split()))
-# Âm tiết mỗi giây, không tính khoảng nghỉ. Khoảng 150-160 từ/phút như phần nghe TOEIC.
-TARGET = 4.1
-# Câu toàn từ ngắn (Do you have this in…) ít âm tiết mà vẫn nghe dồn, nên chặn thêm theo số từ mỗi giây
-MAX_WORDS = 2.7
-START_SPEED = 0.92
+# Tốc độ tự nhiên của Kokoro, gần với đề thi thật. Bản v0.6.0 ép xuống 0,66-0,95 nên nghe bị lê.
+SPEED = 1.0
 
 
 def spoken(text):
@@ -86,7 +83,7 @@ def pace(x, text):
             active += 1 + (run if run <= 15 else 0)
             run = 0
     sec = active * 0.01
-    return max(syllables(text) / sec, len(text.split()) / sec * TARGET / MAX_WORDS)
+    return syllables(text) / sec
 
 
 class Reader:
@@ -104,15 +101,10 @@ class Reader:
 
     def line(self, text, voice, lang):
         said = spoken(text)
-        speed = START_SPEED
-        for _ in range(2):
-            p = pace(self.say(said, voice, lang, speed), said)
-            speed = float(np.clip(speed * TARGET / p, 0.66, 0.95))
         best = None
-        # Câu ngắn đọc chậm đôi khi bị thêm một âm thừa: thử bỏ dấu chấm, đổi nhẹ tốc độ, rồi tốc độ thường
+        # Câu ngắn đôi khi bị thêm một âm thừa: thử bỏ dấu chấm hoặc đổi nhẹ tốc độ
         bare = said.rstrip('.')
-        tries = [(said, speed), (said, speed * 0.96), (bare, speed), (said, speed * 1.06), (bare, speed * 0.94)]
-        for t, v in tries + [(said, 0.9), (said, 1.0)]:
+        for t, v in [(said, SPEED), (bare, SPEED), (said, SPEED * 0.96), (said, SPEED * 1.04), (bare, SPEED * 0.96)]:
             x = self.say(t, voice, lang, v)
             heard = self.hear(x)
             if same(text, heard):
@@ -153,7 +145,7 @@ def main():
             chunks = []
             if line.get('letter'):
                 text = text[3:]
-                chunks += [reader.say(LETTERS[line['letter']], voice, lang, START_SPEED, True), silence(0.3)]
+                chunks += [reader.say(LETTERS[line['letter']], voice, lang, SPEED, True), silence(0.3)]
             x, p, heard = reader.line(text, voice, lang)
             chunks.append(x)
             paces.append(p)
